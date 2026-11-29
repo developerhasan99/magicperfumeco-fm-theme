@@ -57,6 +57,7 @@ q(e.referrer)+"&dt="+q(e.title)+"&vtm="+(new Date).getTime()+(m?"&cid="+c:"")+(A
       <script src="{{ 'animations.js' | asset_url }}" defer="defer"></script>
     {%- endif -%}
 
+    {%- render 'kite-recheck' -%}
     {{ content_for_header }}
 
     {%- liquid
