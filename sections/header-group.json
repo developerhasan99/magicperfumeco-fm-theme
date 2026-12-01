@@ -93,10 +93,6 @@
         "goal_line_markets": "",
         "goal_line_lang": "",
         "goal_mode": "kite",
-        "goal_text_kite_next": "Füge [amount] hinzu und erhalte [reward]",
-        "goal_text_kite_done": "Alle Geschenke freigeschaltet",
-        "goal_label_gift": "50ml Mystery-Duft",
-        "goal_label_ship": "kostenlosen Versand",
         "goal_steps": "2:25, 4:30, 6:35, 8:40",
         "goal_bs_handle": "bundle-and-save",
         "goal_text_empty": "Füge [n] hinzu und erhalte [pct] RABATT",
@@ -104,6 +100,10 @@
         "goal_text_unlocked": "[rewards] freigeschaltet",
         "goal_text_done": "Du erhältst [pct] RABATT",
         "goal_label_pct": "[pct] RABATT",
+        "goal_text_kite_next": "Füge [amount] hinzu und erhalte [reward]",
+        "goal_text_kite_done": "Alle Geschenke freigeschaltet",
+        "goal_label_gift": "50ml Mystery-Duft",
+        "goal_label_ship": "kostenlosen Versand",
         "goal_word_one": "Flasche",
         "goal_word_many": "Flaschen"
       }
