@@ -141,6 +141,18 @@
 
   .gg-hero__img { top: 56px; }
 
+  /* Wider phones/small tablets: the photo scales with the width, so its empty dark top grew into a gap under the
+     intro. Shorter media + photo pinned to the bottom crops that top: the bottles (35% down the photo) start ~310px
+     from the hero top at every width, right under the text. Under 480 the original 375/666 box is already shorter. */
+  @media (min-width: 480px) {
+    .gg-hero__media {
+      aspect-ratio: auto;
+      height: min(calc(100vw * 666 / 375), calc(310px + 114.75vw));
+    }
+
+    .gg-hero .gg-hero__pic { object-position: center bottom; }
+  }
+
   .gg-hero__inner,
   .gg-hero__copy { display: contents; }
 

@@ -26,7 +26,7 @@
         "heading": "Duftgeschenke, die wirklich getragen werden",
         "text": "Geschenksets für alle auf deiner Liste, vom sicheren Treffer bis zur Person, die schon alles hat.",
         "button_1_label": "Geschenksets ansehen",
-        "button_2_label": "Stell dein Set zusammen und spare 40%"
+        "button_2_label": "Stell dein Set zusammen und spare 30%"
       }
     },
     "trust": {
@@ -506,7 +506,7 @@
       "type": "gg-bundle-builder",
       "settings": {
         "anchor": "selbst-zusammenstellen",
-        "discount_steps": "2:25,4:30,6:35,8:40",
+        "discount_steps": "2:30",
         "discount_collections": "best-sellers,fuer-maenner,black-utique",
         "image": "shopify://shop_images/gg-weihnachtsset-3x50ml.jpg",
         "image_product": "3-x-50ml-duftgarderobe-44",
@@ -516,7 +516,7 @@
         "pool_extra": "black-utique:100ml",
         "eyebrow": "Selbst zusammenstellen",
         "heading": "Stell dein eigenes Set zusammen",
-        "text": "Leg so viele 50-ml-Düfte in den Warenkorb, wie du willst. Ab 2 Düften sparst du 25%, ab 4 30%, ab 6 35% und ab 8 40%.",
+        "text": "Leg so viele 50-ml-Düfte in den Warenkorb, wie du willst. Ab 2 Düften sparst du 30%.",
         "bottle_label": "Flasche",
         "inspired_word": "Inspiriert von",
         "presets_label": "Fertige Geschenksets dazulegen",
