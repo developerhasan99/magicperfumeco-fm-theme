@@ -55,6 +55,7 @@
         "tier_3",
         "tier_4"
       ],
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
         "mobile_image": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
@@ -73,10 +74,9 @@
     },
     "mgx_hero_home": {
       "type": "mgx-hero",
-      "disabled": true,
       "settings": {
-        "image": "shopify://shop_images/Magyx-BF-Red-01.webp",
-        "image_mobile": "shopify://shop_images/MAGYX_Perfume_Collection_Glow.webp",
+        "image": "shopify://shop_images/Magyx_Christmas_PC_hero.jpg",
+        "image_mobile": "shopify://shop_images/Luxury_Christmas_Perfume_Display.webp",
         "mobile_layout": "cover",
         "fade_color": "#100f0d",
         "show_social_proof": false,
