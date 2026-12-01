@@ -92,7 +92,7 @@
   #mgx-hero-{{ section.id }} .mgx-hero__stars {
     font-size: 16px;
     letter-spacing: 2px;
-    color: var(--mgx-accent, #184031);
+    color: {{ s.star_color | default: 'var(--mgx-accent, #184031)' }};
   }
   #mgx-hero-{{ section.id }} .mgx-hero__pill .mgx-hero__stars {
     font-size: inherit;
@@ -433,6 +433,12 @@
         { "value": "pill", "label": "White pill" }
       ],
       "default": "stacked"
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star color",
+      "info": "Empty uses the brand accent."
     },
     {
       "type": "text",
