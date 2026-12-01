@@ -142,20 +142,20 @@
     "home_tabs_fcxFYG": {
       "type": "home-tabs",
       "blocks": {
-        "collection_7ikAAh": {
-          "type": "collection",
-          "settings": {
-            "tab_title": "Utique Kollektion",
-            "collection": "black-utique",
-            "description": "",
-            "button_text": "Alle anzeigen"
-          }
-        },
         "collection_gRbYPe": {
           "type": "collection",
           "settings": {
             "tab_title": "Bestsellers",
             "collection": "best-sellers",
+            "description": "",
+            "button_text": "Alle anzeigen"
+          }
+        },
+        "collection_7ikAAh": {
+          "type": "collection",
+          "settings": {
+            "tab_title": "Utique Kollektion",
+            "collection": "black-utique",
             "description": "",
             "button_text": "Alle anzeigen"
           }
@@ -190,8 +190,8 @@
         }
       },
       "block_order": [
-        "collection_7ikAAh",
         "collection_gRbYPe",
+        "collection_7ikAAh",
         "collection_Jyzpyq",
         "collection_xgUpzQ",
         "collection_3WBTm3"
