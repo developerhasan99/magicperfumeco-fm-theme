@@ -2,6 +2,8 @@
   Goal line in the classic top bar (sections/offer-timebar.liquid): after the countdown, or in its own slot after
   the offer when the countdown is off. Shown on the markets listed in the section's "Goal line" settings (empty list = every market).
 
+  Setting "Goals" = Kite only: no bottle steps; one marker per Kite goal (by cart total) and the sentence names
+  the next one ("Füge €12 hinzu und erhalte kostenlosen Versand"). Otherwise, as below:
   One sentence about the next discount step (the BFCM offer: "Füge 1 weitere hinzu und erhalte 30% RABATT") above one
   track with a plain marker for every goal, no values on the track:
   - the discount steps from the "Discount steps" setting (bottles:percent). Display only: the discount comes from
@@ -107,6 +109,7 @@
     data-market="{{ localization.market.handle | escape }}"
     data-money="{{ 0 | money_without_trailing_zeros | escape }}"
     data-total="{{ cart.total_price }}"
+    data-mode="{{ st.goal_mode | escape }}"
     data-steps="{{ st.goal_steps | escape }}"
     data-ref="{{ tg_ref }}"
     data-cart-url="{{ routes.cart_url }}"
@@ -145,6 +148,10 @@
       <span data-tg-msg="unlocked">{{ st.goal_text_unlocked | escape }}</span>
       <span data-tg-msg="done">{{ st.goal_text_done | escape }}</span>
       <span data-tg-label="pct">{{ st.goal_label_pct | escape }}</span>
+      <span data-tg-msg="kite_next">{{ st.goal_text_kite_next | escape }}</span>
+      <span data-tg-msg="kite_done">{{ st.goal_text_kite_done | escape }}</span>
+      <span data-tg-label="gift">{{ st.goal_label_gift | escape }}</span>
+      <span data-tg-label="ship">{{ st.goal_label_ship | escape }}</span>
       <span data-tg-word="one">{{ st.goal_word_one | escape }}</span>
       <span data-tg-word="many">{{ st.goal_word_many | escape }}</span>
     </span>

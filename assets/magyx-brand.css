@@ -448,12 +448,46 @@
   color: var(--mgx-white);
   text-shadow: 0 0 8px rgba(255, 59, 59, 0.55);
 }
+/* Scrolling: one line, two copies of the text, the rail slides by one copy. Kept here, not in tailwind-compiled.css,
+   so a Tailwind rebuild cannot drop it. */
+.card__promo-marquee {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.card__promo-marquee-rail {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  will-change: transform;
+  animation: cardPromoMarquee 14s linear infinite;
+}
+.card__promo-marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+.card__promo-marquee-text {
+  display: inline-block;
+  flex: 0 0 auto;
+  line-height: 1;
+}
+.card__promo-marquee-dot {
+  display: block;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+@keyframes cardPromoMarquee {
+  to { transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card__promo-marquee-rail { animation: none; }
+}
 .mgx-card .card__promo-marquee-group {
   gap: 10px;
   padding-inline-end: 10px;
 }
 .mgx-card .card__promo-marquee-text {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
 }
 .mgx-card .card__promo-marquee-dot {

@@ -160,9 +160,15 @@
       font-size: 12px;
       letter-spacing: 0.18em;
     }
+    /* Always two lines: the small line on top, the offer under it (no longer depends on the text being long). */
     #shopify-section-{{ section.id }} .mgx-tb__lead {
+      flex-basis: 100%;
       font-size: 16px;
       line-height: 22px;
+      text-align: right;
+    }
+    #shopify-section-{{ section.id }} .mgx-tb--no-timer .mgx-tb__lead {
+      text-align: center;
     }
     #shopify-section-{{ section.id }} .mgx-tb__timer {
       flex: 1 1 50%;
@@ -458,6 +464,17 @@
         "info": "E.g. de. With Weglot the line is hidden on pages translated to another language. Empty = no Weglot check."
       },
       {
+        "type": "select",
+        "id": "goal_mode",
+        "label": "Goals",
+        "options": [
+          { "value": "steps", "label": "Bottle discount steps + Kite markers" },
+          { "value": "kite", "label": "Kite goals only (cart value)" }
+        ],
+        "default": "steps",
+        "info": "Kite only: the same goals as the Kite bar in the cart; the sentence names the next one."
+      },
+      {
         "type": "text",
         "id": "goal_steps",
         "label": "Discount steps",
@@ -504,6 +521,31 @@
         "id": "goal_label_pct",
         "label": "Label, discount",
         "default": "[pct] RABATT"
+      },
+      {
+        "type": "text",
+        "id": "goal_text_kite_next",
+        "label": "Text, next Kite goal",
+        "info": "Kite only. [amount] = still to spend, [reward] = the goal's label",
+        "default": "Füge [amount] hinzu und erhalte [reward]"
+      },
+      {
+        "type": "text",
+        "id": "goal_text_kite_done",
+        "label": "Text, every Kite goal reached",
+        "default": "Alle Geschenke freigeschaltet"
+      },
+      {
+        "type": "text",
+        "id": "goal_label_gift",
+        "label": "Label, Kite free gift",
+        "default": "50ml Mystery-Duft"
+      },
+      {
+        "type": "text",
+        "id": "goal_label_ship",
+        "label": "Label, Kite free shipping",
+        "default": "kostenlosen Versand"
       },
       {
         "type": "text",

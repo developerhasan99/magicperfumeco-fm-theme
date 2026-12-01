@@ -51,7 +51,7 @@
         (rv.marketValues || []).forEach(function (m) {
           if (m && m.handle === market && parseFloat(m.value) > 0) amount = parseFloat(m.value);
         });
-        if (amount > 0) out.push({ amount: Math.round(amount * 100) });
+        if (amount > 0) out.push({ amount: Math.round(amount * 100), kind: s.goalType === 'FREE_GIFT' ? 'gift' : 'ship' });
       });
     });
     return out.sort(function (a, b) { return a.amount - b.amount; });
@@ -103,7 +103,9 @@
       var el = root.querySelector('.tb-goal__src [' + attr + '="' + name + '"]');
       return el ? el.textContent.trim() : '';
     };
-    var steps = parseSteps(root.dataset.steps);
+    // Mode "kite" (setting "Goals"): only Kite's goals, by cart total; the sentence names the next one. Else bottle steps.
+    var kite = root.dataset.mode === 'kite';
+    var steps = kite ? [] : parseSteps(root.dataset.steps);
     var ref = parseInt(root.dataset.ref, 10) || 0;
     var total = parseInt(root.dataset.total, 10) || 0;
     var items = [];
@@ -121,6 +123,10 @@
     function pct(value) { return String(Math.round(value * 10) / 10).replace('.', ',') + '%'; }
     function bottleWord(n) { return n + ' ' + src('data-tg-word', n === 1 ? 'one' : 'many'); }
     function capital(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+    function money(c) { return (root.dataset.money || '0').replace(/\d+(?:[.,]\d+)?/, String(Math.ceil(c / 100))); }
+    function reward(m) { return src('data-tg-label', m.kind === 'gift' ? 'gift' : 'ship'); }
+    // Kite mode: [amount] / [reward] are written like [n] / [pct] (bold / red).
+    function kiteText(name) { return src('data-tg-msg', name).replace('[amount]', '[n]').replace('[reward]', '[pct]'); }
 
     function pctAt(b) {
       var out = 0;
@@ -137,12 +143,19 @@
 
     function build() {
       var at = {};
+      if (kite) {
+        (goals || []).forEach(function (g) {
+          if (!at[g.amount]) at[g.amount] = { at: g.amount, step: null, goals: [], kind: g.kind };
+          at[g.amount].goals.push(g);
+        });
+      } else {
       steps.forEach(function (s) { at[s.n] = { at: s.n, step: s, goals: [] }; });
       (goals || []).forEach(function (g) {
         var n = bottlesFor(g.amount);
         if (n === null) return;
         (at[n] = at[n] || { at: n, step: null, goals: [] }).goals.push(g);
       });
+      }
       marks = Object.keys(at).map(function (k) { return at[k]; }).sort(function (a, b) { return a.at - b.at; });
       marksEl.textContent = '';
       marks.forEach(function (m, i) {
@@ -155,11 +168,12 @@
     }
 
     function fillPercent() {
-      if (!marks.length || !bottles) return 0;
+      var have = kite ? total : bottles;
+      if (!marks.length || have <= 0) return 0;
       var prev = 0;
       for (var i = 0; i < marks.length; i++) {
         var at = marks[i].at;
-        if (bottles < at) return ((i + (bottles - prev) / (at - prev)) / marks.length) * 100;
+        if (have < at) return ((i + (have - prev) / (at - prev)) / marks.length) * 100;
         prev = at;
       }
       return 100;
@@ -168,6 +182,12 @@
     // The sentence: the next discount step, or the top discount once every step is reached.
     // { template, values } so the numbers can stand out: [pct] red and bold, [n] bold.
     function message() {
+      if (kite) {
+        var goal = null;
+        for (var k = 0; k < marks.length; k++) if (total < marks[k].at) { goal = marks[k]; break; }
+        if (!goal) return { done: true, template: kiteText('kite_done'), values: {} };
+        return { done: false, template: kiteText('kite_next'), values: { n: money(goal.at - total), pct: reward(goal) } };
+      }
       var next = null;
       for (var i = 0; i < steps.length; i++) if (bottles < steps[i].n) { next = steps[i]; break; }
       if (!next) return { done: true, next: null, template: src('data-tg-msg', 'done'), values: { pct: pct(steps.length ? steps[steps.length - 1].pct : 0) } };
@@ -190,7 +210,7 @@
         }
         var b = document.createElement('b');
         b.className = token[1] === 'pct' ? 'tb-goal__hot' : 'tb-goal__num';
-        b.textContent = values[token[1]] || '';
+        b.textContent = i === 0 ? capital(values[token[1]] || '') : values[token[1]] || '';
         text.appendChild(b);
       });
     }
@@ -242,7 +262,7 @@
     var nextMarkerSet = false;
 
    marks.forEach(function (m) {
-   var on = bottles >= m.at;
+   var on = (kite ? total : bottles) >= m.at;
 
    m.goals.forEach(function (g) {
     if (total < g.amount) on = false;
@@ -269,6 +289,19 @@
    });
 
 
+      if (kite) {
+        // Kite goals reached now; one newly crossed by this cart update is announced first.
+        var got = marks.filter(function (m) { return total >= m.at; }).map(function (m) { return m.at; });
+        var newly = animate && reachedSteps ? marks.filter(function (m) { return got.indexOf(m.at) >= 0 && reachedSteps.indexOf(m.at) < 0; }) : [];
+        reachedSteps = got;
+        if (newly.length && !reduceMotion) {
+          flash(src('data-tg-msg', 'unlocked').replace('[rewards]', '[pct]'), { pct: reward(newly[newly.length - 1]) });
+          return;
+        }
+        if (!flashing) writeLine(msg.template, msg.values);
+        return;
+      }
+
       // Discount steps reached now; a step newly crossed by this cart update is announced first.
       var now = steps.filter(function (s) { return bottles >= s.n; });
       var fresh = animate && reachedSteps ? now.filter(function (s) { return reachedSteps.indexOf(s.n) < 0; }) : [];
@@ -276,21 +309,25 @@
 
       if (fresh.length && !reduceMotion) {
         var top = fresh[fresh.length - 1];
-        flashing = true;
-        root.classList.remove('is-flash');
-        void text.offsetWidth;
-        root.classList.add('is-flash');
-        writeLine(src('data-tg-msg', 'unlocked').replace('[rewards]', src('data-tg-label', 'pct')), { pct: pct(top.pct) });
-        clearTimeout(flashTimer);
-        flashTimer = setTimeout(function () {
-          flashing = false;
-          root.classList.remove('is-flash');
-          render(false);
-        }, FLASH);
+        flash(src('data-tg-msg', 'unlocked').replace('[rewards]', src('data-tg-label', 'pct')), { pct: pct(top.pct) });
         return;
       }
       if (flashing) return;
       writeLine(msg.template, msg.values);
+    }
+
+    function flash(template, values) {
+      flashing = true;
+      root.classList.remove('is-flash');
+      void text.offsetWidth;
+      root.classList.add('is-flash');
+      writeLine(template, values);
+      clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () {
+        flashing = false;
+        root.classList.remove('is-flash');
+        render(false);
+      }, FLASH);
     }
 
     function applyCart(cart, animate) {
@@ -316,7 +353,7 @@
       }
       build();
       render(false);
-      root.classList.add('is-ready');
+      root.classList.toggle('is-ready', !kite || marks.length > 0); // kite mode without Kite goals: no line
     }
 
     // Kite's settings: retry ~12 s. Without a saved copy the line waits up to ~4 s, then shows the steps alone.
