@@ -24,16 +24,17 @@
         "image": "shopify://shop_images/MAGYX_Site_Header.webp",
         "mobile_layout": "below",
         "fade_color": "#ece1cf",
-        "show_social_proof": false,
+        "show_social_proof": true,
         "social_proof_style": "pill",
+        "star_color": "#f5a623",
         "social_proof_eyebrow": "Geliebt von über 10.000 Parfumliebhabern",
-        "rating_text": "4,6/5 Sterne · 10.000+ Bewertungen",
-        "social_proof_text": "Über 10.000 Kunden kennen die Antwort bereits.",
+        "rating_text": "4,8/5 Sterne · 1.400+ Bewertungen",
+        "social_proof_text": "",
         "text_tone": "dark",
-        "heading": "Bestseller",
-        "subheading": "Ohne Flasche und Logo: Würdest du den Unterschied bemerken?",
-        "text": "",
-        "microcopy": "Unsere meistgekauften Düfte.",
+        "heading": "Finde den Duft, der sie an dich denken lässt.",
+        "subheading": "Die erste Wahl für designerinspirierte Parfums.",
+        "text": "Kreiert von denselben Parfumexperten, die hinter einigen der bekanntesten Düfte der Welt stehen.",
+        "microcopy": "Glaub uns nicht. Teste selbst.",
         "buttons_bottom": false,
         "button_1_label": "",
         "button_1_link": "",
@@ -84,8 +85,7 @@
             "position": 8,
             "device": "both",
             "video": "shopify://files/videos/magic_perfume_FinnjaV_DuftWieVery_5b40c218.mov",
-            "video_url": "",
-            "product": "bundle-and-save"
+            "video_url": ""
           }
         },
         "fuel05_ugc_video_lp1Ab4": {
@@ -94,8 +94,7 @@
             "position": 4,
             "device": "both",
             "video": "shopify://files/videos/magic_perfume_Anna_SophiaZ_DuftWieLIBR_64e5df0c.mov",
-            "video_url": "",
-            "product": "bundle-and-save"
+            "video_url": ""
           }
         },
         "fuel05_ugc_video_lp1Wq2": {
@@ -104,8 +103,7 @@
             "position": 2,
             "device": "both",
             "video": "shopify://files/videos/05_ROAS1.59_11.08_Arbitrage_HighOilConcentration_V2_9x16.mp4",
-            "video_url": "",
-            "product": "bundle-and-save"
+            "video_url": ""
           }
         }
       },
