@@ -1055,7 +1055,7 @@
                 {%- when 'selling_fast' -%}
                   {% render 'selling-fast', block: block %}
                 {% when 'reactive_atc' %}
-                  {% render 'reactive-atc' %}
+                  {% render 'reactive-atc', hide_30ml: block.settings.hide_30ml %}
                 {% when 'similar_scents' %}
                   {% if product.metafields.custom.similar_scents != blank %}
                     <p class="text-base font-serif leading-tight">Parfums mit ähnlichen Duftnoten:</p>
@@ -1229,7 +1229,16 @@
     },
     {
       "type": "reactive_atc",
-      "name": "Reactive ATC"
+      "name": "Reactive ATC",
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "hide_30ml",
+          "label": "Hide the 30 ml size",
+          "info": "Only the size buttons on this template: 30 ml is not shown and cannot be picked.",
+          "default": false
+        }
+      ]
     },
     {
       "type": "expanded_notes",
