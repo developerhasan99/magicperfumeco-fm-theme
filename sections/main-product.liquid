@@ -795,6 +795,8 @@
                     </div>
                   {%- endfor -%}
                 </div>
+                {%- comment -%} EU rewrite pack 4 Dec: methods verified in a DE + AT test checkout (card, Klarna). {%- endcomment -%}
+                <p class="mgx-pay-line" style="margin:8px 0 0;font-size:13px;line-height:1.4;color:#555;text-align:center;">Bezahlen mit Klarna oder Karte</p>
               {%- when 'delivery_deadline' -%}
                 <div
                   class="blocky blocky-text-{{ block.settings.text_alignment }} blocky-flex-{{ block.settings.text_layout }}"
