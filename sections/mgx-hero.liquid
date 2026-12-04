@@ -25,6 +25,11 @@
   endif
 -%}
 
+{%- comment -%} Speed (4 Dec): the hero photo is a CSS background, which the browser finds late; preload it for the first hero on the page. {%- endcomment -%}
+{%- if section.index <= 2 -%}
+  {%- if img_mobile != blank -%}<link rel="preload" as="image" href="{{ img_mobile | image_url: width: 1400 }}" media="(max-width: 700px)" fetchpriority="high">{%- endif -%}
+  {%- if s.image != blank -%}<link rel="preload" as="image" href="{{ s.image | image_url: width: 2400 }}" media="(min-width: 701px)" fetchpriority="high">{%- endif -%}
+{%- endif -%}
 <style>
   #mgx-hero-{{ section.id }} {
     position: relative;
