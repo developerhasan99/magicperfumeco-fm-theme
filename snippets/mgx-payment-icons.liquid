@@ -1,7 +1,7 @@
 {%- comment -%}
   Payment methods row under the buy button: quantity-breaker and reactive-atc.
-  Shopify's own full-colour icons: PayPal, Klarna, SEPA-Lastschrift, eps,
-  Apple Pay, Google Pay, Visa, Mastercard (Amex dropped, Klarna added 21.10.2026). A fixed list, not
+  Shopify's own full-colour icons: Klarna, Apple Pay, Google Pay, Visa,
+  Mastercard (PayPal, eps and SEPA dropped 04.12.2026: checkout offers card + Klarna only) (Amex dropped, Klarna added 21.10.2026). A fixed list, not
   shop.enabled_payment_types: that one changes with the shopper's market.
   'sepadirectdebit' is the payment_icons name for SEPA Direct Debit
   (Lastschrift), not 'sepa_direct_debit'.
@@ -12,7 +12,7 @@
   Usage:
   {% render 'mgx-payment-icons' %}
 {%- endcomment -%}
-{%- assign mgx_pay_types = 'paypal,klarna,sepadirectdebit,eps,apple_pay,google_pay,visa,master' | split: ',' -%}
+{%- assign mgx_pay_types = 'klarna,apple_pay,google_pay,visa,master' | split: ',' -%}
 <ul class="mgx-pay-icons" role="list" aria-label="Zahlungsmethoden">
   {%- for type in mgx_pay_types -%}
     <li>{{ type | payment_type_svg_tag: class: 'mgx-pay-icons__icon' | replace: '>SEPA Direct Debit<', '>SEPA-Lastschrift<' }}</li>
