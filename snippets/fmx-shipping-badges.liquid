@@ -19,9 +19,9 @@
 {%- endcomment -%}
 {%- liquid
   if localization.country.iso_code == 'DE'
-    assign badge_delivery = 'Versand in 48 Stunden aus Berlin'
+    assign badge_delivery = 'Versand werktags innerhalb von 24 Std. · Lieferung in 3–5 Werktagen'
   else
-    assign badge_delivery = 'Lieferung nach ' | append: localization.country.name | append: ' in 5 Werktagen'
+    assign badge_delivery = 'Lieferung nach ' | append: localization.country.name | append: ' in 3–5 Werktagen'
   endif
   assign badge_carrier = 'Sicherer Versand mit DPD &amp; DHL'
   assign badge_guarantee = '60 Tage Geld-zurück-Garantie'

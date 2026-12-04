@@ -301,7 +301,7 @@
         "stack_6N8KaP": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Hält 8–12 Stunden auf der Haut",
+            "stack_heading": "Hält 12+ Stunden auf der Haut",
             "stack_subheading": "Hält länger als die meisten Designer-EDTs"
           }
         },
@@ -355,7 +355,7 @@
       "name": "Stacks Up",
       "settings": {
         "background_color": "#f7f7f7",
-        "title": "Wie MagicPerfume im Vergleich zur Konkurrenz abschneidet",
+        "title": "So schneidet Magic Perfume im Vergleich ab",
         "btn_text": "Alle anzeigen",
         "btn_url": "shopify://collections/all",
         "padding_top": 8,

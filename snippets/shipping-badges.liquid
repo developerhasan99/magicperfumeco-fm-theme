@@ -32,9 +32,9 @@
       <span class="shipping-badges__icon" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span>
     </span>
     {%- if localization.country.iso_code == 'DE' -%}
-      <span class="shipping-badges__text">Versand in 48 Stunden aus Berlin</span>
+      <span class="shipping-badges__text">Versand werktags innerhalb von 24 Std. · Lieferung in 3–5 Werktagen</span>
     {%- else -%}
-      <span class="shipping-badges__text">Lieferung nach {{ localization.country.name }} in 5 Werktagen</span>
+      <span class="shipping-badges__text">Lieferung nach {{ localization.country.name }} in 3–5 Werktagen</span>
     {%- endif -%}
   </div>
   <div class="shipping-badges__item">

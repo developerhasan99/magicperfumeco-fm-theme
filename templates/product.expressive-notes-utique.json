@@ -175,7 +175,7 @@
           "settings": {
             "heading": "Wie lange hält das Parfum?",
             "icon": "none",
-            "content": "<p>Das Parfum hält je nach Person und Anwendungsart unterschiedlich lange an. Auf die Haut gesprüht hält es dank unserer Formel und 35 % Parfumölkonzentration 8 bis sogar 12 Stunden und länger. Nach einer längeren Zeitspanne verblasst der Duft.</p>",
+            "content": "<p>Dank 35 % Parfumöl hält der Duft 12 Stunden und länger auf der Haut. Wie lange genau, hängt von Hauttyp und Anwendung ab. Tipp: auf die Pulspunkte sprühen.</p>",
             "page": ""
           }
         },
@@ -438,7 +438,7 @@
         "stack_6Lb6R6": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Hält 8–12 Stunden auf der Haut",
+            "stack_heading": "Hält 12+ Stunden auf der Haut",
             "stack_subheading": "Hält länger als die meisten Designer-EDTs",
             "others": "partial"
           }
@@ -496,7 +496,7 @@
       "name": "Stacks Up",
       "settings": {
         "background_color": "#f7f7f7",
-        "title": "Wie MagicPerfume im Vergleich zur Konkurrenz abschneidet",
+        "title": "So schneidet Magic Perfume im Vergleich ab",
         "show_others": true,
         "others_label": "Andere Dupes",
         "partial_note": "⊖ = je nach Marke unterschiedlich",

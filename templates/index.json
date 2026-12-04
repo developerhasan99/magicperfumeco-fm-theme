@@ -145,7 +145,7 @@
         "collection_gRbYPe": {
           "type": "collection",
           "settings": {
-            "tab_title": "Bestsellers",
+            "tab_title": "Bestseller",
             "collection": "best-sellers",
             "description": "",
             "button_text": "Alle anzeigen"
@@ -569,7 +569,7 @@
         "stack_WRLjfe": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Hält 8–12 Stunden auf der Haut",
+            "stack_heading": "Hält 12+ Stunden auf der Haut",
             "stack_subheading": "Hält länger als die meisten Designer-EDTs",
             "others": "partial"
           }
@@ -1131,7 +1131,7 @@
           "settings": {
             "heading": "Wie lange hält der Duft?",
             "icon": "none",
-            "row_content": "<p>Das Parfum hält je nach Person und Anwendungsart unterschiedlich lange an. Auf die Haut gesprüht hält es dank unserer Formel und 20 % Parfumölkonzentration 8 bis sogar 12 Stunden und länger. Nach einer längeren Zeitspanne verblasst der Duft.</p>",
+            "row_content": "<p>Dank 20 % Parfumöl hält der Duft 12 Stunden und länger auf der Haut. Wie lange genau, hängt von Hauttyp und Anwendung ab. Tipp: auf die Pulspunkte sprühen.</p>",
             "page": ""
           }
         },
