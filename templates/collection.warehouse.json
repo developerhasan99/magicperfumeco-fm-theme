@@ -25,7 +25,7 @@
           "type": "guarantee",
           "settings": {
             "icon": "shopify://shop_images/sandwatch_1.svg",
-            "text": "Gaat 12+ uur mee"
+            "text": "Hält 12+ Stunden"
           }
         },
         "guarantee_dj8L3P": {
@@ -39,47 +39,47 @@
           "type": "guarantee",
           "settings": {
             "icon": "shopify://shop_images/sheild-star_1.svg",
-            "text": "60 dagen geld-terug-garantie"
+            "text": "60 Tage Geld-zurück-Garantie"
           }
         },
         "step_LtcMtm": {
           "type": "step",
           "settings": {
-            "step_title": "Erhalte 30 % Rabatt auf deinen gesamten Warenkorb",
-            "step_description": "Välj dina favoritdofter och lägg dem i varukorgen"
+            "step_title": "01 Wähle so viele deiner Lieblingsdüfte, wie du willst",
+            "step_description": "Und leg sie in den Warenkorb"
           }
         },
         "step_TE39pF": {
           "type": "step",
           "settings": {
-            "step_title": "Mit den Paketen sparst du noch mehr!",
-            "step_description": "Kauf 3 – spar 40%. Kauf 6 – spar 48%."
+            "step_title": "02 Erhalte 30 % RABATT AUF DIE GESAMTE BESTELLUNG!",
+            "step_description": "Wir haben zu viel auf Lager und müssen 100.000 Flaschen loswerden. Greif zu!"
           }
         },
         "step_gdQU8e": {
           "type": "step",
           "settings": {
-            "step_title": "Bestellwert von mindestens 65 Euros",
-            "step_description": "Erhalte KOSTENLOSEN Versand und KOSTENLOSE Geschenke!"
+            "step_title": "03 Je mehr du in den Warenkorb legst, desto mehr Extras bekommst du!",
+            "step_description": "Gratis-Flaschen je nach Bestellwert!"
           }
         }
       },
       "block_order": [
-        "guarantee_p8Fdjr",
-        "guarantee_dj8L3P",
-        "guarantee_bTLyzF",
         "step_LtcMtm",
         "step_TE39pF",
-        "step_gdQU8e"
+        "step_gdQU8e",
+        "guarantee_p8Fdjr",
+        "guarantee_dj8L3P",
+        "guarantee_bTLyzF"
       ],
       "name": "Collection Header",
       "settings": {
         "background_color": "#242833",
-        "bg_image": "shopify://shop_images/payday_banner_magic_no_bottles.jpg",
-        "bg_mobile_image": "shopify://shop_images/payday_mobile_Nobottles.jpg",
+        "bg_image": "shopify://shop_images/warehouse_banner_shade_desk_magyx.jpg",
+        "bg_mobile_image": "shopify://shop_images/warehouse_banner_shade_mobile_magyx.jpg",
         "social_proof_text": "Von über 10.000 zufriedenen Duftliebhabern empfohlen",
-        "collection_title": "Sonderangebot zum Zahltag!",
-        "collection_description": "Kauf deine Lieblingsdüfte zu noch günstigeren Preisen! Und spar mit Paketangeboten noch mehr!",
+        "collection_title": "WIR HABEN ES RICHTIG VERBOCKT 😂",
+        "collection_description": "JETZT GIBT’S PARFUMS FAST GESCHENKT",
         "btn_link": "",
         "btn_text": "",
         "padding_top": 72,
@@ -108,7 +108,8 @@
         "show_collection_description": true,
         "show_collection_image": false,
         "color_scheme": "scheme-2"
-      }
+      },
+      "disabled": true
     },
     "product-grid": {
       "type": "main-collection-product-grid",
@@ -127,7 +128,8 @@
         "enable_sorting": true,
         "columns_mobile": "2",
         "padding_top": 0,
-        "padding_bottom": 60
+        "padding_bottom": 60,
+        "enable_search": true
       }
     }
   },
