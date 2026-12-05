@@ -76,10 +76,18 @@
             "subtext": "<p>Kurfürstendamm 11, 10719 Berlin, Deutschland&nbsp;</p><p>E-Mail: hello@magicperfume.co · Anbieterinformationen<br/><br/><br/><br/></p>",
             "show_social": false
           }
+        },
+        "link_list_occasion": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Duft finden",
+            "menu": "footer-shop-occasion"
+          }
         }
       },
       "block_order": [
         "text_x89MfR",
+        "link_list_occasion",
         "link_list_Fhdw8K",
         "text_RP9BNp"
       ],
