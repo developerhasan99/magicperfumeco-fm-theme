@@ -1206,11 +1206,16 @@
       "settings": {
         "include_margins": true
       }
+    },
+    "home_tiles": {
+      "type": "home-tiles",
+      "settings": {}
     }
   },
   "order": [
     "black_friday_hero",
     "mgx_hero_home",
+    "home_tiles",
     "custom_liquid_FjGk39",
     "home_hero_XQyQrf",
     "custom_liquid_eKxmcG",
