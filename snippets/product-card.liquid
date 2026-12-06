@@ -102,6 +102,7 @@
   {% if product.metafields.custom.inspiration != blank %}
     <div class="mgx-card__insp">
       <span class="mgx-card__thumb">
+        {%- if product.metafields.custom.inspiration.value.image != blank -%}
         <img
           src="{{ product.metafields.custom.inspiration.value.image | image_url: width: 120 }}"
           alt="{{ product.metafields.custom.inspiration.value.image.alt | escape }}"
@@ -109,6 +110,7 @@
           height="44"
           loading="lazy"
         >
+        {%- endif -%}
       </span>
       <div>
         <p class="mgx-card__insp-label">Inspiriert von:</p>
