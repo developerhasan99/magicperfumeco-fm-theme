@@ -15,7 +15,7 @@
 <div
   id="{{ section.id }}"
   class="section-{{ section.id }}-padding bg-cover bg-center"
-  style="background-color: {{ section.settings.background_color }}; background-image: url('{{ section.settings.background_image | image_url }}');">
+  style="background-color: {{ section.settings.background_color }};{% if section.settings.background_image != blank %} background-image: url('{{ section.settings.background_image | image_url }}');{% endif %}">
   <div class="page-width">
     <div class="flex items-center justify-between mb-6">
       <div>
