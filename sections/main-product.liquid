@@ -1206,8 +1206,9 @@
       endif
     -%}
 
+    {%- capture ld_prod -%}{{ product | structured_data }}{%- endcapture -%}
     <script type="application/ld+json">
-      {{ product | structured_data }}
+      {%- render 'ld-add-rating', json: ld_prod, product: product -%}
     </script>
 
   </div>
