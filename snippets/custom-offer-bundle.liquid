@@ -58,11 +58,29 @@
     <div class="text-lg font-semibold text-black leading-normal">
       Das entspricht nur {{ product.price | divided_by: product.metafields.custom.bundle_size | money }} pro Flasche
     </div>
-    {% if product.compare_at_price > product.price %}
-      {% assign you_save = product.compare_at_price | minus: product.price %}
+    {%- liquid
+  assign fmx_n = product.metafields.custom.bundle_size.value | default: product.metafields.custom.choose_your_fragrances_options.value | default: 0 | plus: 0
+  assign fmx_ml = product.metafields.custom.select_bundle_dropdown_ml.value | default: '50' | append: '' | downcase | remove: 'ml' | remove: ' ' | strip | append: 'ml'
+  assign fmx_ref = all_products['magic-perfume-no-338m']
+  assign fmx_unit = 0
+  for fmx_v in fmx_ref.variants
+    assign fmx_vt = fmx_v.title | downcase | remove: ' '
+    if fmx_vt == fmx_ml
+      assign fmx_unit = fmx_v.price
+    endif
+  endfor
+  assign fmx_save = 0
+  if fmx_unit > 0 and fmx_n > 1
+    assign fmx_save = fmx_unit | times: fmx_n | minus: product.price
+  endif
+  if fmx_save <= 0 and product.compare_at_price > product.price
+    assign fmx_save = product.compare_at_price | minus: product.price
+  endif
+-%}
+    {% if fmx_save > 0 %}
       <div class="inline-flex items-center gap-1 mt-2 mgx-badge-sale-soft font-bold text-sm rounded-full py-1 px-2 border border-solid mgx-border-sale">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5H11l-1 8.5L19.5 10H13z"></path></svg>
-        Du sparst heute {{ you_save | money }}
+        Du sparst heute {{ fmx_save | money }}
       </div>
     {% endif %}
   </div>
