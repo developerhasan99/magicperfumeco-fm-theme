@@ -156,37 +156,6 @@
         "disabled": true,
         "settings": {}
       },
-      "16803653808412383594": {
-        "type": "shopify://apps/ysms-sms-marketing/blocks/back_in_stock/100124b5-2f57-4ba4-97a3-a4d223780a62",
-        "disabled": false,
-        "settings": {
-          "button_label": "Benachrichtige mich, wenn verfügbar",
-          "title": "Benachrichtige mich, wenn verfügbar",
-          "subtitle": "Wir benachrichtigen dich, sobald dieses Produkt wieder verfügbar ist",
-          "button_label_modal": "Benachrichtige mich, wenn verfügbar",
-          "note": "<p>Du bekommst eine SMS, sobald das Produkt wieder verfügbar ist. Die Anmeldung für diese Benachrichtigung ist keine Einwilligung in Werbe-SMS.</p>",
-          "success_message": "Wir benachrichtigen dich, sobald das Produkt wieder verfügbar ist.",
-          "error_message": "Bitte überprüfe deine Telefonnummer.",
-          "product_tags": "",
-          "target_selector": "",
-          "remove_target": true,
-          "background_color": "#FFFFFF",
-          "text_color": "#121212",
-          "button_color": "#121212",
-          "button_label_color": "#FFFFFF",
-          "outline_button_color": "#121212",
-          "input_label_color": "#121212",
-          "input_color": "#ffffff",
-          "outline_input_color": "#121212",
-          "border_radius_modal": 12,
-          "padding_modal": 24,
-          "border_radius_button": 4,
-          "outline_button_width": 1,
-          "border_radius_input": 4,
-          "outline_input_width": 1,
-          "brand": false
-        }
-      },
       "18228966181090706294": {
         "type": "shopify://apps/selleasy/blocks/app-embed/790c1a03-a71f-4bc1-9869-00dad526d3c2",
         "disabled": false,
@@ -228,23 +197,8 @@
           "button_text_color": "#ffffff"
         }
       },
-      "8218531531362863771": {
-        "type": "shopify://apps/kite-discount-free-gift/blocks/app-embed/2c7302c4-455d-4078-a829-48563ba26089",
-        "disabled": false,
-        "settings": {}
-      },
       "12995158295224700252": {
         "type": "shopify://apps/insureful/blocks/app-embed/9d68bce0-511b-458e-a75c-59b30247783c",
-        "disabled": false,
-        "settings": {}
-      },
-      "18348123794867637515": {
-        "type": "shopify://apps/wiz/blocks/app-embed/240b6bc0-e686-4c07-8fde-eb7ee1949893",
-        "disabled": false,
-        "settings": {}
-      },
-      "687748571449776701": {
-        "type": "shopify://apps/voluum/blocks/app-block/6bb81c29-e33c-42c4-b756-dd9ebccb13b2",
         "disabled": false,
         "settings": {}
       },
@@ -290,6 +244,16 @@
       "10912811961125325620": {
         "type": "shopify://apps/absolutely/blocks/absolutely_extension/121741f7-5296-410e-8ae4-71174169eced",
         "disabled": false,
+        "settings": {}
+      },
+      "17809907239693950494": {
+        "type": "shopify://apps/ribbon/blocks/ribbon-embed/01a23cea-d3f8-7e72-822f-5d890ab6ddd4",
+        "disabled": false,
+        "settings": {}
+      },
+      "8218531531362863771": {
+        "type": "shopify://apps/kite-discount-free-gift/blocks/app-embed/2c7302c4-455d-4078-a829-48563ba26089",
+        "disabled": true,
         "settings": {}
       }
     },
