@@ -1,3 +1,4 @@
+{%- assign mgx_fc_block = 'lancôme,lancome,yves saint laurent,ysl,saint laurent,thierry mugler,mugler,maison francis kurkdjian,francis kurkdjian,mfk,giorgio armani,armani,emporio armani,valentino,prada,ralph lauren,azzaro,viktor&rolf,viktor & rolf,maison margiela,margiela,diesel,cacharel,creed,bottega veneta,balenciaga' | split: ',' -%}
 {% comment %}
   Collection filter bar in the style of theessencevault.co.uk, as on magyx.whop.site, built on the
   store's own Shopify filters (Search & Discovery: price, season, occasion, brand), so the groups
@@ -110,6 +111,8 @@
                   assign off = true
                 endif
               -%}
+              {%- assign mgx_lbl = value.label | downcase | strip -%}
+              {%- if mgx_fc_block contains mgx_lbl and value.active == false -%}{%- continue -%}{%- endif -%}
               <label class="mgx-fc-opt{% if off %} is-off{% endif %}">
                 <input type="checkbox" name="{{ value.param_name | escape }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if off %} disabled{% endif %}>
                 <span class="mgx-fc-label">{{ value.label | escape }}</span>
@@ -198,6 +201,8 @@
                   assign off = true
                 endif
               -%}
+              {%- assign mgx_lbl = value.label | downcase | strip -%}
+              {%- if mgx_fc_block contains mgx_lbl and value.active == false -%}{%- continue -%}{%- endif -%}
               <label class="mgx-fc-opt{% if off %} is-off{% endif %}">
                 <input type="checkbox" name="{{ value.param_name | escape }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if off %} disabled{% endif %}>
                 <span class="mgx-fc-label">{{ value.label | escape }}</span>
