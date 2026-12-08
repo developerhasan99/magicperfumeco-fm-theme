@@ -63,7 +63,9 @@
     },
     "collection_faq": {
       "type": "collection-faq",
-      "settings": {}
+      "settings": {
+        "heading": "Häufige Fragen"
+      }
     }
   },
   "order": [
