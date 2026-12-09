@@ -86,5 +86,9 @@
       assign ar_json = ar_json | slice: 0, ar_n | append: ar_add | append: '}'
     endif
   endif
+  comment
+    9 Dec 2026 (MP only): itemCondition + return policy ref on every Offer.
+  endcomment
+  assign ar_json = ar_json | replace: '"@type":"Offer",', '"@type":"Offer","itemCondition":"https:\/\/schema.org\/NewCondition","hasMerchantReturnPolicy":{"@id":"https:\/\/magicperfume.co\/#returnpolicy"},'
   echo ar_json
 -%}

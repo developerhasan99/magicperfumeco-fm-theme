@@ -363,6 +363,7 @@ body {
     </script>
     <script src="{{ 'mgx-aria-de.js' | asset_url }}" defer="defer"></script>
     {%- render 'mp-merchant-policy' -%}
+    {%- render 'mp-collection-ld' -%}
 </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
