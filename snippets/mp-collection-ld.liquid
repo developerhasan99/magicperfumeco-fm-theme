@@ -1,11 +1,10 @@
 {%- comment -%} 9 Dec 2026: CollectionPage + ItemList + German BreadcrumbList on collection pages (AI SEO MP-3). {%- endcomment -%}
 {%- if request.page_type == 'collection' and collection -%}
 {%- assign _cu = request.origin | append: request.path -%}
-{%- assign _root = routes.root_url | remove_last: '/' -%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"CollectionPage","@id":{{ _cu | append: '#collection' | json }},"url":{{ _cu | json }},"name":{{ collection.title | json }},{% if collection.description != blank %}"description":{{ collection.description | strip_html | strip_newlines | truncate: 300 | json }},{% endif %}"inLanguage":{{ request.locale.iso_code | json }},"isPartOf":{"@type":"WebSite","url":"https://magicperfume.co"},"publisher":{"@id":"https://magicperfume.co/#organization"},
-"mainEntity":{"@type":"ItemList","numberOfItems":{{ collection.products_count }},"itemListElement":[{%- for p in collection.products limit: 24 -%}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ request.origin | append: _root | append: p.url | json }},"name":{{ p.title | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}},
+"mainEntity":{"@type":"ItemList","numberOfItems":{{ collection.products_count }},"itemListElement":[{%- for p in collection.products limit: 24 -%}{"@type":"ListItem","position":{{ forloop.index }},"url":{{ request.origin | append: p.url | json }},"name":{{ p.title | json }}}{%- unless forloop.last -%},{%- endunless -%}{%- endfor -%}]}},
 {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":{{ request.origin | append: routes.root_url | json }}},{"@type":"ListItem","position":2,"name":{{ collection.title | json }},"item":{{ _cu | json }}}]}
 ]}
 </script>
