@@ -119,8 +119,8 @@
         "subtitle": "Premium-Qualität Duft-Zwillinge",
         "button_text": "Finde den Duft, der dich definiert.",
         "button_link": "#quiz-HoOR5K",
-        "second_button_text": "Bestellers",
-        "second_button_link": "shopify://collections/best-sellers",
+        "second_button_text": "Geschenkideen",
+        "second_button_link": "shopify://pages/geschenkideen",
         "padding_top": 36,
         "padding_bottom": 36
       }
