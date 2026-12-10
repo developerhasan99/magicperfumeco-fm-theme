@@ -1214,7 +1214,8 @@
   </div>
 </product-info>
 
-{% if product.template_suffix == 'custom-bundle' %}
+{%- comment -%} Gate on the rendered template, not the product's saved one: the builder script only loads with custom-bundle, so the modal elsewhere stuck open. {%- endcomment -%}
+{% if template.suffix == 'custom-bundle' %}
   {% render 'custom-offer-bundle-modal' %}
 {% endif %}
 
