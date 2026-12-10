@@ -90,8 +90,8 @@
         "text": "Überzeug dich selbst.",
         "microcopy": "",
         "buttons_bottom": true,
-        "button_1_label": "Bestseller entdecken",
-        "button_1_link": "shopify://collections/bestseller-singles",
+        "button_1_label": "Geschenkideen",
+        "button_1_link": "shopify://pages/geschenkideen",
         "button_2_label": "Duft-Quiz",
         "button_2_link": "https://magicperfume.co/collections/best-sellers?pb=0#quiz"
       }
@@ -119,8 +119,8 @@
         "subtitle": "Premium-Qualität Duft-Zwillinge",
         "button_text": "Finde den Duft, der dich definiert.",
         "button_link": "#quiz-HoOR5K",
-        "second_button_text": "Geschenkideen",
-        "second_button_link": "shopify://pages/geschenkideen",
+        "second_button_text": "Bestellers",
+        "second_button_link": "shopify://collections/best-sellers",
         "padding_top": 36,
         "padding_bottom": 36
       }
