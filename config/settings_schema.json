@@ -1594,7 +1594,7 @@
         "id": "fuel06_steps",
         "label": "How it works steps",
         "info": "One step per line. They are numbered automatically.",
-        "default": "Suche einen Duft, den du schon liebst\nWir finden den Magic Perfume-Duft, der ihm am nächsten kommt\nVergleiche den Duft und deine Ersparnis"
+        "default": "Suche einen Duft, den du schon liebst\nWir finden den Magic-Perfume-Duft, der ihm am nächsten kommt\nVergleiche den Duft und deine Ersparnis"
       },
       {
         "type": "text",
@@ -1637,7 +1637,7 @@
         "type": "textarea",
         "id": "fuel06_loading_note",
         "label": "Loading footnote",
-        "default": "Unsere Matching-Technologie wertet tausende Bewertungen und Duftdaten aus, um deinen perfekten Match zu finden."
+        "default": "Unser Duft-Abgleich wertet tausende Bewertungen und Duftdaten aus und findet den Duft, der am besten zu dir passt."
       },
       {
         "type": "text",
