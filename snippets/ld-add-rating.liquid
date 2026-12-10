@@ -1,5 +1,6 @@
 {%- comment -%} Adds AggregateRating (6 Dec) and up to 5 real product reviews (F-07, 7 Dec) to the Product JSON-LD string. Source = the product's own review data the page renders (judgeme json_ld metafield, else the widget HTML). Skips products with 0 reviews. {%- endcomment -%}
 {%- liquid
+  assign mp_ship_test = 'magic-perfume-no-159w'
   assign ar_json = json | strip
   assign ar_c = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
   assign ar_v = product.metafields.reviews.rating.value.rating
@@ -90,5 +91,18 @@
     9 Dec 2026 (MP only): itemCondition + return policy ref on every Offer.
   endcomment
   assign ar_json = ar_json | replace: '"@type":"Offer",', '"@type":"Offer","itemCondition":"https:\/\/schema.org\/NewCondition","hasMerchantReturnPolicy":{"@id":"https:\/\/magicperfume.co\/#returnpolicy"},'
+  comment
+    10 Dec 2026 (MP merchant listings): description on each variant Product + shippingDetails (live DE/AT DPD/DHL rate up to 1 kg, 5.99 EUR) on every Offer.
+  endcomment
+  if mp_ship_test == blank or product.handle == mp_ship_test
+    assign ar_desc = product.metafields.global.description_tag.value | default: product.description | strip_html | strip_newlines | strip | truncate: 500 | json
+    unless ar_json contains '"@type":"Product","description"'
+      assign ar_json = ar_json | replace: '"@type":"Product",', '"@type":"Product","description":__MPDESC__,'
+      assign ar_json = ar_json | replace: '__MPDESC__', ar_desc
+    endunless
+    unless ar_json contains 'shippingDetails'
+      assign ar_json = ar_json | replace: '"@type":"Offer",', '"@type":"Offer","shippingDetails":[{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"5.99","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"DE"}},{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"5.99","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"AT"}}],'
+    endunless
+  endif
   echo ar_json
 -%}
