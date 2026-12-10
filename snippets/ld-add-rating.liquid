@@ -1,6 +1,5 @@
 {%- comment -%} Adds AggregateRating (6 Dec) and up to 5 real product reviews (F-07, 7 Dec) to the Product JSON-LD string. Source = the product's own review data the page renders (judgeme json_ld metafield, else the widget HTML). Skips products with 0 reviews. {%- endcomment -%}
 {%- liquid
-  assign mp_ship_test = 'magic-perfume-no-159w'
   assign ar_json = json | strip
   assign ar_c = product.metafields.reviews.rating_count.value | default: 0 | plus: 0
   assign ar_v = product.metafields.reviews.rating.value.rating
