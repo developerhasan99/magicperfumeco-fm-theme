@@ -594,8 +594,6 @@
                   section_id: section.id,
                   show_pickup_availability: true
                 -%}
-                {%- comment -%} EU rewrite pack 4 Dec: methods verified in a DE + AT test checkout (card, Klarna). Shown once per page. {%- endcomment -%}
-                {%- unless mgx_pay_shown -%}{%- assign mgx_pay_shown = true -%}<p class="mgx-pay-line" style="margin:8px 0 0;font-size:13px;line-height:1.4;color:#555;text-align:center;">Bezahlen mit Klarna oder Karte</p>{%- endunless -%}
               {%- when 'rating-app' -%}
                 {%- if product.metafields.reviews.rating.value != blank -%}
                   <div class="rating-wrapper">
@@ -1058,8 +1056,6 @@
                   {% render 'selling-fast', block: block %}
                 {% when 'reactive_atc' %}
                   {% render 'reactive-atc', hide_30ml: block.settings.hide_30ml %}
-                {%- comment -%} EU rewrite pack 4 Dec: methods verified in a DE + AT test checkout (card, Klarna). Shown once per page. {%- endcomment -%}
-                {%- unless mgx_pay_shown -%}{%- assign mgx_pay_shown = true -%}<p class="mgx-pay-line" style="margin:8px 0 0;font-size:13px;line-height:1.4;color:#555;text-align:center;">Bezahlen mit Klarna oder Karte</p>{%- endunless -%}
                 {% when 'similar_scents' %}
                   {% if product.metafields.custom.similar_scents != blank %}
                     <p class="text-base font-serif leading-tight">Parfums mit ähnlichen Duftnoten:</p>
