@@ -95,12 +95,15 @@
   endcomment
   if mp_ship_test == blank or product.handle == mp_ship_test
     assign ar_desc = product.metafields.global.description_tag.value | default: product.description | strip_html | strip_newlines | strip | truncate: 500 | json
-    unless ar_json contains '"@type":"Product","description"'
+    comment
+      11 Dec 2026: only variant Products inside a ProductGroup lack a description. Single-variant Products already carry one from structured_data, so injecting there made a duplicate "description" key (GSC: Duplicate unique property).
+    endcomment
+    if ar_json contains '"@type":"ProductGroup"'
       assign ar_json = ar_json | replace: '"@type":"Product",', '"@type":"Product","description":__MPDESC__,'
       assign ar_json = ar_json | replace: '__MPDESC__', ar_desc
-    endunless
+    endif
     unless ar_json contains 'shippingDetails'
-      assign ar_json = ar_json | replace: '"@type":"Offer",', '"@type":"Offer","shippingDetails":[{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"5.99","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"DE"}},{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"5.99","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"AT"}}],'
+      assign ar_json = ar_json | replace: '"@type":"Offer",', '"@type":"Offer","shippingDetails":[{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"5.99","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"DE"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}},{"@type":"OfferShippingDetails","shippingRate":{"@type":"MonetaryAmount","value":"5.99","currency":"EUR"},"shippingDestination":{"@type":"DefinedRegion","addressCountry":"AT"},"deliveryTime":{"@type":"ShippingDeliveryTime","handlingTime":{"@type":"QuantitativeValue","minValue":0,"maxValue":1,"unitCode":"DAY"},"transitTime":{"@type":"QuantitativeValue","minValue":3,"maxValue":5,"unitCode":"DAY"}}}],'
     endunless
   endif
   echo ar_json
