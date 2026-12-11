@@ -932,6 +932,7 @@
                 {% when 'inspired_by' %}
                   {% if product.metafields.custom.inspiration != blank %}
                     <div class="flex items-center gap-2 mb-3">
+                      {%- if product.metafields.custom.inspiration.value.image != blank -%}
                       <img
                         style="filter: blur(2px);"
                         class="object-contain object-center bg-white"
@@ -939,6 +940,7 @@
                         alt="{{ product.metafields.custom.inspiration.value.image.alt | escape }}"
                         width="45"
                         height="45">
+                      {%- endif -%}
                       <div>
                         <p class="text-sm my-0">Inspiriert von:</p>
                         <h4 class="font-semibold my-0 line-clamp-1 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</h4>
