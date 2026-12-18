@@ -101,6 +101,7 @@
       {{ product.title }}
     </a>
   </h3>
+  {%- render 'mgx-card-gender', p: product, cls: 'mgx-card__insp-label' -%}
 
   {% if product.metafields.custom.inspiration != blank %}
     <div class="mgx-card__insp">
