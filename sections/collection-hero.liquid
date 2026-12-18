@@ -60,6 +60,8 @@
           data-mgx-cdesc
         >
           <div class="mgx-cdesc__text" id="MgxCollectionDescription-{{ section.id }}">{{ collection.description }}</div>
+          {%- comment -%} Für Männer / Für Frauen show their whole text, no "Mehr lesen" fold (Adrian, 18.12.2026) {%- endcomment -%}
+          {%- unless mgx_plain_hero -%}
           <button
             type="button"
             class="mgx-cdesc__toggle"
@@ -71,7 +73,9 @@
           >
             + {{ section.settings.description_more_label | escape }}
           </button>
+          {%- endunless -%}
         </div>
+        {%- unless mgx_plain_hero -%}
         <script>
           (function () {
             // Shows the first two sentences of the description; the rest (the remainder of that paragraph and every
@@ -175,6 +179,7 @@
             }
           })();
         </script>
+        {%- endunless -%}
       {%- endif -%}
     </div>
   </div>
