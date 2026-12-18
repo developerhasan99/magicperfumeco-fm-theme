@@ -7,6 +7,8 @@
       assign cg_label = 'Unisex'
     elsif cg_g contains 'kvinna' or cg_g contains 'woman' or cg_g contains 'women'
       assign cg_label = 'ts_l10n.for_henne' | t
+    elsif cg_g contains 'man' or cg_g contains 'men'
+      assign cg_label = 'ts_l10n.for_honom' | t
     endif
   endif
 -%}
