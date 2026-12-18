@@ -84,6 +84,7 @@
         "star_color": "",
         "social_proof_eyebrow": "Geliebt von über 10.000 Parfumliebhabern",
         "rating_text": "4,6/5 Sterne",
+        "rating_from_judgeme": true,
         "social_proof_text": "",
         "text_tone": "dark",
         "heading": "Duftzwillinge in Premiumqualität – für jeden Tag und jede Stimmung.",
@@ -143,6 +144,15 @@
     "home_tabs_fcxFYG": {
       "type": "home-tabs",
       "blocks": {
+        "collection_Jyzpyq": {
+          "type": "collection",
+          "settings": {
+            "tab_title": "30% EDP",
+            "collection": "intense",
+            "description": "",
+            "button_text": "Alle anzeigen"
+          }
+        },
         "collection_gRbYPe": {
           "type": "collection",
           "settings": {
@@ -157,15 +167,6 @@
           "settings": {
             "tab_title": "Utique Kollektion",
             "collection": "black-utique",
-            "description": "",
-            "button_text": "Alle anzeigen"
-          }
-        },
-        "collection_Jyzpyq": {
-          "type": "collection",
-          "settings": {
-            "tab_title": "30% EDP",
-            "collection": "intense",
             "description": "",
             "button_text": "Alle anzeigen"
           }
@@ -190,9 +191,9 @@
         }
       },
       "block_order": [
+        "collection_Jyzpyq",
         "collection_gRbYPe",
         "collection_7ikAAh",
-        "collection_Jyzpyq",
         "collection_xgUpzQ",
         "collection_3WBTm3"
       ],
@@ -1090,6 +1091,7 @@
         "background_color": "#fcfbf9",
         "heading": "Das sagen unsere Kunden",
         "review_text": "Unsere Kunden bewerten Magic Perfume mit 4,6 von 5 Sternen.",
+        "review_from_judgeme": true,
         "button_text": "Weitere Bewertungen anzeigen · Alle Düfte ansehen",
         "button_link": "",
         "padding_top": 72,
