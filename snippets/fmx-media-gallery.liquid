@@ -25,7 +25,7 @@
 {% liquid
   # Marketing images: perfumes read the metaobject marketing_images; UTIQUE shower gels read their own
   # metaobject shower_gel_marketing_images (same entries, e.g. german), so the perfume ads never show on
-  # shower gels. UTIQUE body balms and products tagged 'own_gallery' show only their own images.
+  # shower gels. UTIQUE body balms, candles and products tagged 'own_gallery' show only their own images.
   assign mi_type = 'marketing_images'
   assign is_shower_gel = false
   if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
@@ -34,7 +34,7 @@
   endif
   # Checked after the shower gel, so a shower gel previewed on the body balm template counts as a body balm.
   assign own_images_only = false
-  if product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm'
+  if product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle'
     assign own_images_only = true
   endif
   unless own_images_only
@@ -96,7 +96,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' -%}
+    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"

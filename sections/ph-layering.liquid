@@ -6,14 +6,14 @@
 {{ 'ph-pheromone.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign layer_image = section.settings.image
-  if layer_image == blank and section.settings.use_product_image and product
+  if layer_image == blank and section.settings.image_asset == blank and section.settings.use_product_image and product
     assign layer_image = product.featured_image
   endif
   assign bar_1 = section.settings.bar_1_value | at_least: 5 | at_most: 100
   assign bar_2 = section.settings.bar_2_value | at_least: 5 | at_most: 100
 -%}
 <div class="premium">
-  <section class="ph ph-layer ph-band ph-bg--{{ section.settings.background }}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhLayer-{{ section.id }}">
+  <section class="ph ph-layer ph-band ph-bg--{{ section.settings.background }}{% if section.settings.layout == 'stacked' %} ph-layer--stacked{% endif %}" style="--ph-pt: {{ section.settings.padding_top }}px; --ph-pb: {{ section.settings.padding_bottom }}px;" aria-labelledby="PhLayer-{{ section.id }}">
     <div class="pm-container">
       <div class="ph-head">
         {%- if section.settings.eyebrow != blank -%}<p class="ph-eyebrow pm-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
@@ -25,9 +25,13 @@
         {%- if section.settings.text != blank -%}<div class="ph-text pm-body-lg">{{ section.settings.text }}</div>{%- endif -%}
       </div>
       <div class="ph-layer__grid">
-        {%- if layer_image != blank -%}
+        {%- if layer_image != blank or section.settings.image_asset != blank -%}
           <figure class="ph-layer__figure">
-            {{ layer_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: layer_image.alt }}
+            {%- if layer_image != blank -%}
+              {{ layer_image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1400', sizes: '(min-width: 990px) 50vw, 100vw', alt: layer_image.alt }}
+            {%- else -%}
+              <img src="{{ section.settings.image_asset | asset_url }}" alt="" width="1536" height="1024" loading="lazy">
+            {%- endif -%}
           </figure>
         {%- endif -%}
         <div class="ph-layer__panel">
@@ -75,12 +79,14 @@
   "class": "section ph-section",
   "settings": [
     { "type": "select", "id": "background", "label": "Hintergrund", "default": "cream", "options": [ { "value": "white", "label": "Weiß" }, { "value": "cream", "label": "Creme" }, { "value": "green", "label": "Grün" } ] },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [ { "value": "split", "label": "Bild und Inhalt nebeneinander" }, { "value": "stacked", "label": "Eine Spalte" } ] },
     { "type": "text", "id": "eyebrow", "label": "Kleine Überschrift", "default": "Duft-Layering" },
     { "type": "text", "id": "heading_1", "label": "Überschrift Zeile 1", "default": "Erst das Duschgel." },
     { "type": "text", "id": "heading_2", "label": "Überschrift Zeile 2", "default": "Dann das Parfum." },
     { "type": "text", "id": "heading_3", "label": "Überschrift, hervorgehobener Teil" },
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Das Duschgel hat dieselbe Duftkomposition wie das UTIQUE-Parfum. Beginne unter der Dusche und schließe mit dem Parfum ab – so baust du den Duft in zwei Schichten auf, die länger durch den Tag halten.</p>" },
     { "type": "image_picker", "id": "image", "label": "Bild", "info": "Duschgel und Parfum zusammen, 4:5." },
+    { "type": "text", "id": "image_asset", "label": "Bilddatei aus dem Theme (assets)", "info": "Wird nur verwendet, wenn oben kein Bild gewählt ist." },
     { "type": "checkbox", "id": "use_product_image", "label": "Produktbild anzeigen, wenn kein Bild gewählt ist", "default": true },
     { "type": "text", "id": "eq_a", "label": "Gleichung Teil 1", "default": "Duschgel" },
     { "type": "text", "id": "eq_b", "label": "Gleichung Teil 2", "default": "Parfum" },
