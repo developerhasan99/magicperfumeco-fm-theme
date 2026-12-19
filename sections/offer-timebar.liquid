@@ -3,6 +3,7 @@
   Phones stack them (offer above, timer below); from 768px they share one row with a slanted join.
   The countdown is plain JS (no flip library): it counts to "Countdown date" with days, only while that date is ahead.
   No date, a bad date or a passed date keeps the timer (label and digits) hidden; the bar itself still shows.
+  "Top Banner Text is countdown copy" ticked: the Top Banner Text and its divider hide and show with the timer too.
   Goal line (snippets/tb-goal-line.liquid, "Goal line" settings): next reward in words + the Ribbon app's bar (same
   tiers as the cart drawer). After the countdown; without the countdown it gets its own slot after the offer.
   Not on the Bundle & Save product page.
@@ -212,9 +213,15 @@
 
       <div class="mgx-tb__offer">
         {%- if section.settings.enable_top_bar and section.settings.top_banner_text != blank -%}
-          <span class="mgx-tb__eyebrow">{{ section.settings.top_banner_text }}</span>
+          {%- liquid
+            assign tb_banner_timer = ''
+            if section.settings.top_banner_is_timer
+              assign tb_banner_timer = ' data-tb-timer style="display: none"'
+            endif
+          -%}
+          <span class="mgx-tb__eyebrow"{{ tb_banner_timer }}>{{ section.settings.top_banner_text }}</span>
           {%- if section.settings.prepend_text != blank or section.settings.append_text != blank -%}
-            <span class="mgx-tb__rule" aria-hidden="true"></span>
+            <span class="mgx-tb__rule" aria-hidden="true"{{ tb_banner_timer }}></span>
           {%- endif -%}
         {%- endif -%}
         {%- if section.settings.prepend_text != blank -%}
@@ -414,6 +421,13 @@
         "id": "top_banner_text",
         "label": "Top Banner Text",
         "info": "Leaving this field empty will also disable the top banner."
+      },
+      {
+        "type": "checkbox",
+        "id": "top_banner_is_timer",
+        "label": "Top Banner Text is countdown copy",
+        "info": "Shows the Top Banner Text only while the countdown runs (Countdown date set and still ahead).",
+        "default": false
       },
       {
         "type": "text",
