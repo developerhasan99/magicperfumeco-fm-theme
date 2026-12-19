@@ -1,4 +1,5 @@
-{%- comment -%} MP LP · Limited offer (countdown + gallery hooks stay; the JS hydrates prices and fills the gallery track). {%- endcomment -%}
+{%- comment -%} MP LP · Limited offer (countdown + gallery hooks stay; the JS hydrates prices and fills the gallery track).
+  The countdown has no end date setting, only a rolling midnight in assets/mp-lp.js ("no date set"), so it and its label stay hidden. {%- endcomment -%}
 {%- liquid
   assign bg_class = ''
   if section.settings.background == 'cream'
@@ -13,8 +14,8 @@
     <span class="mp-eyebrow">{{ section.settings.eyebrow | escape }}</span>
     <h2>{% render 'mp-lp-tokens', text: section.settings.heading, plain: true %}</h2>
     <p class="mp-sub">{% render 'mp-lp-tokens', text: section.settings.sub, plain: true %}</p>
-    <div class="mp-offer__label">{{ section.settings.timer_label | escape }}</div>
-    <div class="mp-offer__timer"><span class="mp-countdown" data-countdown>
+    <div class="mp-offer__label" style="display: none">{{ section.settings.timer_label | escape }}</div>
+    <div class="mp-offer__timer" style="display: none"><span class="mp-countdown" data-countdown>
       <span class="mp-countdown__u"><span class="mp-countdown__n" data-h>00</span><span class="mp-countdown__l">{{ section.settings.label_hours | escape }}</span></span><span class="mp-countdown__sep">:</span>
       <span class="mp-countdown__u"><span class="mp-countdown__n" data-m>00</span><span class="mp-countdown__l">{{ section.settings.label_minutes | escape }}</span></span><span class="mp-countdown__sep">:</span>
       <span class="mp-countdown__u"><span class="mp-countdown__n" data-s>00</span><span class="mp-countdown__l">{{ section.settings.label_seconds | escape }}</span></span>

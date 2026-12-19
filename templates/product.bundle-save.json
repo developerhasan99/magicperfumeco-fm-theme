@@ -386,7 +386,7 @@
         "subheading": "Stell dir ein Set zusammen und hol dir deine Lieblingsdüfte, inspiriert von Designerparfums, für 90 % WENIGER. Fühl dich luxuriös, ohne für das Logo draufzuzahlen. Mit jeder Flasche, die du hinzufügst, sparst du mehr!",
         "goal_gift_product": "gratis-mystik-parfum-50ml",
         "goal_ship_product": "premiumversand",
-        "show_timer": true,
+        "show_timer": false,
         "timer_label": "Das Angebot endet in",
         "timer_eyebrow": "Set-Aktion · bis zu [max] % Rabatt · nur heute",
         "timer_title": "24-Stunden-Angebot",
