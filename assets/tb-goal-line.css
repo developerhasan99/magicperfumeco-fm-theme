@@ -8,8 +8,6 @@
    the bar: its Secondary colour for text, track and marker rings, the background behind the line inside the markers;
    reached = the theme's sale red (#e0201b, as in the pm-/fmx- styles). */
 
-/* Hidden on pages Weglot translated to another language: rule written by snippets/tb-goal-line.liquid (setting "Language code"). */
-
 .tb-goal {
   display: flex;
   align-items: center;

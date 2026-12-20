@@ -25,7 +25,7 @@
       <span class="mgx-card__badge mgx-card__badge--sale">Angebot</span>
     {% endif %}
     {%- if mgx_oil != blank -%}
-      {%- comment -%} Separate block elements: Weglot glues sibling inline spans into one sentence {%- endcomment -%}
+      {%- comment -%} Separate block elements, one per text part {%- endcomment -%}
       <div class="mgx-card__oil">
         <div class="mgx-card__oil-num">{{ mgx_oil }}%</div>
         <div class="mgx-card__oil-label">EDP</div>

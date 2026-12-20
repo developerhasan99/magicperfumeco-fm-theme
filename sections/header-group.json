@@ -92,7 +92,6 @@
         "link": "",
         "goal_line_enable": true,
         "goal_line_markets": "",
-        "goal_line_lang": "",
         "goal_mode": "kite",
         "goal_steps": "2:25, 4:30, 6:35, 8:40",
         "goal_bs_handle": "bundle-and-save",
