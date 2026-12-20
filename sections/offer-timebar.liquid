@@ -197,6 +197,10 @@
       padding-left: 16px;
       border-left: 1px solid rgba(255, 255, 255, 0.15);
     }
+    /* No offer half shown (blank copy, or countdown copy while the countdown is off): the timer half takes the bar, centred. */
+    #shopify-section-{{ section.id }} .mgx-tb:not(:has(> .mgx-tb__offer:not([style*="none"]))) .mgx-tb__timer {
+      justify-content: center;
+    }
     /* Countdown off: the offer takes the whole bar, centred, no slanted edge. */
     #shopify-section-{{ section.id }} .mgx-tb--no-timer .mgx-tb__offer {
       justify-content: center;
@@ -211,14 +215,24 @@
   <div id="{{ section.id }}">
     <a href="{{ section.settings.link }}" class="mgx-tb{% unless section.settings.enable_timer %} mgx-tb--no-timer{% endunless %}">
 
-      <div class="mgx-tb__offer">
-        {%- if section.settings.enable_top_bar and section.settings.top_banner_text != blank -%}
-          {%- liquid
-            assign tb_banner_timer = ''
-            if section.settings.top_banner_is_timer
-              assign tb_banner_timer = ' data-tb-timer style="display: none"'
-            endif
-          -%}
+      {%- liquid
+        assign tb_banner = false
+        if section.settings.enable_top_bar and section.settings.top_banner_text != blank
+          assign tb_banner = true
+        endif
+        assign tb_banner_timer = ''
+        if tb_banner and section.settings.top_banner_is_timer
+          assign tb_banner_timer = ' data-tb-timer style="display: none"'
+        endif
+        # Offer half holding only countdown copy: it hides and shows with the timer, so no empty block stays in the bar
+        assign tb_offer_timer = ''
+        if section.settings.prepend_text == blank and section.settings.append_text == blank
+          assign tb_offer_timer = tb_banner_timer
+        endif
+      -%}
+      {%- if tb_banner or section.settings.prepend_text != blank or section.settings.append_text != blank -%}
+      <div class="mgx-tb__offer"{{ tb_offer_timer }}>
+        {%- if tb_banner -%}
           <span class="mgx-tb__eyebrow"{{ tb_banner_timer }}>{{ section.settings.top_banner_text }}</span>
           {%- if section.settings.prepend_text != blank or section.settings.append_text != blank -%}
             <span class="mgx-tb__rule" aria-hidden="true"{{ tb_banner_timer }}></span>
@@ -231,6 +245,7 @@
           <span class="mgx-tb__deal">{{ section.settings.append_text }}<svg class="mgx-tb__arrow" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
         {%- endif -%}
       </div>
+      {%- endif -%}
 
       {%- if section.settings.enable_timer -%}
         <div class="mgx-tb__timer">

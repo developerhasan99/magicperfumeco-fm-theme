@@ -86,7 +86,7 @@
         "timer_label_color": "#ffffff",
         "top_banner_text": "Weihnachtslieferung endet in",
         "top_banner_is_timer": true,
-        "prepend_text": "Weihnachtslieferung nicht mehr garantiert",
+        "prepend_text": "",
         "countdown_date": "2026/12/18 23:59:59",
         "append_text": "",
         "link": "",
