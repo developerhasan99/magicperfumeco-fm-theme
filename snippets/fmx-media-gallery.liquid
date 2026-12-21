@@ -10,6 +10,8 @@
     marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
+  - UTIQUE shower gels, body balms, candles and massage oils: main product image, scent notes image, then the
+    rest of the product's images, whatever their order in the admin. See "UTIQUE gallery order" below.
   - marketing images = metaobject marketing_images/swedish, or the Danish/Finnish ones picked on the server
     by Shopify language.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
@@ -23,21 +25,27 @@
 {%- comment -%} Masked products get the cleaned alt text and no magyx_math_ image, see NO-DESIGNERS.md. {%- endcomment -%}
 
 {% liquid
-  # Marketing images: perfumes read the metaobject marketing_images; UTIQUE shower gels read their own
-  # metaobject shower_gel_marketing_images (same entries, e.g. german), so the perfume ads never show on
-  # shower gels. UTIQUE body balms, candles, massage oils and products tagged 'own_gallery' show only their own images.
+  # Marketing images: perfumes read the metaobject marketing_images; each UTIQUE line reads its own metaobject
+  # (same entries, e.g. german), so the perfume ads never show there. No metaobject = no marketing images.
   assign mi_type = 'marketing_images'
-  assign is_shower_gel = false
-  if product.template_suffix == 'tsr-fm-utique-shower-gel' or template.suffix == 'tsr-fm-utique-shower-gel'
-    assign is_shower_gel = true
-    assign mi_type = 'shower_gel_marketing_images'
-  endif
-  # Checked after the shower gel, so a shower gel previewed on the body balm template counts as a body balm.
-  assign own_images_only = false
-  if product.tags contains 'own_gallery' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil'
-    assign own_images_only = true
-  endif
-  unless own_images_only
+  assign utique_std = true
+  assign utique_suffix = template.suffix
+  unless utique_suffix contains 'tsr-fm-utique-'
+    assign utique_suffix = product.template_suffix
+  endunless
+  case utique_suffix
+    when 'tsr-fm-utique-shower-gel'
+      assign mi_type = 'shower_gel_marketing_images'
+    when 'tsr-fm-utique-body-balm'
+      assign mi_type = 'body_balm_marketing_images'
+    when 'tsr-fm-utique-candle'
+      assign mi_type = 'candle_marketing_images'
+    when 'tsr-fm-utique-massage-oil'
+      assign mi_type = 'massage_oil_marketing_images'
+    else
+      assign utique_std = false
+  endcase
+  unless product.tags contains 'own_gallery'
     assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
     assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
     assign da_marketing_images = shop.metaobjects[mi_type]['danish'].images.value
@@ -58,15 +66,10 @@
     endcase
   endunless
 
-  # Shower gels without metaobject images show the two marketing images stored in the theme's assets.
-  assign asset_images = ''
-  if is_shower_gel and marketing_images == blank
-    unless own_images_only
-      assign asset_images = 'shower-gel-marketing-1.jpg,shower-gel-marketing-2.jpg'
-    endunless
+  # UTIQUE: languages without their own marketing images get the German ones.
+  if utique_std and marketing_images == blank
+    assign marketing_images = de_marketing_images
   endif
-  assign asset_images = asset_images | split: ','
-  assign asset_alts = 'UTIQUE Duftnoten: Jasmin, White Oud und Vanille|UTIQUE Vorteile im Überblick' | split: '|'
 
   assign gid = section.id | default: product.id
 
@@ -88,6 +91,102 @@
     endfor
   endif
 
+  # Which product images show, as positions in product.images.
+  assign image_order = ''
+  if utique_std
+    # UTIQUE gallery order. File names end in type and language: UTIQUE_Candle_Ruby_04_DE.webp, where 04 is the
+    # scent notes image. The main image has no language. Visitors see the images of their own language when the
+    # product has them, otherwise the German ones; images in any other language are left out.
+    assign known_langs = ',de,en,sv,se,da,dk,fi,no,nb,pl,fr,nl,es,it,'
+    assign visitor_lang = request.locale.iso_code | downcase | slice: 0, 2
+    case visitor_lang
+      when 'sv'
+        assign visitor_langs = ',sv,se,'
+      when 'da'
+        assign visitor_langs = ',da,dk,'
+      when 'nb', 'no'
+        assign visitor_langs = ',nb,no,'
+      else
+        assign visitor_langs = visitor_lang | prepend: ',' | append: ','
+    endcase
+    assign show_langs = ',de,'
+    assign main_index = -1
+    assign image_langs = ''
+    for image in product.images
+      assign img_parts = image.src | split: '?' | first | split: '/' | last | split: '.' | first | downcase | split: '_'
+      assign img_lang = img_parts | last
+      # A re-uploaded file gets a 36-character id after its name.
+      if img_lang.size == 36 and img_parts.size > 1
+        assign lang_index = img_parts.size | minus: 2
+        assign img_lang = img_parts[lang_index]
+      endif
+      assign img_lang = img_lang | prepend: ',' | append: ','
+      unless known_langs contains img_lang
+        assign img_lang = '-'
+      endunless
+      if img_lang == '-' and main_index == -1
+        assign main_index = forloop.index0
+      endif
+      if visitor_langs contains img_lang
+        assign show_langs = visitor_langs
+      endif
+      assign image_langs = image_langs | append: img_lang | append: '|'
+    endfor
+    if main_index == -1
+      assign main_index = 0
+    endif
+    assign image_langs = image_langs | split: '|'
+    assign notes_order = ''
+    assign rest_order = ''
+    for image in product.images
+      if forloop.index0 == main_index
+        continue
+      endif
+      assign img_lang = image_langs[forloop.index0]
+      if img_lang == '-' or show_langs contains img_lang
+        assign img_file = image.src | downcase
+        assign img_alt = image.alt | downcase
+        if img_file contains 'magyx_math_'
+          continue
+        elsif img_file contains '_04_' or img_alt contains 'duftnoten'
+          assign notes_order = notes_order | append: forloop.index0 | append: ','
+        else
+          assign rest_order = rest_order | append: forloop.index0 | append: ','
+        endif
+      endif
+    endfor
+    if product.images.size > 0
+      assign image_order = main_index | append: ',' | append: notes_order | append: rest_order
+    endif
+  else
+    for image in product.images
+      assign show_image = false
+      assign img_alt = image.alt | downcase
+      if image_mode == 'first' and forloop.first
+        assign show_image = true
+      elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
+        assign show_image = true
+      elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
+        assign show_image = true
+      endif
+      assign img_file = image.src | downcase
+      if img_file contains 'magyx_math_'
+        assign show_image = false
+      endif
+      if show_image
+        assign image_order = image_order | append: forloop.index0 | append: ','
+      endif
+    endfor
+  endif
+  assign image_order = image_order | split: ','
+
+  # The main product image comes first on UTIQUE pages, so the fm_images photos follow the product's own there.
+  assign fm_images_last = nil
+  if utique_std
+    assign fm_images_last = fm_images
+    assign fm_images = nil
+  endif
+
   assign slide_class = 'productSwiperImage swiper-slide'
   assign thumb_class = 'productThumbnail swiper-slide'
   assign slide_sizes = '(min-width: 990px) 50vw, 100vw'
@@ -96,7 +195,7 @@
 
 <div id="pm-gallery-{{ gid }}" class="pm-gallery">
   <div class="pm-gallery__row">
-    {%- unless product.template_suffix == 'tsr-fm-utique-shower-gel' or product.template_suffix == 'tsr-fm-utique-body-balm' or template.suffix == 'tsr-fm-utique-body-balm' or product.template_suffix == 'tsr-fm-utique-candle' or template.suffix == 'tsr-fm-utique-candle' or product.template_suffix == 'tsr-fm-utique-massage-oil' or template.suffix == 'tsr-fm-utique-massage-oil' -%}
+    {%- unless utique_std -%}
     <div
       class="doftmatch-tooltip pm-badge pm-gallery__tag"
       tabindex="0"
@@ -125,34 +224,40 @@
             {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
             class="{{ slide_class }}">
         {%- endfor -%}
-        {%- for image in product.images -%}
+        {%- for image_position in image_order -%}
           {%- liquid
-            assign show_image = false
-            assign img_alt = image.alt | downcase
-            if image_mode == 'first' and forloop.first
-              assign show_image = true
-            elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
-              assign show_image = true
-            elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
-              assign show_image = true
-            endif
-            assign img_file = image.src | downcase
-            if img_file contains 'magyx_math_'
-              assign show_image = false
+            assign image_index = image_position | plus: 0
+            assign image = product.images[image_index]
+            assign image_alt = image.alt
+            if utique_std
+              if image_alt == blank or image_alt contains 'bundle_'
+                assign image_alt = product.title
+              endif
             endif
           -%}
-          {%- if show_image -%}
-            {%- assign slide_index = slide_index | plus: 1 -%}
-            <img
-              src="{{ image | image_url: width: 1500 }}"
-              srcset="{{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1500 }} 1500w"
-              sizes="{{ slide_sizes }}"
-              alt="{%- assign fmxg_alt = image.alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
-              height="{{ image.height }}"
-              width="{{ image.width }}"
-              {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-              class="{{ slide_class }}">
-          {%- endif -%}
+          {%- assign slide_index = slide_index | plus: 1 -%}
+          <img
+            src="{{ image | image_url: width: 1500 }}"
+            srcset="{{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1500 }} 1500w"
+            sizes="{{ slide_sizes }}"
+            alt="{%- assign fmxg_alt = image_alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+            height="{{ image.height }}"
+            width="{{ image.width }}"
+            {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            class="{{ slide_class }}">
+        {%- endfor -%}
+        {%- for fm_media in fm_images_last -%}
+          {%- assign image = fm_media.preview_image -%}
+          {%- assign slide_index = slide_index | plus: 1 -%}
+          <img
+            src="{{ image | image_url: width: 1500 }}"
+            srcset="{{ image | image_url: width: 750 }} 750w, {{ image | image_url: width: 1100 }} 1100w, {{ image | image_url: width: 1500 }} 1500w"
+            sizes="{{ slide_sizes }}"
+            alt="{%- assign fmxg_alt = fm_media.alt | default: product.title | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+            height="{{ image.height }}"
+            width="{{ image.width }}"
+            {% if slide_index == 1 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            class="{{ slide_class }}">
         {%- endfor -%}
         {%- if marketing_images != blank -%}
           {%- for image in marketing_images -%}
@@ -171,16 +276,6 @@
             {%- endunless -%}
           {%- endfor -%}
         {%- endif -%}
-        {%- for asset_image in asset_images -%}
-          {%- assign slide_index = slide_index | plus: 1 -%}
-          <img
-            src="{{ asset_image | asset_url }}"
-            alt="{{ asset_alts[forloop.index0] | escape }}"
-            height="1254"
-            width="1254"
-            loading="lazy"
-            class="{{ slide_class }}">
-        {%- endfor -%}
       </div>
       <div
         data-text="text"
@@ -217,32 +312,35 @@
             loading="lazy"
             class="{{ thumb_class }}">
         {%- endfor -%}
-        {%- for image in product.images -%}
+        {%- for image_position in image_order -%}
           {%- liquid
-            assign show_image = false
-            assign img_alt = image.alt | downcase
-            if image_mode == 'first' and forloop.first
-              assign show_image = true
-            elsif image_mode == 'bundle_currency' and img_alt contains 'bundle_' and img_alt == curr_currency
-              assign show_image = true
-            elsif image_mode == 'bundle_usd' and img_alt contains 'bundle_usd'
-              assign show_image = true
-            endif
-            assign img_file = image.src | downcase
-            if img_file contains 'magyx_math_'
-              assign show_image = false
+            assign image_index = image_position | plus: 0
+            assign image = product.images[image_index]
+            assign image_alt = image.alt
+            if utique_std
+              if image_alt == blank or image_alt contains 'bundle_'
+                assign image_alt = product.title
+              endif
             endif
           -%}
-          {%- if show_image -%}
-            <img
-              id="slider-thumbnail-{{ forloop.index0 }}"
-              src="{{ image | image_url: width: 200, height: 200 }}"
-              alt="{%- assign fmxg_alt = image.alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
-              height="150"
-              width="150"
-              loading="lazy"
-              class="{{ thumb_class }}">
-          {%- endif -%}
+          <img
+            id="slider-thumbnail-{{ image_index }}"
+            src="{{ image | image_url: width: 200, height: 200 }}"
+            alt="{%- assign fmxg_alt = image_alt | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+            height="150"
+            width="150"
+            loading="lazy"
+            class="{{ thumb_class }}">
+        {%- endfor -%}
+        {%- for fm_media in fm_images_last -%}
+          <img
+            id="slider-thumbnail-fm-last-{{ forloop.index0 }}"
+            src="{{ fm_media.preview_image | image_url: width: 200, height: 200 }}"
+            alt="{%- assign fmxg_alt = fm_media.alt | default: product.title | escape -%}{%- render 'pm-designer-short', product: product, text: fmxg_alt -%}"
+            height="150"
+            width="150"
+            loading="lazy"
+            class="{{ thumb_class }}">
         {%- endfor -%}
         {%- if marketing_images != blank -%}
           {%- for image in marketing_images -%}
@@ -259,16 +357,6 @@
             {%- endunless -%}
           {%- endfor -%}
         {%- endif -%}
-        {%- for asset_image in asset_images -%}
-          <img
-            id="slider-thumbnail-asset-{{ forloop.index0 }}"
-            src="{{ asset_image | asset_url }}"
-            alt="{{ asset_alts[forloop.index0] | escape }}"
-            height="150"
-            width="150"
-            loading="lazy"
-            class="{{ thumb_class }}">
-        {%- endfor -%}
       </div>
     </div>
   </div>
