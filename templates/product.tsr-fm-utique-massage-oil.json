@@ -10,454 +10,610 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "fmx-main-product",
       "blocks": {
-        "title_DkyBTh": {
+        "custom_rating_text_6nA37B": {
+          "type": "custom_rating_text",
+          "settings": {
+            "text": "Über 10.000 verifizierte Duftliebhaber",
+            "rating": ""
+          }
+        },
+        "title": {
           "type": "title",
           "settings": {}
         },
-        "custom_rating_text_ehyqmQ": {
-          "type": "custom_rating_text",
-          "settings": {
-            "text": "4,7/5 Sterne (10.000+ Bewertungen)",
-            "use_judgeme": true
-          }
-        },
-        "custom_liquid_wVgaRG": {
-          "type": "custom_liquid",
-          "disabled": true,
-          "settings": {
-            "custom_liquid": "{% render 'pre-atc-blocks' %}"
-          }
-        },
-        "price_MG94AW": {
-          "type": "price",
-          "disabled": true,
+        "inspired_by_CYaPpm": {
+          "type": "inspired_by",
           "settings": {}
         },
-        "variant_picker_hH3Diz": {
-          "type": "variant_picker",
+        "fmx_selling_points": {
+          "type": "selling_points",
+          "settings": {
+            "benefit_1": "",
+            "benefit_2": "",
+            "benefit_3": ""
+          }
+        },
+        "custom_liquid_eKzwKK": {
+          "type": "custom_liquid",
+          "settings": {
+            "custom_liquid": "{% render 'fmx-scent-profiling' %}"
+          }
+        },
+        "fuel09_box_a": {
+          "type": "fuel09_offer_box",
           "disabled": true,
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "layout": "a",
+            "collections": "best-sellers,neue-dufte",
+            "sizes": "100,50",
+            "heading": "Sonderangebot",
+            "subheading": "Nur für kurze Zeit",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "EMPFOHLEN",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 3,
+            "card_3_free": 3,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 4,
+            "card_4_free": 4,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": true,
+            "shipping_cost": 6,
+            "free_shipping_from": 50,
+            "count_mystery": false,
+            "title_text": "KAUFE [paid], ERHALTE [free] GRATIS",
+            "total_text": "[total] Flaschen insgesamt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY-DUFT 50 ML",
+            "shipping_pill_text": "GRATIS VERSAND",
+            "per_bottle_text": "[price]/Flasche",
+            "shipping_note": "inkl. Versand",
+            "size_heading": "Größe wählen:",
+            "size_badge": "BESTER PREIS",
+            "benefit_1_title": "Gratis Mystery-Duft",
+            "benefit_1_text": "Ab 40 € Bestellwert",
+            "benefit_2_title": "Gratis Versand",
+            "benefit_2_text": "Ab 50 € Bestellwert",
+            "benefit_3_title": "Gratis zweite Flasche",
+            "benefit_3_text": "Ab 60 € Bestellwert",
+            "mystery_item_id": "",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "1PLUS1",
+            "picks_heading": "[total] Düfte im Set – wähle deine Favoriten",
+            "picks_left_text": "noch [n] zu wählen",
+            "picks_done_text": "Alle Düfte gewählt",
+            "pick_empty_label": "Duft wählen",
+            "pick_added_label": "Hinzugefügt",
+            "pick_remove_label": "[name] entfernen",
+            "picker_title": "Duft wählen",
+            "picker_search": "Duft suchen",
+            "picker_loading": "Düfte werden geladen …",
+            "picker_none": "Keine Düfte gefunden",
+            "picker_error": "Die Düfte konnten nicht geladen werden. Bitte versuche es erneut.",
+            "picker_close": "Schließen"
           }
         },
-        "buy_buttons_eXWBwX": {
-          "type": "buy_buttons",
+        "fuel09_box_b": {
+          "type": "fuel09_offer_box",
           "disabled": true,
           "settings": {
-            "show_dynamic_checkout": false,
-            "show_gift_card_recipient": true
+            "layout": "b",
+            "collections": "best-sellers,neue-dufte",
+            "sizes": "100,50",
+            "heading": "Sonderangebot",
+            "subheading": "Nur für kurze Zeit",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 2,
+            "card_2_mystery": 1,
+            "card_2_badge": "BESTER PREIS",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 4,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 6,
+            "free_shipping_from": 50,
+            "count_mystery": true,
+            "title_text": "KAUFE [paid], ERHALTE [free] GRATIS",
+            "total_text": "[total] Flaschen insgesamt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY-DUFT 50 ML",
+            "shipping_pill_text": "GRATIS VERSAND",
+            "per_bottle_text": "[price]/Flasche",
+            "shipping_note": "inkl. Versand",
+            "size_heading": "Größe wählen:",
+            "size_badge": "BESTER PREIS",
+            "benefit_1_title": "Gratis Mystery-Duft",
+            "benefit_1_text": "Ab 40 € Bestellwert",
+            "benefit_2_title": "Gratis Versand",
+            "benefit_2_text": "Ab 50 € Bestellwert",
+            "benefit_3_title": "Gratis zweite Flasche",
+            "benefit_3_text": "Ab 60 € Bestellwert",
+            "mystery_item_id": "",
+            "mystery_code": "FUEL09-MYSTERY",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "1PLUS1",
+            "card_3_code": "1PLUS1",
+            "card_4_code": "",
+            "picks_heading": "[total] Düfte im Set – wähle deine Favoriten",
+            "picks_left_text": "noch [n] zu wählen",
+            "picks_done_text": "Alle Düfte gewählt",
+            "pick_empty_label": "Duft wählen",
+            "pick_added_label": "Hinzugefügt",
+            "pick_remove_label": "[name] entfernen",
+            "picker_title": "Duft wählen",
+            "picker_search": "Duft suchen",
+            "picker_loading": "Düfte werden geladen …",
+            "picker_none": "Keine Düfte gefunden",
+            "picker_error": "Die Düfte konnten nicht geladen werden. Bitte versuche es erneut.",
+            "picker_close": "Schließen"
           }
         },
-        "text_T466xD": {
-          "type": "text",
+        "fuel09_box_c": {
+          "type": "fuel09_offer_box",
+          "disabled": true,
           "settings": {
-            "text": "<strong>Kopfnoten: </strong>{{ product.metafields.custom.top_notes | metafield_text: field: 'heading' }}",
-            "text_style": "body"
+            "layout": "c",
+            "collections": "best-sellers,neue-dufte",
+            "sizes": "100,50",
+            "heading": "Sonderangebot",
+            "subheading": "Nur für kurze Zeit",
+            "card_1_paid": 1,
+            "card_1_free": 1,
+            "card_1_mystery": 0,
+            "card_1_badge": "",
+            "card_1_selected": false,
+            "card_1_free_shipping": false,
+            "card_2_paid": 2,
+            "card_2_free": 3,
+            "card_2_mystery": 0,
+            "card_2_badge": "BESTER PREIS",
+            "card_2_selected": true,
+            "card_2_free_shipping": false,
+            "card_3_paid": 4,
+            "card_3_free": 6,
+            "card_3_mystery": 0,
+            "card_3_badge": "",
+            "card_3_selected": false,
+            "card_3_free_shipping": true,
+            "card_4_paid": 0,
+            "card_4_free": 0,
+            "card_4_mystery": 0,
+            "card_4_badge": "",
+            "card_4_selected": false,
+            "card_4_free_shipping": false,
+            "shipping_cost": 6,
+            "free_shipping_from": 50,
+            "count_mystery": false,
+            "title_text": "KAUFE [paid], ERHALTE [free] GRATIS",
+            "total_text": "[total] Flaschen insgesamt",
+            "included_text": "[paid] + [free] GRATIS",
+            "mystery_text": "+ [n] GRATIS MYSTERY-DUFT",
+            "shipping_pill_text": "GRATIS VERSAND",
+            "per_bottle_text": "[price]/Flasche",
+            "shipping_note": "inkl. Versand",
+            "size_heading": "Größe wählen:",
+            "size_badge": "BESTER PREIS",
+            "benefit_1_title": "Gratis Mystery-Duft",
+            "benefit_1_text": "Ab 40 € Bestellwert",
+            "benefit_2_title": "Gratis Versand",
+            "benefit_2_text": "Ab 50 € Bestellwert",
+            "benefit_3_title": "Gratis zweite Flasche",
+            "benefit_3_text": "Ab 60 € Bestellwert",
+            "mystery_item_id": "",
+            "mystery_code": "",
+            "card_1_code": "1PLUS1",
+            "card_2_code": "2PLUS3",
+            "card_3_code": "4PLUS6",
+            "card_4_code": "",
+            "picks_heading": "[total] Düfte im Set – wähle deine Favoriten",
+            "picks_left_text": "noch [n] zu wählen",
+            "picks_done_text": "Alle Düfte gewählt",
+            "pick_empty_label": "Duft wählen",
+            "pick_added_label": "Hinzugefügt",
+            "pick_remove_label": "[name] entfernen",
+            "picker_title": "Duft wählen",
+            "picker_search": "Duft suchen",
+            "picker_loading": "Düfte werden geladen …",
+            "picker_none": "Keine Düfte gefunden",
+            "picker_error": "Die Düfte konnten nicht geladen werden. Bitte versuche es erneut.",
+            "picker_close": "Schließen"
           }
         },
-        "reactive_atc_LBDQE9": {
-          "type": "reactive_atc",
+        "atc_bundle_builder_aLJUaV": {
+          "type": "atc_bundle_builder",
+          "disabled": true,
+          "settings": {
+            "collection_handles": "best-sellers,neue-dufte",
+            "skip_atc_button": true,
+            "open_checkout": false
+          }
+        },
+        "quantity_breaker_fm": {
+          "type": "quantity_breaker",
+          "settings": {
+            "show_quantity_breaker": false,
+            "picker_collection": "",
+            "size_order": "200",
+            "default_size": "200",
+            "hide_sizes": "",
+            "tiers": "3+2,2+1,1"
+          }
+        },
+        "fuel03_pair_1": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Ergänze deine Duftgarderobe mit einem frischen, selbstbewussten Alltagsduft.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_2": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "pink-mirage",
+            "pair_product": "black-berry-vanilla-musk",
+            "pair_name": "Berry Vanilla — No. 132",
+            "reason": "Du magst diesen blumigen Duft? Ergänze ihn mit etwas Wärmerem und Vollerem für den Abend.",
+            "inspired_name": "YSL Black Opium"
+          }
+        },
+        "fuel03_pair_3": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-349m",
+            "pair_product": "pineapple-smoke-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Pineapple Smoke — No. 288",
+            "reason": "Gleiche diesen warmen, kraftvollen Duft mit etwas Frischem und Vielseitigem für den Tag aus.",
+            "inspired_name": "Creed"
+          }
+        },
+        "fuel03_pair_4": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-206m",
+            "pair_product": "tryscent-no-366",
+            "pair_name": "Ginger Amber — No. 230",
+            "reason": "Ergänze den warmen, würzigen Charakter von Fahrenheit mit einem frischen, vielseitigen Duft.",
+            "inspired_name": "Dior Sauvage"
+          }
+        },
+        "fuel03_pair_5": {
+          "type": "fuel03_pair_scent",
+          "settings": {
+            "page_product": "magic-perfume-no-360m",
+            "pair_product": "lavender-mint-vanilla-50-ml-1-7-fl-oz",
+            "pair_name": "Lavender Mint — No. 247",
+            "reason": "Ergänze deine Duftgarderobe mit einem wärmeren, verführerischen Duft für den Abend.",
+            "inspired_name": "Jean Paul Gaultier Le Male"
+          }
+        },
+        "tsr_block_CWYfba": {
+          "type": "tsr_block",
+          "disabled": true,
+          "settings": {
+            "product": "bundle-and-save"
+          }
+        },
+        "fuel04_offer_banner_1": {
+          "type": "fuel04_offer_banner",
+          "disabled": true,
+          "settings": {
+            "heading": "Mehr kaufen, *mehr sparen!* 🎉",
+            "sub_text": "Deine Geschenke werden automatisch freigeschaltet.",
+            "unit_label": "× 200 ml",
+            "tier_1_count": 3,
+            "tier_1_text": "Wähle 30 ml GRATIS",
+            "tier_2_count": 5,
+            "tier_2_text": "Gratis Mystery-Duft 100 ml"
+          }
+        },
+        "fuel03_pair_v2": {
+          "type": "fuel03_pair_scent_v2",
           "settings": {}
         },
-        "custom_liquid_QcxgR4": {
-          "type": "custom_liquid",
-          "disabled": true,
+        "ph_badges_1": {
+          "type": "ph_badges",
           "settings": {
-            "custom_liquid": "<img \nstyle=\"width: 100%;\" \nsrc=\"https://cdn.shopify.com/s/files/1/0086/7932/5753/files/Zrzut-ekranu-2025-03-19-095755-1024x294.png?v=1770100462\" alt=\"Benefits\">"
-          }
-        },
-        "payment_badges_FkCwVc": {
-          "type": "payment_badges",
-          "disabled": true,
-          "settings": {}
-        },
-        "delivery_deadline_CQHJwz": {
-          "type": "delivery_deadline",
-          "disabled": true,
-          "settings": {
-            "date_text": "Want it by [DATE]?",
-            "days": 2,
-            "date_format": "day, %e. month",
-            "day_label": "%A",
-            "month_label": "%b",
-            "date_size": 16,
-            "date_color": "#000000",
-            "timer_text": "ORDER WITHIN <strong>[HOURS] HOURS [MINUTES] MINUTES?</strong>",
-            "hours": 1,
-            "minutes": 30,
-            "timer_size": 16,
-            "timer_color": "#000000",
-            "text_layout": "col",
-            "text_alignment": "center"
-          }
-        },
-        "quantity_selector_WT7P8d": {
-          "type": "quantity_selector",
-          "disabled": true,
-          "settings": {}
-        },
-        "icon_with_text_ytpGUH": {
-          "type": "icon-with-text",
-          "disabled": true,
-          "settings": {
-            "layout": "horizontal_2",
-            "desktop_icon_size": 24,
-            "desktop_font_size": 16,
-            "mobile_icon_size": 24,
-            "mobile_font_size": 12,
-            "icon_1": "truck",
-            "heading_1": "Free shipping for orders over $50",
-            "icon_2": "star",
-            "heading_2": "Quality Guarantee",
-            "icon_3": "truck",
-            "heading_3": "",
-            "icon_4": "truck",
-            "heading_4": ""
-          }
-        },
-        "custom_liquid_3PYMcC": {
-          "type": "custom_liquid",
-          "disabled": true,
-          "settings": {
-            "custom_liquid": "{% render 'pre-variant-gift' %}"
-          }
-        },
-        "custom_liquid_aeXkRF": {
-          "type": "custom_liquid",
-          "disabled": true,
-          "settings": {
-            "custom_liquid": "{% render 'variant-gift-atc' %}"
-          }
-        },
-        "collapsible_tab_FAAFhb": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Beschreibung",
-            "icon": "none",
-            "content": "{{ product.description }}",
-            "page": ""
-          }
-        },
-        "collapsible_tab_bKn87j": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Warum sind eure Parfums so günstig?",
-            "icon": "none",
-            "content": "<p>Wir investieren in den Duft – nicht in teure Flakons, Läden oder Influencer-Deals. So riechst du luxuriös, ohne dein Budget zu sprengen.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_T6Fk9z": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Bekomme ich das Eau de Toilette oder das Eau de Parfum?",
-            "icon": "none",
-            "content": "<p>Nein, es ist ein Eau de Parfum mit 20 % Duftöl. Eau de Toilette enthält zum Beispiel zwischen 5 und 15 %.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_GUrz86": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Wie lange hält das Parfum?",
-            "icon": "none",
-            "content": "<p>Dank 20 % Parfumöl hält der Duft 12 Stunden und länger auf der Haut. Wie lange genau, hängt von Hauttyp und Anwendung ab. Tipp: auf die Pulspunkte sprühen.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_TKfWP3": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Was ist ein duftzwilling?",
-            "icon": "none",
-            "content": "<p>Nein, dieser Duft ist von ähnlichen Duftnoten inspiriert und gehört zur gleichen Duftfamilie.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_HiNKBa": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Was bedeutet 20 % Parfum?",
-            "icon": "none",
-            "content": "<p>Es bedeutet, dass der Inhalt des Flakons 20 % Parfumöl enthält. Designerflakons enthalten zwischen 10 und 15 % Parfumöl für Eau de Toilette.</p>",
-            "page": ""
-          }
-        },
-        "collapsible_tab_Qn8c4p": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Wie kann es so viel günstiger sein?",
-            "icon": "none",
-            "content": "<p>Olfaktorische Zubereitungen sind an sich nicht durch geistige Eigentumsrechte geschützt und können daher rechtlich frei reproduziert und als Inspirationsquelle genutzt werden. Dies erklärt, warum viele Markenparfums sich sehr ähnlich sind und manchmal kaum voneinander zu unterscheiden sind.</p><p>Ebenso können Magyx Parfums von anderen Düften inspiriert sein und als Düfte derselben olfaktorischen Kategorie wie andere Parfums beschrieben werden.</p><p>Bitte beachte, dass alle auf unserer Website genannten Duftnamen Dritter ausschließlich den jeweiligen Rechteinhabern gehören und lediglich zur Orientierung der Kunden dienen. Sie dürfen unter keinen Umständen mit Produkten verwechselt werden, die unter diesen Namen im Handel verkauft werden.</p><p>Magyx Parfums steht in keiner Verbindung zu den genannten Drittmarken und wird in keiner Weise von diesen unterstützt oder empfohlen.</p>",
-            "page": ""
-          }
-        },
-        "product_reviews_W3CkbE": {
-          "type": "product_reviews",
-          "disabled": true,
-          "settings": {
-            "show_placeholder_image": true,
-            "reviewer_1": "Mark H.",
-            "text_1": "<p>I switched because I was tired of cheap handles and overpriced refills. The shave is smooth, controlled, and comfortable. No irritation, no nonsense. It just works.</p>",
-            "reviewer_2": "James R.",
-            "text_2": "<p>Everything in the kit feels well made. Took a couple shaves to get used to it, but once I did, it’s been consistently good.</p>",
-            "reviewer_3": "David M.",
-            "text_3": "<p>I like that this brand focuses on the product instead of hype. Clean shave, easy routine, no pressure to</p>",
-            "text_color": "#000000",
-            "text_alignment": "center",
-            "text_size": 18,
-            "display_stars": true,
-            "star_color": "#ffcc00",
-            "star_size": 16,
-            "star_placement": "below",
-            "image_shape": "circle",
-            "image_size": 100,
-            "show_card": true,
-            "background_color": "#ffffff",
-            "auto_scroll": true,
-            "side": "right"
+            "icon_1": "flame",
+            "chip_1": "Mit Pheromonen",
+            "icon_2": "leaf",
+            "chip_2": "Mit Zitronengrasöl",
+            "icon_3": "drop",
+            "chip_3": "Macht die Haut weich"
           }
         }
       },
       "block_order": [
-        "title_DkyBTh",
-        "custom_rating_text_ehyqmQ",
-        "custom_liquid_wVgaRG",
-        "price_MG94AW",
-        "variant_picker_hH3Diz",
-        "buy_buttons_eXWBwX",
-        "text_T466xD",
-        "reactive_atc_LBDQE9",
-        "custom_liquid_QcxgR4",
-        "payment_badges_FkCwVc",
-        "delivery_deadline_CQHJwz",
-        "quantity_selector_WT7P8d",
-        "icon_with_text_ytpGUH",
-        "custom_liquid_3PYMcC",
-        "custom_liquid_aeXkRF",
-        "collapsible_tab_FAAFhb",
-        "collapsible_tab_bKn87j",
-        "collapsible_tab_T6Fk9z",
-        "collapsible_tab_GUrz86",
-        "collapsible_tab_TKfWP3",
-        "collapsible_tab_HiNKBa",
-        "collapsible_tab_Qn8c4p",
-        "product_reviews_W3CkbE"
+        "custom_rating_text_6nA37B",
+        "title",
+        "ph_badges_1",
+        "inspired_by_CYaPpm",
+        "fmx_selling_points",
+        "custom_liquid_eKzwKK",
+        "fuel09_box_a",
+        "fuel09_box_b",
+        "fuel09_box_c",
+        "atc_bundle_builder_aLJUaV",
+        "quantity_breaker_fm",
+        "fuel03_pair_1",
+        "fuel03_pair_2",
+        "fuel03_pair_3",
+        "fuel03_pair_4",
+        "fuel03_pair_5",
+        "tsr_block_CWYfba",
+        "fuel04_offer_banner_1",
+        "fuel03_pair_v2"
       ],
+      "custom_css": [],
       "settings": {
+        "fmx_font_body": "figtree_n4",
+        "fmx_font_heading": "figtree_n8",
         "enable_sticky_info": true,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "media_size": "large",
-        "gallery_layout": "thumbnail_slider",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
         "media_position": "left",
-        "image_zoom": "none",
-        "mobile_thumbnails": "show",
-        "hide_variants": false,
+        "image_zoom": "lightbox",
+        "hide_variants": true,
         "enable_video_looping": false,
-        "product_info_padding": 5,
         "padding_top": 36,
-        "padding_bottom": 72
+        "padding_bottom": 56
       }
     },
-    "feature_heighlights_fCUG3E": {
-      "type": "feature-heighlights",
+    "fmx_faq": {
+      "type": "fmx-faq",
       "blocks": {
-        "perks_MLz9YK": {
-          "type": "perks",
+        "collapsible_row_1": {
+          "type": "collapsible_row",
           "settings": {
-            "perk_image": "shopify://shop_images/Screenshot_2026-02-03_at_12.00.15_PM.png",
-            "perk_title": "Kostenloser Versand für alle Bestellungen über 50€!",
-            "perk_content": "Nur in dieser Woche"
+            "heading": "Was macht das UTIQUE-Massageöl so besonders?",
+            "row_content": "<p>Relaxing Ritual ist ein entspannendes Massageöl mit Zitronengrasöl und einem beruhigenden Duft. Mit der Pumpe dosierst du ganz einfach die richtige Menge, und das Öl eignet sich sowohl für die Massage als auch zur Hautpflege.</p>"
           }
         },
-        "perks_NV4H3P": {
-          "type": "perks",
+        "collapsible_row_2": {
+          "type": "collapsible_row",
           "settings": {
-            "perk_image": "shopify://shop_images/Screenshot_2026-02-03_at_12.04.49_PM.png",
-            "perk_title": "Spezielle Rabatte für Stammkunden",
-            "perk_content": "Gutscheine bis zu 100€"
+            "heading": "Wie verwende ich das Massageöl?",
+            "row_content": "<p>Gib eine kleine Menge in die Handfläche, erwärme das Öl zwischen den Händen und massiere es mit langen, ruhigen Bewegungen auf der sauberen Haut ein.</p>"
           }
         },
-        "perks_qWY7Uy": {
-          "type": "perks",
+        "collapsible_row_3": {
+          "type": "collapsible_row",
           "settings": {
-            "perk_image": "shopify://shop_images/Screenshot_2026-02-03_at_12.05.39_PM.png",
-            "perk_title": "Kostenlose Geschenkverpackung",
-            "perk_content": "Mit 100 Buchstaben benutzerdefinierte Notiz"
+            "heading": "Kann ich es mit anderen UTIQUE-Produkten kombinieren?",
+            "row_content": "<p>Ja! Beginne mit einem UTIQUE-Duschgel und schließe mit dem Massageöl ab – so wird daraus ein ganzes Abendritual.</p>"
           }
         },
-        "perks_HKnHJ8": {
-          "type": "perks",
+        "collapsible_row_4": {
+          "type": "collapsible_row",
           "settings": {
-            "perk_image": "shopify://shop_images/Screenshot_2026-02-03_at_12.07.45_PM.png",
-            "perk_title": "Experten-Kundenservice",
-            "perk_content": "8:00 - 20:00, 7 Tage/Woche"
+            "heading": "Wie viel soll ich verwenden?",
+            "row_content": "<p>Beginne mit ein oder zwei Pumpstößen und nimm bei Bedarf mehr. Schon wenig Öl reicht weit.</p>"
+          }
+        },
+        "collapsible_row_5": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Wie groß ist die Flasche?",
+            "row_content": "<p>Die Flasche enthält 200 ml und hat eine Pumpe für die genaue Dosierung.</p>"
+          }
+        },
+        "collapsible_row_6": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Kann ich zurückgeben, wenn mir der Duft nicht gefällt?",
+            "row_content": "<p>Ja. Wir bieten eine 60 Tage Geld-zurück-Garantie. Bist du nicht vollständig zufrieden, schickst du das Produkt innerhalb von 60 Tagen zurück und erhältst dein Geld zurück.</p>"
+          }
+        },
+        "collapsible_row_7": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Wie lange dauert die Lieferung?",
+            "row_content": "<p>Deine Bestellung wird innerhalb von 3–5 Werktagen geliefert.</p>"
+          }
+        },
+        "ph_faq_1": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Was bedeutet „mit Pheromonen“?",
+            "row_content": "<p>Die Formel enthält Pheromone als Teil des Dufterlebnisses. Du verwendest das Massageöl ganz normal, und der Duft begleitet dich auf der Haut.</p>"
+          }
+        },
+        "ph_faq_2": {
+          "type": "collapsible_row",
+          "settings": {
+            "heading": "Werden andere einen Unterschied bemerken?",
+            "row_content": "<p>Als Erstes fallen der Duft und das Gefühl der Massage auf. Wie das wahrgenommen wird, ist von Person zu Person verschieden, deshalb versprechen wir keine bestimmte Wirkung.</p>"
           }
         }
       },
       "block_order": [
-        "perks_MLz9YK",
-        "perks_NV4H3P",
-        "perks_qWY7Uy",
-        "perks_HKnHJ8"
+        "ph_faq_1",
+        "ph_faq_2",
+        "collapsible_row_1",
+        "collapsible_row_2",
+        "collapsible_row_3",
+        "collapsible_row_4",
+        "collapsible_row_5",
+        "collapsible_row_6",
+        "collapsible_row_7"
       ],
-      "disabled": true,
-      "name": "Feature Highlights",
       "settings": {
-        "background_color": "#ffffff",
-        "padding_top": 36,
-        "padding_bottom": 36
+        "caption": "",
+        "heading": "Häufig gestellte Fragen",
+        "heading_alignment": "center",
+        "closing_text": "",
+        "color_scheme": "scheme-1",
+        "open_first_collapsible_row": false,
+        "padding_top": 96,
+        "padding_bottom": 80
       }
     },
-    "scent_breakdown_pqKDL9": {
-      "type": "scent-breakdown",
-      "disabled": true,
-      "name": "Scent Breakdown",
+    "fmx_product_rail": {
+      "type": "fmx-product-rail",
       "settings": {
-        "background_color": "#f7f7f7",
-        "show_image": true,
-        "image": "shopify://shop_images/23729_482_f560cff9-0b8f-4356-a8d5-c212222d8106-scaled.jpg",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "heading": "Entdecke unsere neuen Düfte",
+        "collection": "neue-dufte",
+        "products_count": 10,
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 80
       }
     },
-    "stacks_up_V3Jptg": {
-      "type": "stacks-up",
+    "fmx_scent_notes": {
+      "type": "fmx-scent-notes",
+      "disabled": true,
+      "settings": {
+        "color_scheme": "scheme-4",
+        "band_background": "#000000",
+        "heading": "Duftnoten",
+        "label_top": "Kopf",
+        "label_heart": "Herz",
+        "label_base": "Basis",
+        "show_attributes": true,
+        "label_family": "Duftfamilie",
+        "label_occasion": "Anlass",
+        "label_season": "Saison",
+        "padding_top": 80,
+        "padding_bottom": 80
+      }
+    },
+    "fmx_stacks_up": {
+      "type": "fmx-stacks-up",
       "blocks": {
-        "stack_j4hrAW": {
+        "ph_stack_1": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Parfumkonzentration",
-            "stack_subheading": "Mehr Öl = längere Haltbarkeit",
-            "others": "partial"
+            "stack_heading": "Mit Pheromonen",
+            "stack_subheading": "Pheromone in der Formel",
+            "dupes_mark": "no"
           }
         },
-        "stack_cVjc8L": {
+        "balm_stack_2": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Hält 12+ Stunden auf der Haut",
-            "stack_subheading": "Hält länger als die meisten Designer-EDTs",
-            "others": "partial"
+            "stack_heading": "Beruhigender Zitronengrasduft",
+            "stack_subheading": "Sanfter Duft zum Entspannen",
+            "dupes_mark": "no"
           }
         },
-        "stack_WGARJy": {
+        "balm_stack_3": {
           "type": "stack",
           "settings": {
-            "stack_heading": "90 % günstiger als der Designerpreis",
-            "stack_subheading": "Ohne Kompromisse bei der Qualität",
-            "others": "yes"
+            "stack_heading": "Praktische Pumpflasche",
+            "stack_subheading": "Genaue Dosierung, nichts geht daneben",
+            "dupes_mark": "no"
           }
         },
-        "stack_RhLGdN": {
+        "balm_stack_4": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Nah am Original, über den ganzen Duftverlauf",
-            "stack_subheading": "Kreiert mit denselben Duftakkorden",
-            "others": "partial"
+            "stack_heading": "Macht die Haut weich",
+            "stack_subheading": "Für Massage und Hautpflege",
+            "dupes_mark": "yes"
           }
         },
-        "stack_NbEBJw": {
+        "balm_stack_5": {
           "type": "stack",
           "settings": {
-            "stack_heading": "Versand innerhalb von 24 Stunden",
-            "stack_subheading": "Kein Warten im Geschäft",
-            "others": "partial"
+            "stack_heading": "Verführerische Stimmung",
+            "stack_subheading": "Gemacht für Momente zu zweit",
+            "dupes_mark": "no"
           }
         },
-        "stack_KeHNHr": {
-          "type": "stack",
-          "settings": {
-            "stack_heading": "Tierversuchsfreie Formel",
-            "stack_subheading": "Reine Inhaltsstoffe, hautverträglich",
-            "others": "partial"
-          }
-        },
-        "stack_4c8gUK": {
+        "stack_P8fdyi": {
           "type": "stack",
           "settings": {
             "stack_heading": "60 Tage Geld-zurück-Garantie",
-            "stack_subheading": "Liebe ihn oder erhalte den vollen Kaufpreis zurück – ohne Wenn und Aber",
-            "others": "no"
+            "stack_subheading": "Lieb es oder erhalte dein Geld zurück – ohne Wenn und Aber",
+            "dupes_mark": "no"
           }
         }
       },
       "block_order": [
-        "stack_j4hrAW",
-        "stack_cVjc8L",
-        "stack_WGARJy",
-        "stack_RhLGdN",
-        "stack_NbEBJw",
-        "stack_KeHNHr",
-        "stack_4c8gUK"
+        "ph_stack_1",
+        "balm_stack_2",
+        "balm_stack_3",
+        "balm_stack_4",
+        "balm_stack_5",
+        "stack_P8fdyi"
       ],
-      "name": "Stacks Up",
       "settings": {
-        "background_color": "#f7f7f7",
-        "title": "So schneidet Magic Perfume im Vergleich ab",
-        "show_others": true,
-        "others_label": "Andere Anbieter",
-        "partial_note": "⊖ = je nach Marke unterschiedlich",
-        "btn_text": "Alle anzeigen",
-        "btn_url": "shopify://collections/all",
-        "padding_top": 28,
-        "padding_bottom": 60
+        "color_scheme": "scheme-1",
+        "kicker": "UTIQUE vs. herkömmliche Massageöle",
+        "title": "So schneidet UTIQUE ab",
+        "ours_label": "UTIQUE",
+        "ours_note": "Luxus-Massageöl",
+        "theirs_label": "Massageöle",
+        "dupes_enable": true,
+        "dupes_label": "Andere Alternativen",
+        "btn_text": "",
+        "btn_url": "",
+        "proof_1": "Versand innerhalb von 24 Stunden",
+        "proof_2": "Geliebt von 10.000+",
+        "yes_label": "Ja",
+        "no_label": "Nein",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
-    "manus_smell_journey_Bg46P3": {
-      "type": "manus-smell-journey",
-      "disabled": true,
-      "name": "Manus Smell Journey",
-      "settings": {
-        "background_color": "#0a0a0f",
-        "subtitle": "Duftreise",
-        "title": "Wie sie sich auf der Haut entwickelt",
-        "description": "Die ersten 30 Sekunden verkaufen den Duft. Die nächsten 12 Stunden entscheiden, ob du ihn weiterhin verwendest.",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "manus_why_it_last_jW8Eag": {
-      "type": "manus-why-it-last",
-      "disabled": true,
-      "name": "Manus Why It Last",
-      "settings": {
-        "background_color": "#f6f2ec",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "manus_comparison_Vdxngc": {
-      "type": "manus-comparison",
-      "disabled": true,
-      "name": "Manus Comparison",
-      "settings": {
-        "background_color": "#0a0a0f",
-        "padding_top": 72,
-        "padding_bottom": 72,
-        "button_url": "",
-        "button_text": "Mehr Düfte entdecken"
-      }
-    },
-    "image_and_text_EFE4gB": {
-      "type": "image-and-text",
+    "fmx_image_and_text": {
+      "type": "fmx-image-and-text",
       "blocks": {
-        "heading_PJdXGz": {
+        "heading_1": {
           "type": "heading",
           "settings": {
-            "content": "EU Produktion",
+            "content": "Keine billigen Importe. Ohne aggressive Chemikalien hergestellt.",
             "heading_type": "h2",
-            "font_size": 40,
+            "font_size": 32,
             "mobile_font_size": 24,
             "text_color": "#000000"
           }
         },
-        "text_Mhwr3T": {
+        "text_2": {
           "type": "text",
           "settings": {
-            "content": "<p>Unsere EU Produktion garantiert höchste Qualitätsstandards und ermöglicht es uns, jeden Schritt des Herstellungsprozesses zu überwachen und zu kontrollieren. </p><p>Von der Auswahl der hochwertigen Rohstoffe bis zur sorgfältigen Abfüllung jeder Flasche stellen wir sicher, dass jedes Produkt unseren hohen Ansprüchen an Qualität und Handwerkskunst gerecht wird.</p>",
+            "content": "<p>Hergestellt in Anlagen in der EU mit Inhaltsstoffen und Zusammensetzungen, die die IFRA-Anforderungen erfüllen.</p><ul><li>Phthalatfrei</li><li>Ohne Parabene</li><li>Vegan</li><li>Tierversuchsfrei</li><li>IFRA-konform</li><li>Nach EU-Standards entwickelt</li><li>Keine bekannten hormonell wirksamen Stoffe</li></ul><p>Wir stellen unsere Massageöle nach strengen europäischen Kosmetikstandards her.</p>",
             "mobile_content": "",
             "font_size": 18,
             "text_color": "#000000"
@@ -465,20 +621,21 @@
         }
       },
       "block_order": [
-        "heading_PJdXGz",
-        "text_Mhwr3T"
+        "heading_1",
+        "text_2"
       ],
-      "name": "Image and Text",
+      "disabled": true,
       "settings": {
-        "background_color": "#ffffff",
-        "image": "shopify://shop_images/WhatsApp_Image_2026-01-17_at_10.59.01.jpg",
+        "color_scheme": "scheme-1",
+        "video": "shopify://files/videos/MAGYX-SITE02.mp4",
+        "video_start": 70,
         "rounded_image": true,
-        "image_placement": "0",
+        "eyebrow": "Ohne aggressive Chemikalien hergestellt",
+        "layout": "split",
+        "image_placement": "1",
         "mobile_image_placement": "under_heading",
-        "button_text": "",
-        "button_url": "",
-        "columns_gap": 40,
-        "rows_gap": 20,
+        "button_text": "Mehr erfahren",
+        "button_url": "/pages/about-us",
         "content_alignment": "center",
         "blocks_gap": 24,
         "padding_top": 72,
@@ -487,919 +644,183 @@
         "mobile_padding_bottom": 40
       }
     },
-    "popular_products_BptEUV": {
-      "type": "popular-products",
+    "fmx_reviews": {
+      "type": "fmx-reviews",
       "disabled": true,
-      "name": "Popular Products",
       "settings": {
-        "background_color": "#f7f7f7",
-        "heading": "Bestseller",
-        "subheading": "",
-        "collection": "best-sellers",
-        "show_all_button_text": "Alle anzeigen",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "massive_review_x3kr6P": {
-      "type": "massive-review",
-      "blocks": {
-        "review_YE8xbk": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Das war meine erste Bestellung hier und ich bin echt begeistert. Ich kauf mein Parfüm ab jetzt nirgendwo anders mehr. Ich hab vorher nie einen Duft-Dupe gefunden, der wirklich authentisch riecht und dabei auch konstant gleich gut bleibt.“</p>",
-            "author": "Sebastian Müller",
-            "date": "vor 1 Tag",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_pjzVtk": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/magic_ugc_female_01.webp",
-            "content": "<p>„Ehrlich, einer der besten Düfte, die ich seit Jahren gerochen habe. Die Noten sind einfach brutal gut. Der bleibt definitiv dauerhaft in meiner Sammlung.“</p>",
-            "author": "Emilia Wagner",
-            "author_image": "shopify://shop_images/magic_ugc_female_01.webp",
-            "date": "vor 2 Tagen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_cCdWNE": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Alle drei Düfte, die ich bestellt habe, riechen echt richtig gut und halten auch lange. Die Düfte sind wirklich nah an den Originalen. Das Einzige war die Lieferzeit, die etwas länger gedauert hat. Aber ganz ehrlich – ich hab trotzdem direkt nochmal bestellt 😄 Man muss nur ein bisschen Geduld haben.“</p>",
-            "author": "Clara P.",
-            "date": "vor 2 Tagen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_mVXcif": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Ich hab ewig nach Düften gesucht, die hochwertig riechen und auch lange halten. Genau so einen Duft hab ich gesucht.“</p>",
-            "author": "Daniel Roth",
-            "date": "vor 2 Tagen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_mVgcRB": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/magic_ugc_male_02.webp",
-            "content": "<p>„Wusste erst nicht genau, was mich erwartet, aber der Duft hat mich echt positiv überrascht. Riecht super frisch und kommt Aventus ziemlich nah. Hält ordentlich und der Preis ist einfach deutlich besser.“</p>",
-            "author": "Michael T.",
-            "author_image": "shopify://shop_images/magic_ugc_male_02.webp",
-            "date": "vor 2 Tagen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_er43HU": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Einer meiner absoluten Lieblingsdüfte. War super schnell da und riecht einfach richtig gut.“</p>",
-            "author": "Jonas Hartmann",
-            "date": "vor 2 Tagen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_HtrkLp": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Meine Freundin meinte direkt, dass ich gut rieche 😄 Seitdem benutze ich ihn fast jeden Tag.“</p>",
-            "author": "Lukas Schneider",
-            "date": "vor 5 Tagen",
-            "rating": 4,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_cpYCMR": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Am Anfang war ich etwas besorgt, weil sich die Lieferung verzögert hat. Aber als das Parfüm angekommen ist und sich der Duft erst mal gesetzt hat – wow, einfach unglaublich gut.“</p>",
-            "author": "Lionel M.",
-            "date": "vor 7 Tagenen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_9A3Vkt": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/magic_ugc_male_01.webp",
-            "content": "<p>„War erst unsicher wegen dem Preis, aber die Qualität hat mich echt überzeugt. Würde ich sofort wieder kaufen.“</p>",
-            "author": "Matthias Krüger",
-            "author_image": "shopify://shop_images/magic_ugc_male_01.webp",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_aRdYJg": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ist perfekt und wunderschön 🥰🥰🥰\"</p>",
-            "author": "Lidis A.",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_RACQeU": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Riecht sehr gut, es hat mich fasziniert\"</p>",
-            "author": "Castillo B.",
-            "date": "vor 3 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_gB8CCL": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Die Parfüms riechen einfach perfekt und die Düfte halten richtig lange. Wirklich tolle Qualität.“<br/></p>",
-            "author": "Kamila G.",
-            "date": "vor 3 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_ehGRfn": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Riecht genau wie Luna Rossa Carbon, aber viel günstiger. Kann nicht glauben, wie nah es dran ist.\"</p>",
-            "author": "Robinson D.",
-            "date": "vor 4 Monaten",
-            "rating": 4,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_Rqd3wd": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„So ein Duft, bei dem man sich direkt frisch und gepflegt fühlt. Nicht zu aufdringlich, einfach genau richtig. 👌“</p>",
-            "author": "Michael R.",
-            "date": "vor 4 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_Hr7HnX": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Ich kenne Creed Aventus schon seit Jahren und muss ehrlich sagen: Das ist bisher einer der besten Dupes, die ich gefunden habe. Die Ananas- und Vanillenoten kommen richtig gut rüber und für den Preis kann man echt nichts sagen.“</p>",
-            "author": "Alvarez P.",
-            "date": "vor 4 Monaten",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_YhxM98": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/magic_ugc_female_02.webp",
-            "content": "<p>\"Das Produkt kam schön verpackt an. Das Parfüm war nicht kaputt, ist nicht ausgelaufen und war in gutem Zustand. Der Duft ist perfekt und roch nicht schlecht. Ich liebe es, hohe Qualität\"</p>",
-            "author": "Anne E.",
-            "author_image": "shopify://shop_images/magic_ugc_female_02.webp",
-            "date": "vor 4 Monaten",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_eciJLK": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Wunderschöner Duft, der echt lange hält. Schön süß und warm. Lieferung ging auch super schnell. Werde auf jeden Fall wieder bestellen.“</p>",
-            "author": "Lucy R",
-            "date": "vor 4 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_DUqExk": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Bin echt zufrieden mit Magic Perfume. Der Duft kommt dem Original ziemlich nah und hält bei mir auch echt gut. Verpackung war ordentlich und die Flasche macht ebenfalls einen hochwertigen Eindruck. Für den Preis auf jeden Fall eine richtig gute Alternative.“</p>",
-            "author": "Alina M",
-            "date": "vor 5 Monaten",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_FfmhdU": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Die Produkte haben echt eine tolle Qualität und das zu einem richtig guten Preis.“</p>",
-            "author": "Amanda G",
-            "date": "vor 5 Monaten",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_HFYTjN": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Tolle Düfte, tolle Produkte, keine Probleme.\"</p>",
-            "author": "Alex S.",
-            "date": "vor 6 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_ydnEaq": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Das Produkt kam schön verpackt an. Das Parfüm war nicht kaputt, ist nicht ausgelaufen und war in gutem Zustand. Der Duft ist perfekt und roch nicht schlecht. Ich liebe es, hohe Qualität\"</p>",
-            "author": "Roxanne S",
-            "date": "vor 5 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_jYa3Uw": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Vom Service bis zum Produkt war die Erfahrung phänomenal. Kaufe gerne jederzeit wieder.\"</p>",
-            "author": "Benjamin M",
-            "date": "vor 5 Monaten",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_bxHkWi": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Großartiges Produkt! Super erschwingliche Alternative zu den Markenparfüms. Der Duft hält lange und man bekommt viel für sein Geld\"</p>",
-            "author": "EM",
-            "date": "4 Months ago",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_ctzLLM": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Omg ich liebte es Wow! Genau wie das Original und es hält den ganzen Tag!❤️‍🔥❤️‍🔥\"</p>",
-            "author": "شيطانة YT",
-            "date": "4 Months ago",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_cHLLaK": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Der Duft dieses Parfüms ist super reichhaltig und ich liebe wie schön die Flasche und ihr Design ist.. Ich würde es wirklich wieder verwenden.\"</p>",
-            "author": "Eliannys Y",
-            "date": "vor 7 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_rWhDjf": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich mag es! Mag diesen Duft. Guter Duft\"</p>",
-            "author": "Aleksandra M",
-            "date": "vor 7 Monaten",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_qcDdkE": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Tolles Produkt, riecht fantastisch. Ich bekomme immer Leute, die mir Fragen zu meinem Duft stellen und was ich benutze\"</p>",
-            "author": "Damario R",
-            "date": "vor 7 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_pTd7GK": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Tolle Marke und tolle Produkte!\"</p>",
-            "author": "Juliana B",
-            "date": "4 Months ago",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_dVP8Qf": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Nach einer kleinen Verzögerung habe ich endlich meine Magic Perfume-Parfüms und sie sind genau richtig! Ich kann fast nicht glauben, wie genau sie den Originalen entsprechen, zur Referenz habe ich \"Ylang Ylang Rose Jasmine\" und \"Aldehydes Rose Sandalwood\" bekommen, es sind wirklich schöne Düfte\"</p>",
-            "author": "Gabriella K",
-            "date": "vor 7 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_LpbJ7w": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Sehr gute Marke, ich liebe die Verpackung und das Aroma\"</p>",
-            "author": "Rosa B",
-            "date": "vor 7 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_dCJgxK": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich bin ein großer Kölnisch-Wasser-Fan, also bin ich ein wählerischer Typ, wenn es um Klone geht, aber Magic Perfume hat mich komplett überzeugt. Ich habe ursprünglich den Sauvage-Klon auf der Homepage bestellt und den Duft beim Sprühen sofort erkannt. Ich besitze jetzt insgesamt 4 Magic Perfume-Düfte und ich liebe sie alle. Habe dank ihrer Bundle-Angebote 3 weitere auf dem Weg. Wenn du etwas willst, das mit kleinem Budget funktioniert und Designer-Leistung liefert, könnte ich sie nicht mehr empfehlen.\"</p>",
-            "author": "Sean P",
-            "date": "4 Months ago",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_aJ3TjE": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich bin sehr zufrieden mit dem Parfüm von dieser Marke, sie haben einen so schönen Duft wie das Original und günstiger, ich werde es definitiv wieder kaufen\"</p>",
-            "author": "Angel",
-            "date": "8 Months ago",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_UqtW8y": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Diesen Sommer bekam ich eine Probe von Creed Aventus als Geschenk und ich mochte es wirklich, aber ich konnte das Original nicht kaufen, also suchte ich nach Dupes. Ich fand Magic Perfume und bestellte \"Pineapple Smoke Vanilla\", es kam in etwa einer Woche zu mir und es riecht wirklich gut, auch nah an meiner Originalprobe, sehr zufrieden mit dem Produkt, besonders für den Preis\"</p>",
-            "author": "Hwan H",
-            "date": "8 Months ago",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_jJFGk9": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich habe ihre 7,5ml Proben-Düfte ausprobiert und zu meiner Überraschung mochte ich sie. Habe eine 2. Bestellung aufgegeben, aber dieses Mal habe ich die größeren Flaschen genommen. Ich muss sagen, ich bekam meine Bestellungen pünktlich und sie lieferten die Düfte, die ich mag!\"</p>",
-            "author": "Lauri E",
-            "date": "8 Months ago",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        }
-      },
-      "block_order": [
-        "review_YE8xbk",
-        "review_pjzVtk",
-        "review_cCdWNE",
-        "review_mVXcif",
-        "review_mVgcRB",
-        "review_er43HU",
-        "review_HtrkLp",
-        "review_cpYCMR",
-        "review_9A3Vkt",
-        "review_aRdYJg",
-        "review_RACQeU",
-        "review_gB8CCL",
-        "review_ehGRfn",
-        "review_Rqd3wd",
-        "review_Hr7HnX",
-        "review_YhxM98",
-        "review_eciJLK",
-        "review_DUqExk",
-        "review_FfmhdU",
-        "review_HFYTjN",
-        "review_ydnEaq",
-        "review_jYa3Uw",
-        "review_bxHkWi",
-        "review_ctzLLM",
-        "review_cHLLaK",
-        "review_rWhDjf",
-        "review_qcDdkE",
-        "review_pTd7GK",
-        "review_dVP8Qf",
-        "review_LpbJ7w",
-        "review_dCJgxK",
-        "review_aJ3TjE",
-        "review_UqtW8y",
-        "review_jJFGk9"
-      ],
-      "disabled": true,
-      "name": "Massive Review",
-      "settings": {
-        "background_color": "#fcfbf9",
-        "heading": "Kundenrezensionen",
-        "review_text": "4,7/5 Sternen basierend auf über 10.000 Bewertungen",
+        "color_scheme": "scheme-2",
+        "heading": "Geliebt von über 10.000 Duftliebhabern",
+        "review_text": "Über 10.000 verifizierte Duftliebhaber",
+        "rating_value": "",
+        "verified_text": "Verifizierter Käufer",
+        "layout": "grid",
+        "initial_count": 6,
+        "columns_desktop": "2",
+        "columns_mobile": "1",
         "button_text": "Weitere Bewertungen anzeigen",
-        "button_link": "",
-        "padding_top": 72,
-        "padding_bottom": 72
+        "loading_text": "Bewertungen werden geladen …",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
-    "massive_review_NJE3Wi": {
-      "type": "massive-review",
-      "blocks": {
-        "review_gCBc4U": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/Camila_Sena_Oliveira_1.webp",
-            "content": "<p>„Das war meine erste Bestellung hier und ich bin echt begeistert. Ich kauf mein Parfüm ab jetzt nirgendwo anders mehr. Ich hab vorher nie einen Duft-Dupe gefunden, der wirklich authentisch riecht und dabei auch konstant gleich gut bleibt.“</p>",
-            "author": "Markus Schneider",
-            "date": "vor 1 Tagen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_Xx96Ki": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/face_bottle_02_showing_alt_4x5_79af13ef-2263-4b24-bf8c-b82755281cbf.jpg",
-            "content": "<p>„Ehrlich, einer der besten Düfte, die ich seit Jahren gerochen habe. Die Noten sind einfach brutal gut. Der bleibt definitiv dauerhaft in meiner Sammlung.“</p>",
-            "author": "Antonia Fischer",
-            "author_image": "shopify://shop_images/magic_ugc_female_01.webp",
-            "date": "vor 2 Tagen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_Xizbff": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/bottle_02_closeup_alt.jpg",
-            "content": "<p>„Alle drei Düfte, die ich bestellt habe, riechen echt richtig gut und halten auch lange. Die Düfte sind wirklich nah an den Originalen. Das Einzige war die Lieferzeit, die etwas länger gedauert hat. Aber ganz ehrlich – ich hab trotzdem direkt nochmal bestellt 😄 Man muss nur ein bisschen Geduld haben.“</p>",
-            "author": "Franziska Weber",
-            "date": "vor 2 Tagen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_BjgKBi": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Ich hab ewig nach Düften gesucht, die hochwertig riechen und auch lange halten. Genau so einen Duft hab ich gesucht.“</p>",
-            "author": "Tim Wagner",
-            "date": "vor 2 Tagen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_JjXbYT": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/2026-07-02_16h58_13.webp",
-            "content": "<p>„Wusste erst nicht genau, was mich erwartet, aber der Duft hat mich echt positiv überrascht. Riecht super frisch und kommt Aventus ziemlich nah. Hält ordentlich und der Preis ist einfach deutlich besser.“</p>",
-            "author": "Matthias Hoffmann",
-            "date": "vor 2 Tagen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_NKLVBf": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/magic_175_review.png",
-            "content": "<p>„Einer meiner absoluten Lieblingsdüfte. War super schnell da und riecht einfach richtig gut.“</p>",
-            "author": "Lars Schmidt",
-            "date": "vor 2 Tagen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_ACmJMV": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Meine Freundin meinte direkt, dass ich gut rieche 😄 Seitdem benutze ich ihn fast jeden Tag.“</p>",
-            "author": "Lukas Schneid",
-            "date": "vor 5 Tagen",
-            "rating": 4,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_LQedHA": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Am Anfang war ich etwas besorgt, weil sich die Lieferung verzögert hat. Aber als das Parfüm angekommen ist und sich der Duft erst mal gesetzt hat – wow, einfach unglaublich gut.“</p>",
-            "author": "Erik Becker",
-            "date": "vor 4 Tagen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_ECgkVG": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/261_revie.webp",
-            "content": "<p>„War erst unsicher wegen dem Preis, aber die Qualität hat mich echt überzeugt. Würde ich sofort wieder kaufen.“</p>",
-            "author": "Matthias Krüger",
-            "author_image": "shopify://shop_images/magic_ugc_male_01.webp",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_m9b3He": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/WhatsApp_Image_2026-09-09_at_8.33.40_AM.jpg",
-            "content": "<p>\"Ist perfekt und wunderschön 🥰🥰🥰\"</p>",
-            "author": "Melanie Schmitz",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_EN3Rtf": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Riecht sehr gut, es hat mich fasziniert\"</p>",
-            "author": "Vincent Lehmann",
-            "date": "vor 3 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_xPpQWp": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/2026-07-22_16h43_29.png",
-            "content": "<p>„Die Parfüms riechen einfach perfekt und die Düfte halten richtig lange. Wirklich tolle Qualität.“<br/></p>",
-            "author": "Selina Keller",
-            "date": "vor 3 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_BMzxiW": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/Mounissa_Soilihi.webp",
-            "content": "<p>\"Riecht genau wie Luna Rossa Carbon, aber viel günstiger. Kann nicht glauben, wie nah es dran ist.\"</p>",
-            "author": "Patrick Vogel",
-            "date": "vor 2 Wochen",
-            "rating": 4,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_tkdFrD": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/magic_revie.png",
-            "content": "<p>„So ein Duft, bei dem man sich direkt frisch und gepflegt fühlt. Nicht zu aufdringlich, einfach genau richtig. 👌“</p>",
-            "author": "Michael Sommer",
-            "date": "vor 1 Monat",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_K6tWdA": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Ich kenne Creed Aventus schon seit Jahren und muss ehrlich sagen: Das ist bisher einer der besten Dupes, die ich gefunden habe. Die Ananas- und Vanillenoten kommen richtig gut rüber und für den Preis kann man echt nichts sagen.“</p>",
-            "author": "Christoph Neumann",
-            "date": "vor 2 Monaten",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_rVUxgk": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/Carolina_Maresca_2.webp",
-            "content": "<p>\"Das Produkt kam schön verpackt an. Das Parfüm war nicht kaputt, ist nicht ausgelaufen und war in gutem Zustand. Der Duft ist perfekt und roch nicht schlecht. Ich liebe es, hohe Qualität\"</p>",
-            "author": "Stefanie Berge",
-            "date": "vor 3 Wochen",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_QdFxgN": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Wunderschöner Duft, der echt lange hält. Schön süß und warm. Lieferung ging auch super schnell. Werde auf jeden Fall wieder bestellen.“</p>",
-            "author": "Anneliese Lindner",
-            "date": "vor 3 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_rBKNHg": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/bottle_01_handheld_clean_9x16_43a61d6c-f668-4095-a531-a6a5e5a1c688.jpg",
-            "content": "<p>„Bin echt zufrieden mit Magic Perfume. Der Duft kommt dem Original ziemlich nah und hält bei mir auch echt gut. Verpackung war ordentlich und die Flasche macht ebenfalls einen hochwertigen Eindruck. Für den Preis auf jeden Fall eine richtig gute Alternative.“</p>",
-            "author": "Isabel Richter",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_j74fXJ": {
-          "type": "review",
-          "settings": {
-            "content": "<p>„Die Produkte haben echt eine tolle Qualität und das zu einem richtig guten Preis.“</p>",
-            "author": "Vanessa Braun",
-            "date": "vor 2 Monaten",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_xbMWYz": {
-          "type": "review",
-          "settings": {
-            "review_image": "shopify://shop_images/Anastasiia_Komisarova.webp",
-            "content": "<p>\"Tolle Düfte, tolle Produkte, keine Probleme.\"</p>",
-            "author": "Robert Franke",
-            "date": "vor 3 Wochen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_hKxRrd": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Das Produkt kam schön verpackt an. Das Parfüm war nicht kaputt, ist nicht ausgelaufen und war in gutem Zustand. Der Duft ist perfekt und roch nicht schlecht. Ich liebe es, hohe Qualität\"</p>",
-            "author": "Jürgen Fuchs",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_wzbXDe": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Vom Service bis zum Produkt war die Erfahrung phänomenal. Kaufe gerne jederzeit wieder.\"</p>",
-            "author": "Dieter Schuster",
-            "date": "vor 2 Wochen",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_xkRH9B": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Großartiges Produkt! Super erschwingliche Alternative zu den Markenparfüms. Der Duft hält lange und man bekommt viel für sein Geld\"</p>",
-            "author": "Cornelia Schreiber",
-            "date": "vor 3 Wochen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_MizX9U": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Omg ich liebte es Wow! Genau wie das Original und es hält den ganzen Tag!❤️‍🔥❤️‍🔥\"</p>",
-            "author": "شيطانة YT",
-            "date": "4 Months ago",
-            "rating": 4,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_8gAhie": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Der Duft dieses Parfüms ist super reichhaltig und ich liebe wie schön die Flasche und ihr Design ist.. Ich würde es wirklich wieder verwenden.\"</p>",
-            "author": "Saskia Thiel",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_qebfKq": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich mag es! Mag diesen Duft. Guter Duft\"</p>",
-            "author": "Carlotta Dietrich",
-            "date": "vor 2 Wochen",
-            "rating": 5,
-            "show_verified_badge": false,
-            "product": ""
-          }
-        },
-        "review_cDHpY7": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Tolles Produkt, riecht fantastisch. Ich bekomme immer Leute, die mir Fragen zu meinem Duft stellen und was ich benutze\"</p>",
-            "author": "Bernd Seidel",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_cEQeBG": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Tolle Marke und tolle Produkte!\"</p>",
-            "author": "Yvonne Reuter",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_CYxE66": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Nach einer kleinen Verzögerung habe ich endlich meine Magic Perfume-Parfüms und sie sind genau richtig! Ich kann fast nicht glauben, wie genau sie den Originalen entsprechen, zur Referenz habe ich \"Ylang Ylang Rose Jasmine\" und \"Aldehydes Rose Sandalwood\" bekommen, es sind wirklich schöne Düfte\"</p>",
-            "author": "Kai Böttcher",
-            "date": "vor 2 Wochen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_LiPT43": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Sehr gute Marke, ich liebe die Verpackung und das Aroma\"</p>",
-            "author": "Heike Maier",
-            "date": "vor 3 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_dQKAPG": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich bin ein großer Kölnisch-Wasser-Fan, also bin ich ein wählerischer Typ, wenn es um Klone geht, aber Magic Perfume hat mich komplett überzeugt. Ich habe ursprünglich den Sauvage-Klon auf der Homepage bestellt und den Duft beim Sprühen sofort erkannt. Ich besitze jetzt insgesamt 4 Magic Perfume-Düfte und ich liebe sie alle. Habe dank ihrer Bundle-Angebote 3 weitere auf dem Weg. Wenn du etwas willst, das mit kleinem Budget funktioniert und Designer-Leistung liefert, könnte ich sie nicht mehr empfehlen.\"</p>",
-            "author": "Sonja Ahrens",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_rXgh6A": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich bin sehr zufrieden mit dem Parfüm von dieser Marke, sie haben einen so schönen Duft wie das Original und günstiger, ich werde es definitiv wieder kaufen\"</p>",
-            "author": "Britta Kirsch",
-            "date": "vor 3 Wochen",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_g9nLNK": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Diesen Sommer bekam ich eine Probe von Creed Aventus als Geschenk und ich mochte es wirklich, aber ich konnte das Original nicht kaufen, also suchte ich nach Dupes. Ich fand Magic Perfume und bestellte \"Pineapple Smoke Vanilla\", es kam in etwa einer Woche zu mir und es riecht wirklich gut, auch nah an meiner Originalprobe, sehr zufrieden mit dem Produkt, besonders für den Preis\"</p>",
-            "author": "Yvonne Reuter",
-            "date": "vor 1 Monat",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        },
-        "review_kAytBk": {
-          "type": "review",
-          "settings": {
-            "content": "<p>\"Ich habe ihre 7,5ml Proben-Düfte ausprobiert und zu meiner Überraschung mochte ich sie. Habe eine 2. Bestellung aufgegeben, aber dieses Mal habe ich die größeren Flaschen genommen. Ich muss sagen, ich bekam meine Bestellungen pünktlich und sie lieferten die Düfte, die ich mag!\"</p>",
-            "author": "Holger Winter",
-            "date": "vor 2 Monaten",
-            "rating": 5,
-            "show_verified_badge": true,
-            "product": ""
-          }
-        }
-      },
-      "block_order": [
-        "review_NKLVBf",
-        "review_gCBc4U",
-        "review_Xizbff",
-        "review_JjXbYT",
-        "review_ECgkVG",
-        "review_m9b3He",
-        "review_Xx96Ki",
-        "review_xPpQWp",
-        "review_BMzxiW",
-        "review_tkdFrD",
-        "review_K6tWdA",
-        "review_rVUxgk",
-        "review_QdFxgN",
-        "review_rBKNHg",
-        "review_j74fXJ",
-        "review_xbMWYz",
-        "review_EN3Rtf",
-        "review_ACmJMV",
-        "review_LQedHA",
-        "review_hKxRrd",
-        "review_BjgKBi",
-        "review_wzbXDe",
-        "review_xkRH9B",
-        "review_MizX9U",
-        "review_8gAhie",
-        "review_qebfKq",
-        "review_cDHpY7",
-        "review_cEQeBG",
-        "review_CYxE66",
-        "review_LiPT43",
-        "review_dQKAPG",
-        "review_rXgh6A",
-        "review_g9nLNK",
-        "review_kAytBk"
-      ],
-      "name": "Massive Review",
-      "settings": {
-        "background_color": "#fcfbf9",
-        "heading": "Kundenrezensionen",
-        "review_text": "4,7 von 5 Sternen, basierend auf über 10.000 Bewertungen",
-        "button_text": "Weitere Bewertungen anzeigen",
-        "button_link": "",
-        "padding_top": 72,
-        "padding_bottom": 72
-      }
-    },
-    "1770288371f70b6dc1": {
-      "type": "apps",
-      "settings": {
-        "include_margins": true
-      }
-    },
-    "floating_atc_FiLij8": {
-      "type": "floating-atc",
-      "name": "Floating ATC",
+    "floating-atc": {
+      "type": "fmx-floating-atc",
       "settings": {}
+    },
+    "ph_benefits": {
+      "type": "ph-benefits",
+      "blocks": {
+        "ph_benefit_1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "flame",
+            "title": "Mit Pheromonen",
+            "text": "Pheromone in der Formel verleihen der Massage eine zusätzliche Dimension."
+          }
+        },
+        "ph_benefit_2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Beruhigender Duft",
+            "text": "Zitronengrasöl sorgt für einen ruhigen, entspannenden Duft."
+          }
+        },
+        "ph_benefit_3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Macht die Haut weich",
+            "text": "Gleitet leicht und eignet sich für Massage und Hautpflege."
+          }
+        },
+        "ph_benefit_4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "sparkle",
+            "title": "Genaue Dosierung",
+            "text": "Praktische Pumpe, die jedes Mal die richtige Menge abgibt."
+          }
+        }
+      },
+      "block_order": [
+        "ph_benefit_1",
+        "ph_benefit_2",
+        "ph_benefit_3",
+        "ph_benefit_4"
+      ],
+      "settings": {
+        "heading_1": "Pheromone in der Formel.",
+        "heading_2": "Ein ruhiger Moment zu zweit.",
+        "badge_top": "Enthält",
+        "badge_main": "Pheromone",
+        "badge_bottom": "in der Formel",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "eyebrow": "Massageöl mit Pheromonen",
+        "image_asset": "ph-utique-massage-oil-mood.jpg"
+      }
+    },
+    "ph_duo": {
+      "type": "ph-duo",
+      "blocks": {
+        "ph_item_1": {
+          "type": "item",
+          "settings": {
+            "icon": "sparkle",
+            "text": "Gleitet leicht über die Haut"
+          }
+        },
+        "ph_item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "leaf",
+            "text": "Beruhigendes Zitronengras"
+          }
+        },
+        "ph_item_3": {
+          "type": "item",
+          "settings": {
+            "icon": "flame",
+            "text": "Mit Pheromonen"
+          }
+        },
+        "ph_step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Öl aufpumpen.",
+            "text": "Die passende Menge in die Handfläche geben."
+          }
+        },
+        "ph_step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Erwärmen und massieren.",
+            "text": "Das Öl zwischen den Händen erwärmen und mit langen, ruhigen Bewegungen einmassieren."
+          }
+        },
+        "ph_step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Die Haut genießen lassen.",
+            "text": "Das Öl einziehen lassen, am besten nach einer warmen Dusche."
+          }
+        }
+      },
+      "block_order": [
+        "ph_item_1",
+        "ph_item_2",
+        "ph_item_3",
+        "ph_step_1",
+        "ph_step_2",
+        "ph_step_3"
+      ],
+      "settings": {
+        "heading_1": "Warmes Öl.",
+        "heading_2": "Weiche Haut.",
+        "use_product_image": true,
+        "steps_title": "So wendest du es an",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "background": "white",
+        "media_right": false,
+        "eyebrow": "Das Gefühl auf der Haut",
+        "image_asset": "ph-utique-massage-oil-pour.jpg"
+      }
+    },
+    "ph_layering": {
+      "type": "ph-layering",
+      "settings": {
+        "eyebrow": "Das Abendritual",
+        "heading_1": "Erst das Duschgel, dann das Massageöl.",
+        "heading_2": "",
+        "heading_3": "Ein ganzes Ritual zu zweit.",
+        "text": "<p>Beginne mit einer warmen Dusche mit UTIQUE-Duschgel und schließe mit dem Relaxing-Ritual-Massageöl ab. Zwei Schritte, die den Abend zu einem eigenen kleinen Ritual machen.</p>",
+        "use_product_image": true,
+        "eq_a": "Duschgel",
+        "eq_b": "Massageöl",
+        "eq_result": "Entspannendes Ritual",
+        "timeline_enable": false,
+        "button_label": "UTIQUE entdecken",
+        "button_link": "shopify://collections/all",
+        "padding_top": 96,
+        "padding_bottom": 96,
+        "background": "cream",
+        "layout": "stacked"
+      }
     }
   },
   "order": [
     "main",
-    "feature_heighlights_fCUG3E",
-    "scent_breakdown_pqKDL9",
-    "stacks_up_V3Jptg",
-    "manus_smell_journey_Bg46P3",
-    "manus_why_it_last_jW8Eag",
-    "manus_comparison_Vdxngc",
-    "image_and_text_EFE4gB",
-    "popular_products_BptEUV",
-    "massive_review_x3kr6P",
-    "massive_review_NJE3Wi",
-    "1770288371f70b6dc1",
-    "floating_atc_FiLij8"
+    "ph_benefits",
+    "ph_duo",
+    "ph_layering",
+    "fmx_stacks_up",
+    "fmx_reviews",
+    "fmx_faq",
+    "fmx_product_rail",
+    "fmx_scent_notes",
+    "fmx_image_and_text",
+    "floating-atc"
   ]
 }
