@@ -274,7 +274,7 @@
         "menu_item_intense": {
           "type": "menu_item",
           "settings": {
-            "label": "Intense (30% EDP)",
+            "label": "Intense",
             "url": "shopify://collections/intense"
           }
         }
@@ -288,8 +288,8 @@
         "nav_deal_6x50",
         "nav_deal_8x50",
         "menu_item_utique",
-        "menu_item_intense",
         "menu_item_bestseller",
+        "menu_item_intense",
         "menu_item_new"
       ]
     },

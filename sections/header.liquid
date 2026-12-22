@@ -83,37 +83,38 @@
      tracking the row was 724px: from 1200px (header capped at 1200px) that left the search pill 155px, so its
      label showed "Duft oder Mar...", and between 990 and 1199px the menu column ((window - 382px), 609px at 990)
      wrapped "Duft-Quiz" to a second row. Measured on live: 1200px+ menu 651px, pill 206px with the full label;
-     990-1199px menu 591px, one row down to 990px (18px spare). Search moved to its own line on 22.12.2026. */
+     990-1199px menu 591px, one row down to 990px (18px spare). Search moved to its own line on 22.12.2026.
+     Eighth link "Intense" (22.12.2026): side padding 7px to 4.5px, below 1200px 6px to 4px, keeps one row from 1200px up. */
   @media screen and (min-width: 990px) {
     .header__inline-menu .list-menu--inline > li > .header__menu-item,
     .header__inline-menu .list-menu--inline > li summary.header__menu-item {
-      padding-left: 0.7rem;
+      padding-left: 0.45rem;
       letter-spacing: 0.02rem;
     }
 
     .header__inline-menu .list-menu--inline > li > .header__menu-item {
-      padding-right: 0.7rem;
+      padding-right: 0.45rem;
     }
   }
 
   @media screen and (min-width: 990px) and (max-width: 1199px) {
     .header__inline-menu .list-menu--inline > li > .header__menu-item,
     .header__inline-menu .list-menu--inline > li summary.header__menu-item {
-      padding-left: 0.6rem;
+      padding-left: 0.4rem;
       font-size: 15px;
       letter-spacing: 0;
     }
 
     .header__inline-menu .list-menu--inline > li > .header__menu-item {
-      padding-right: 0.6rem;
+      padding-right: 0.4rem;
     }
 
     .header__inline-menu .list-menu--inline > li summary.header__menu-item {
-      padding-right: 2.4rem;
+      padding-right: 2.2rem;
     }
 
     .header__inline-menu .list-menu--inline > li summary.header__menu-item .icon-caret {
-      right: 0.6rem;
+      right: 0.4rem;
     }
   }
 </style>
