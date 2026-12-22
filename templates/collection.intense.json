@@ -1,0 +1,94 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intense_hero": {
+      "type": "utique-line-hero",
+      "blocks": {
+        "point_1": {
+          "type": "point",
+          "settings": {
+            "title": "12+ Stunden auf der Haut",
+            "text": "Als 30% Eau de Parfum hält der Duft bis zum Ende des Tages."
+          }
+        },
+        "point_2": {
+          "type": "point",
+          "settings": {
+            "title": "Saubere Inhaltsstoffe",
+            "text": "Veganes Parfum ohne Tierversuche, in der EU nach IFRA-Norm gefertigt."
+          }
+        },
+        "point_3": {
+          "type": "point",
+          "settings": {
+            "title": "Ohne Phthalate",
+            "text": "Kein Intense-Duft enthält Parabene."
+          }
+        },
+        "point_4": {
+          "type": "point",
+          "settings": {
+            "title": "Gemacht, um an der Haut zu haften",
+            "text": "Die MagyX-Formel hilft dem Duft, an der Haut zu haften und zu bleiben."
+          }
+        }
+      },
+      "block_order": [
+        "point_1",
+        "point_2",
+        "point_3",
+        "point_4"
+      ],
+      "custom_css": [
+        ".utq-hero .utq-hero__note {margin-top: 22px;}"
+      ],
+      "settings": {
+        "eyebrow": "MagyX Intense",
+        "heading": "Das langanhaltendste Eau de Parfum am Markt.",
+        "subheading": "Ohne aufdringlich zu sein.",
+        "text": "<p>Die meisten Designerparfums und Parfums anderer Marken enthalten 10 bis 15% Parfumöl (EDT). Intense ist ein 30% Eau de Parfum mit mehr Tiefe und stärkerer Projektion, ohne aufdringlich zu sein.</p>",
+        "button_label": "",
+        "note": "",
+        "image": "",
+        "background_color": "",
+        "accent_color": "#121212",
+        "text_color": "#121212",
+        "button_text_color": "#ffffff",
+        "note_opacity": 70
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-2",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "enable_filtering": true,
+        "filter_type": "horizontal",
+        "enable_sorting": true,
+        "enable_search": true,
+        "columns_mobile": "2",
+        "padding_top": 0,
+        "padding_bottom": 60
+      }
+    }
+  },
+  "order": [
+    "intense_hero",
+    "product-grid"
+  ]
+}
