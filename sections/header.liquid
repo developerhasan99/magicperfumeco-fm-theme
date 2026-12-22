@@ -83,7 +83,7 @@
      tracking the row was 724px: from 1200px (header capped at 1200px) that left the search pill 155px, so its
      label showed "Duft oder Mar...", and between 990 and 1199px the menu column ((window - 382px), 609px at 990)
      wrapped "Duft-Quiz" to a second row. Measured on live: 1200px+ menu 651px, pill 206px with the full label;
-     990-1199px menu 591px, one row down to 990px (18px spare). */
+     990-1199px menu 591px, one row down to 990px (18px spare). Search moved to its own line on 22.12.2026. */
   @media screen and (min-width: 990px) {
     .header__inline-menu .list-menu--inline > li > .header__menu-item,
     .header__inline-menu .list-menu--inline > li summary.header__menu-item {
@@ -201,12 +201,6 @@
       if section.settings.menu != blank
         render 'header-drawer'
       endif
-
-      if section.settings.logo_position == 'top-center' or section.settings.menu == blank
-        echo '<div class="header__search">'
-        render 'mgx-search-trigger', variant: 'icon'
-        echo '</div>'
-      endif
     -%}
 
     {%- if section.settings.logo_position != 'middle-center' -%}
@@ -279,7 +273,7 @@
       {%- endif -%}
     {%- endif -%}
 
-    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}{% unless section.settings.logo_position == 'top-center' %} header__icons--mgx{% endunless %}">
+    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
       <div class="desktop-localization-wrapper">
         {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
           <localization-form class="small-hide medium-hide" data-prevent-hide>
@@ -303,10 +297,6 @@
           </localization-form>
         {%- endif -%}
       </div>
-      {%- comment -%} Search opens the MAGYX overlay (sections/mgx-search.liquid): pill from 1200px, icon from 990px, the phone row below the header row under 990px. {%- endcomment -%}
-      {%- render 'mgx-search-trigger', variant: 'pill', label: mgx_search_label -%}
-      {%- render 'mgx-search-trigger', variant: 'icon' -%}
-
       {% comment %} {%- if shop.customer_accounts_enabled -%}
         <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}" class="header__icon header__icon--account link focus-inset{% if section.settings.menu != blank %} small-hide{% endif %}">
           {%- if section.settings.enable_customer_avatar -%}
@@ -361,7 +351,8 @@
       </a>
     </div>
   </header>
-  <div class="mgx-st-phone">
+  {%- comment -%} Search on its own line at every width. Opens the MAGYX overlay (sections/mgx-search.liquid). {%- endcomment -%}
+  <div class="mgx-st-line">
     {%- render 'mgx-search-trigger', variant: 'row', label: mgx_search_label -%}
   </div>
 </{% if section.settings.sticky_header_type != 'none' %}sticky-header{% else %}div{% endif %}>
@@ -564,7 +555,7 @@
       "id": "search_label",
       "label": "Search bar text",
       "default": "Duft oder Marke suchen",
-      "info": "Text in the search pill (desktop from 1200px), the search row under the header on phones and the row at the top of the phone menu."
+      "info": "Text in the search row under the header and the row at the top of the phone menu."
     },
     {
       "type": "select",
