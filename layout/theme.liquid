@@ -37,15 +37,28 @@ q(e.referrer)+"&dt="+q(e.title)+"&vtm="+(new Date).getTime()+(m?"&cid="+c:"")+(A
         crossorigin>
     {%- endunless -%}
 
-    <title>
-      {{ page_title }}
-      {%- if current_tags %}
-        &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
-      {%- if current_page != 1 %}
-        &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %}
-        &ndash; {{ shop.name }}{% endunless -%}
-    </title>
+    <title>{%- liquid
+        assign tl = page_title | strip_newlines | strip
+        for i in (1..3)
+          assign lc = tl | slice: -1
+          if lc == '|' or lc == '–' or lc == '-' or lc == ':'
+            assign cut = tl.size | minus: 1
+            assign tl = tl | slice: 0, cut | strip
+          endif
+        endfor
+        assign sfx = ' – ' | append: shop.name
+        assign pgw = ''
+        if current_page != 1
+          assign pgw = ' – Seite ' | append: current_page
+        endif
+        assign out = tl | append: pgw
+        unless tl contains shop.name
+          assign tot = out.size | plus: sfx.size
+          if tot <= 60
+            assign out = out | append: sfx
+          endif
+        endunless
+      -%}{{ out }}</title>
 
     {% if page_description %}
       <meta name="description" content="{{ page_description | escape }}">
