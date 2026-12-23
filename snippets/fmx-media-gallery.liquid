@@ -10,8 +10,8 @@
     marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - UTIQUE shower gels, body balms, candles and massage oils: main product image, scent notes image, then the
-    rest of the product's images, whatever their order in the admin. See "UTIQUE gallery order" below.
+  - UTIQUE shower gels, body balms, candles and massage oils, and intense perfumes (intense-pdp, no marketing
+    images): main product image, scent notes image, then the rest of the product's images, whatever their order in the admin. See "UTIQUE gallery order" below.
   - marketing images = metaobject marketing_images/swedish, or the Danish/Finnish ones picked on the server
     by Shopify language.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
@@ -45,7 +45,24 @@
     else
       assign utique_std = false
   endcase
-  unless product.tags contains 'own_gallery'
+  # Intense perfumes (intense-pdp) show their own images in the same order, without marketing images.
+  assign intense_std = false
+  unless utique_std
+    if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
+      assign intense_std = true
+    endif
+  endunless
+  assign own_order = false
+  assign notes_code = '_04_'
+  if utique_std or intense_std
+    assign own_order = true
+  endif
+  if intense_std
+    assign notes_code = '_03_'
+  endif
+  if product.tags contains 'own_gallery' or intense_std
+    assign marketing_images = nil
+  else
     assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
     assign fi_marketing_images = shop.metaobjects[mi_type]['finnish'].images.value
     assign da_marketing_images = shop.metaobjects[mi_type]['danish'].images.value
@@ -64,7 +81,7 @@
           assign marketing_images = fi_marketing_images
         endif
     endcase
-  endunless
+  endif
 
   # UTIQUE: languages without their own marketing images get the German ones.
   if utique_std and marketing_images == blank
@@ -93,8 +110,8 @@
 
   # Which product images show, as positions in product.images.
   assign image_order = ''
-  if utique_std
-    # UTIQUE gallery order. File names end in type and language: UTIQUE_Candle_Ruby_04_DE.webp, where 04 is the
+  if own_order
+    # UTIQUE gallery order (also intense-pdp, whose scent notes image is 03: INTENSE_437_Paradoxe_03_DE.webp). File names end in type and language: UTIQUE_Candle_Ruby_04_DE.webp, where 04 is the
     # scent notes image. The main image has no language. Visitors see the images of their own language when the
     # product has them, otherwise the German ones; images in any other language are left out.
     assign known_langs = ',de,en,sv,se,da,dk,fi,no,nb,pl,fr,nl,es,it,'
@@ -148,7 +165,7 @@
         assign img_alt = image.alt | downcase
         if img_file contains 'magyx_math_'
           continue
-        elsif img_file contains '_04_' or img_alt contains 'duftnoten'
+        elsif img_file contains notes_code or img_alt contains 'duftnoten'
           assign notes_order = notes_order | append: forloop.index0 | append: ','
         else
           assign rest_order = rest_order | append: forloop.index0 | append: ','
@@ -180,9 +197,9 @@
   endif
   assign image_order = image_order | split: ','
 
-  # The main product image comes first on UTIQUE pages, so the fm_images photos follow the product's own there.
+  # The main product image comes first on UTIQUE and intense pages, so the fm_images photos follow the product's own there.
   assign fm_images_last = nil
-  if utique_std
+  if own_order
     assign fm_images_last = fm_images
     assign fm_images = nil
   endif
@@ -229,7 +246,7 @@
             assign image_index = image_position | plus: 0
             assign image = product.images[image_index]
             assign image_alt = image.alt
-            if utique_std
+            if own_order
               if image_alt == blank or image_alt contains 'bundle_'
                 assign image_alt = product.title
               endif
@@ -317,7 +334,7 @@
             assign image_index = image_position | plus: 0
             assign image = product.images[image_index]
             assign image_alt = image.alt
-            if utique_std
+            if own_order
               if image_alt == blank or image_alt contains 'bundle_'
                 assign image_alt = product.title
               endif
