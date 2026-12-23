@@ -58,10 +58,26 @@ q(e.referrer)+"&dt="+q(e.title)+"&vtm="+(new Date).getTime()+(m?"&cid="+c:"")+(A
             assign out = out | append: sfx
           endif
         endunless
+        if localization.country.iso_code == 'AT'
+          assign atx = out | append: ' – Österreich'
+          if atx.size <= 60
+            assign out = atx
+          else
+            assign atx = out | append: ' (AT)'
+            if atx.size <= 60
+              assign out = atx
+            endif
+          endif
+        endif
       -%}{{ out }}</title>
 
     {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+      {%- assign pdesc = page_description -%}
+      {%- if localization.country.iso_code == 'AT' -%}
+        {%- assign pat = pdesc | append: ' Lieferung nach Österreich.' -%}
+        {%- if pat.size <= 155 -%}{%- assign pdesc = pat -%}{%- endif -%}
+      {%- endif -%}
+      <meta name="description" content="{{ pdesc | escape }}">
     {% endif %}
 
     {% render 'meta-tags' %}
