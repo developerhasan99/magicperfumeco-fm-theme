@@ -278,7 +278,7 @@
   {{ article | structured_data }}
 </script>
 
-{% render 'mp-related-guides' %}
+{% render 'mp-related-guides', current: article %}
 {% schema %}
 {
   "name": "t:sections.main-article.name",

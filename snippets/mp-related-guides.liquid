@@ -1,13 +1,13 @@
 {%- liquid
   assign pool = 'duftfamilien-erklaert,duft-laenger-haltbar-machen,winterduefte,sommerduefte,buero-duefte,date-duefte,duftnoten-lesen,eau-de-parfum-oder-eau-de-toilette' | split: ','
-  assign start = article.id | modulo: 8
+  assign start = current.id | modulo: 8
   assign shown = 0
 -%}
 {%- capture mp_rg_items -%}
   {%- for k in (0..7) -%}
     {%- assign idx = start | plus: k | modulo: 8 -%}
     {%- assign h = pool[idx] -%}
-    {%- if shown < 4 and h != article.handle -%}
+    {%- if shown < 4 and h != current.handle -%}
       {%- assign key = 'news/' | append: h -%}
       {%- assign art = articles[key] -%}
       {%- if art != blank and art.id != blank -%}
