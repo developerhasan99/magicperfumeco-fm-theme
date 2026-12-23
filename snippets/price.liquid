@@ -7,6 +7,7 @@
   - show_badges: {Boolean} Renders 'Sale' and 'Sold Out' tags if the product matches the condition (optional)
   - price_class: {String} Adds a price class to the price element (optional)
   - show_compare_at_price: {Boolean} Renders the compare at price if the product matches the condition (optional)
+  - show_pay_price: {Boolean} Gift card only: old price struck through plus the pay price from gift-card-pay-price (optional)
 
   Usage:
   {% render 'price', product: product %}
@@ -20,6 +21,15 @@
 
   assign compare_at_price = target.compare_at_price
   assign price = target.price | default: 1999
+  if show_pay_price
+    capture pay_price
+      render 'gift-card-pay-price', product: product, price: price
+    endcapture
+    if pay_price != blank
+      assign compare_at_price = price
+      assign price = pay_price | plus: 0
+    endif
+  endif
   assign price_min = product.price_min
   assign price_max = product.price_max
   assign available = target.available | default: false

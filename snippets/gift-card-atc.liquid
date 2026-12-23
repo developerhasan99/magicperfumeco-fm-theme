@@ -11,6 +11,16 @@
       break
     endif
   endfor
+
+  assign price_now = selected_variant.price
+  assign price_was = selected_variant.compare_at_price
+  capture pay_price
+    render 'gift-card-pay-price', product: product, price: selected_variant.price
+  endcapture
+  if pay_price != blank
+    assign price_now = pay_price | plus: 0
+    assign price_was = selected_variant.price
+  endif
 %}
 
 {% if product.variants.size > 1 %}
@@ -73,10 +83,10 @@
           id="product-price"
           role="status"
           {{ block.shopify_attributes }}>
-          {% if selected_variant.compare_at_price > selected_variant.price %}
-            <span class="compare-price line-through text-white/50 text-base">{{ selected_variant.compare_at_price | money }}</span>
+          {% if price_was > price_now %}
+            <span class="compare-price line-through text-white/50 text-base">{{ price_was | money }}</span>
           {% endif %}
-          <span class="current-price">{{ selected_variant.price | money }}</span>
+          <span class="current-price">{{ price_now | money }}</span>
         </div>
       </div>
       {%- render 'loading-spinner' -%}
@@ -89,11 +99,22 @@
     // Variant data object
     const variantsData = {
       {% for variant in product.variants %}
+        {%- liquid
+          assign price_now = variant.price
+          assign price_was = variant.compare_at_price
+          capture pay_price
+            render 'gift-card-pay-price', product: product, price: variant.price
+          endcapture
+          if pay_price != blank
+            assign price_now = pay_price | plus: 0
+            assign price_was = variant.price
+          endif
+        %}
         "{{ variant.id }}": {
           title: "{{ variant.title }}",
-          originalPrice: "{{ variant.price | money }}",
-          compareAtPrice: "{{ variant.compare_at_price | money }}",
-          hasComparePrice: {% if variant.compare_at_price > variant.price %}true{% else %}false{% endif %}
+          originalPrice: "{{ price_now | money }}",
+          compareAtPrice: "{{ price_was | money }}",
+          hasComparePrice: {% if price_was > price_now %}true{% else %}false{% endif %}
         }{% unless forloop.last %},{% endunless %}
       {% endfor %}
     };
@@ -153,7 +174,15 @@
           element.innerHTML = variantData.originalPrice;
         }
       });
+
+      // Same for the old price in the floating bar
+      document.querySelectorAll('#floatingAtc .compare-price').forEach(element => {
+        element.innerHTML = variantData.compareAtPrice;
+      });
     }
+
+    // The floating bar comes later in the page: match it to the selected variant once it exists
+    document.addEventListener('DOMContentLoaded', () => updateVariant(selectedVariantId));
 
     // Add click event listeners to variant buttons
     variantButtons.forEach(button => {

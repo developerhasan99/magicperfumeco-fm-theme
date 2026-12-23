@@ -1,0 +1,11 @@
+{%- comment -%}
+  Pay price (in cents) of the gift card "Besondere Geschenkkarte", blank for every other product.
+  Two automatic discounts take one third off in the cart: "Geschenkkarte: €25 GRATIS" (75 -> 50)
+  and "Geschenkkarte: €50 GRATIS" (150 -> 100). If they are switched off, remove this snippet
+  and its uses in gift-card-atc, floating-atc and price (show_pay_price, passed by product-card).
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - price: {Number} Variant price in cents
+{%- endcomment -%}
+{%- if product.id == 9380481564930 -%}{{ price | times: 2 | divided_by: 3 }}{%- endif -%}
