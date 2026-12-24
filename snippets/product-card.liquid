@@ -32,7 +32,7 @@
       </div>
       </div>
     {%- endif -%}
-    {% unless product.tags contains 'Bundle_Price_Show' %}
+    {% unless product.gift_card? or product.tags contains 'Bundle_Price_Show' %}
       <div class="card__promo-marquee" aria-label="30% Rabatt auf deinen gesamten Warenkorb!">
         <div class="card__promo-marquee-rail">
           <div class="card__promo-marquee-group">
@@ -101,6 +101,7 @@
       {{ product.title }}
     </a>
   </h3>
+  {%- unless product.gift_card? -%}
   {%- render 'mgx-card-gender', p: product, cls: 'mgx-card__insp-label' -%}
 
   {% if product.metafields.custom.inspiration != blank %}
@@ -121,7 +122,7 @@
         <h4 class="text-sm font-semibold my-0 line-clamp-1 inspiration_heading">{{ product.metafields.custom.inspiration.value.name }}</h4>
       </div>
     </div>
-  {% endif %}
+  {% endif %}{% endunless %}
 
   <div class="my-3">
     {%- render 'price',
@@ -134,8 +135,8 @@
   </div>
 
   <div class="mt-auto">
-    <a class="mgx-card__btn" href="{{ product.url }}">
-      Duft ansehen
+    <a class="mgx-card__btn" href="{{ product.url }}"{% if product.gift_card? %} style="white-space: normal"{% endif %}>
+      {% if product.gift_card? %}Geschenkkarte ansehen{% else %}Duft ansehen{% endif %}
     </a>
   </div>
 </div>

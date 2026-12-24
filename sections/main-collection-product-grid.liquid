@@ -151,6 +151,31 @@
         {% render 'collection-search', st: section.settings, section_id: section.id %}
       {%- endif -%}
 
+      {%- comment -%}
+        Gift card first in the grid: page one only, and not while a filter is active. It is a
+        member of some collections only, so it is read by handle, and the loop below skips it
+        where it is a member. If the product is gone, gift_first stays false and nothing changes.
+      {%- endcomment -%}
+      {%- liquid
+        assign gift_card = all_products['special-75-gift-card']
+        assign gift_first = false
+        if gift_card.id != blank
+          assign gift_first = true
+        endif
+        if collection.current_tags.size > 0
+          assign gift_first = false
+        endif
+        for filter in collection.filters
+          if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+            assign gift_first = false
+          endif
+        endfor
+        assign gift_show = false
+        if gift_first and paginate.current_page == 1
+          assign gift_show = true
+        endif
+      -%}
+
       {%- assign fuel05_has_tiles = false -%}
       {%- for b in section.blocks -%}
         {%- if b.type == 'fuel05_ugc_video' -%}
@@ -176,7 +201,7 @@
         {% if settings.animations_reveal_on_scroll %}
         data-cascade
         {% endif %}>
-        {%- if collection.products.size == 0 -%}
+        {%- if collection.products.size == 0 and gift_show == false -%}
           <div
             class="collection collection--empty page-width"
             id="product-grid"
@@ -204,6 +229,19 @@
                 {% if section.settings.quick_add == 'bulk' %} collection-quick-add-bulk{% endif %}
               ">
               {% assign skip_card_product_styles = false %}
+              {%- if gift_show -%}
+                <li
+                  class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                  data-mgx-pid="{{ gift_card.id }}"
+                  data-mgx-hay="{{ gift_card.title | escape }} | "
+                  data-mgx-tags="{{ gift_card.tags | join: '|' | escape }}"
+                  {% if settings.animations_reveal_on_scroll %}
+                  data-cascade
+                  style="--animation-order: 0;"
+                  {% endif %}>
+                  {% render 'product-card', product: gift_card %}
+                </li>
+              {%- endif -%}
               {%- for product in collection.products -%}
                 {% assign lazy_load = false %}
                 {%- if forloop.index > 2 -%}
@@ -247,6 +285,7 @@
                     {% endif %}
                   {% endif %}
                 {% endfor %}
+                {%- if gift_first and product.id == gift_card.id -%}{%- continue -%}{%- endif -%}
                 {%- comment -%}
                   data-mgx-* feed the collection search (assets/collection-search.js: title,
                   inspiration name, tags) and the grid loader (assets/collection-grid-loader.js:
