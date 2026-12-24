@@ -1,0 +1,43 @@
+{%- comment -%}
+  Gift card page (product.gift-card): same slot and look as scent-profiling on the perfume pages
+  (three claim lines, link to the first foldable, icon row), with gift card content.
+{%- endcomment -%}
+<ul class="list-none m-0 p-0 flex flex-col gap-2">
+  {%- assign claims = 'Bis zu 50 € Guthaben gratis dazu|Kommt per E-Mail, meist in wenigen Minuten|Einlösbar für alle Düfte im Shop' | split: '|' -%}
+  {%- for claim in claims -%}
+    <li class="flex gap-2 items-center">
+      <img class="shrink-0" src="{{ 'mgx-check.svg' | asset_url }}" alt="" height="22" width="22">
+      <span class="font-semibold text-black text-sm md:text-base tracking-normal">{{ claim }}</span>
+    </li>
+  {%- endfor -%}
+</ul>
+<div class="product-quick-nav flex flex-wrap items-center gap-6 mt-6 mb-6">
+  <a
+    href="#Details-gc_how-{{ section.id }}"
+    id="gc-how-link"
+    class="text-xs font-bold tracking-wider uppercase text-gray-900 underline underline-offset-4 decoration-2 mgx-underline-hover cursor-pointer">So funktioniert's</a>
+</div>
+<div class="scent-attributes flex gap-6 md:gap-12">
+  <figure class="flex flex-col items-center text-center m-0">
+    <div class="relative h-16 flex items-center justify-center"><svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="17" width="44" height="30" rx="3"/><path d="M11 20l21 16 21-16"/></svg></div>
+    <figcaption class="text-sm text-gray-800">Digital</figcaption>
+  </figure>
+  <figure class="flex flex-col items-center text-center m-0">
+    <div class="relative h-16 flex items-center justify-center"><svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 32h36v20H14zM11 23h42v9H11zM32 23v29M32 23c-5 0-12-2-12-7s8-6 12 7c4-13 12-12 12-7s-7 7-12 7z"/></svg></div>
+    <figcaption class="text-sm text-gray-800">Jeder Anlass</figcaption>
+  </figure>
+  <figure class="flex flex-col items-center text-center m-0">
+    <div class="relative h-16 flex items-center justify-center"><svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="20" y="26" width="24" height="28" rx="3"/><path d="M27 26v-6h10v6M25 12h14v8H25z"/><path d="M26 38h12M26 43h12"/></svg></div>
+    <figcaption class="text-sm text-gray-800">Freie Duftwahl</figcaption>
+  </figure>
+  <figure class="flex flex-col items-center text-center m-0">
+    <div class="relative h-16 flex items-center justify-center"><svg viewBox="0 0 64 64" width="48" height="48" fill="none" stroke="#4a4a4a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="32" cy="32" r="20"/><path d="M32 23v18M23 32h18"/></svg></div>
+    <figcaption class="text-sm text-gray-800">Gratis-Guthaben</figcaption>
+  </figure>
+</div>
+<script>
+  document.getElementById('gc-how-link').addEventListener('click', function () {
+    var how = document.querySelector(this.getAttribute('href'));
+    if (how) how.open = true;
+  });
+</script>

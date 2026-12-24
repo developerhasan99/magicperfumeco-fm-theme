@@ -7,6 +7,12 @@
   unless product.tags contains 'own_gallery'
     assign de_marketing_images = shop.metaobjects['marketing_images']['german'].images.value
   endunless
+
+  # Gift card: one photo per amount, and only the customer review images from the shared set
+  assign own_limit = 1
+  if product.gift_card?
+    assign own_limit = product.images.size
+  endif
 %}
 
 <div class="sticky top-6 !mt-0">
@@ -54,7 +60,7 @@
             {% endfor %}
           {% endif %}
         {% else %}
-          {% for image in product.images limit: 1 %}
+          {% for image in product.images limit: own_limit %}
             <img
               src="{{ image.src | img_url: 'master' }}"
               alt="{{ image.alt }}"
@@ -64,6 +70,8 @@
           {% endfor %}
           {% if de_marketing_images != blank %}
             {% for image in de_marketing_images %}
+              {%- assign image_file = image | image_url: width: 150 -%}
+              {%- if product.gift_card? -%}{%- unless image_file contains 'reviews' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
               <img
                 src="{{ image.src | image_url: width: 1080 }}"
                 alt="{{ image.alt }}"
@@ -129,7 +137,7 @@
             {% endfor %}
           {% endif %}
         {% else %}
-          {% for image in product.images limit: 1 %}
+          {% for image in product.images limit: own_limit %}
             <img
               id="slider-thumbnail-{{ forloop.index0 }}"
               src="{{ image | image_url: width: 150, height: 150 }}"
@@ -140,6 +148,8 @@
           {% endfor %}
           {% if de_marketing_images != blank %}
             {% for image in de_marketing_images %}
+              {%- assign image_file = image | image_url: width: 150 -%}
+              {%- if product.gift_card? -%}{%- unless image_file contains 'reviews' -%}{%- continue -%}{%- endunless -%}{%- endif -%}
               <img
                 id="slider-thumbnail-{{ forloop.index0 }}"
                 src="{{ image | image_url: width: 150, height: 150 }}"

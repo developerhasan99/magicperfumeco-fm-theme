@@ -1,66 +1,43 @@
-{% liquid
+{%- comment -%}
+  Gift card buy box (product.gift-card): same look as snippets/reactive-atc.liquid on the perfume pages.
+  Prices shown = what the customer pays after the automatic discount (snippets/gift-card-pay-price.liquid).
+{%- endcomment -%}
+{%- liquid
   assign product_form_id = 'product-form-' | append: section.id
-
   assign selected_variant = product.selected_or_first_available_variant
+-%}
+<div class="flex justify-between items-center mb-3 !mt-6">
+  <h2 class="m-0 text-sm md:text-base font-semibold">Betrag auswählen:</h2>
+  <div class="text-xs md:text-sm italic text-gray-500">Gratis-Guthaben schon inklusive</div>
+</div>
 
-  for variant in product.variants
-    assign variant_title_down = variant.title | downcase
+<div class="flex gap-3" id="variant-selector">
+  {%- for variant in product.variants -%}
+    {%- capture pay_price -%}{%- render 'gift-card-pay-price', product: product, price: variant.price -%}{%- endcapture -%}
+    {%- assign price_now = pay_price | default: variant.price | plus: 0 -%}
+    <button
+      type="button"
+      class="variant-button mgx-size-btn flex-grow justify-center gap-2 rounded-lg px-2 bg-white border-2 border-solid cursor-pointer font-['Plus_Jakarta_Sans'] relative {% if variant.id == selected_variant.id %}border-black{% else %}border-gray-200{% endif %}"
+      data-variant-id="{{ variant.id }}"
+      data-slide="{{ forloop.index0 }}"
+      data-price="{{ price_now | money | escape }}"
+      data-compare-price="{% if variant.price > price_now %}{{ variant.price | money | escape }}{% endif %}"
+      aria-pressed="{% if variant.id == selected_variant.id %}true{% else %}false{% endif %}">
+      <div class="text-center">
+        <div class="text-base font-semibold">{{ variant.title }}</div>
+      </div>
+      <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] mgx-badge-amber px-2 py-0.5">{% if forloop.first %}Beliebt{% else %}Bestseller{% endif %}</span>
+      <div class="text-xs text-gray-500">{{ variant.price | money_without_trailing_zeros }} Guthaben</div>
+    </button>
+  {%- endfor -%}
+</div>
 
-    if variant_title_down contains '50'
-      assign selected_variant = variant
-      break
-    endif
-  endfor
-
-  assign price_now = selected_variant.price
-  assign price_was = selected_variant.compare_at_price
-  capture pay_price
-    render 'gift-card-pay-price', product: product, price: selected_variant.price
-  endcapture
-  if pay_price != blank
-    assign price_now = pay_price | plus: 0
-    assign price_was = selected_variant.price
-  endif
-%}
-
-{% if product.variants.size > 1 %}
-  {% comment %} Variant Selector {% endcomment %}
-
-  <div class="flex gap-3 pt-4" id="variant-selector">
-    {% for variant in product.variants %}
-      <button
-        type="button"
-        class="variant-button flex-grow flex justify-center gap-2 rounded-lg px-2 pt-4 pb-3 bg-white border-2 border-solid cursor-pointer font-['Plus_Jakarta_Sans'] relative {% if variant.id == selected_variant.id %}border-black{% else %}border-gray-200{% endif %}"
-        data-variant-id="{{ variant.id }}"
-        data-variant-title="{{ variant.title }}"
-        data-original-price="{{ variant.price | money }}"
-        data-compare-price="{{ variant.compare_at_price | money }}">
-        <div class="text-center">
-          <div class="text-base font-semibold">{{ variant.title }}</div>
-        </div>
-        {% if variant.title contains '50' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#c8202f] px-2 py-0.5">Beliebt</span>
-        {% endif %}
-        {% if variant.title contains '100' %}
-          <span class="text-xs italic text-white rounded absolute -top-2.5 left-1/2 [transform:translateX(-50%)] bg-[#17803d] px-2 py-0.5">Bestseller</span>
-        {% endif %}
-      </button>
-    {% endfor %}
-  </div>
-{% endif %}
-
-{% comment %} Add to cart form {% endcomment %}
+{%- capture pay_price -%}{%- render 'gift-card-pay-price', product: product, price: selected_variant.price -%}{%- endcapture -%}
+{%- assign price_now = pay_price | default: selected_variant.price | plus: 0 -%}
 <product-form
   class="product-form !m-0"
-  data-hide-errors="{{ gift_card_recipient_feature_active }}"
   data-section-id="{{ section.id }}">
-  {%- form 'product'
-    , product
-    , id: product_form_id
-    , class: 'form'
-    , novalidate: 'novalidate'
-    , data-type: 'add-to-cart-form'
-  -%}
+  {%- form 'product', product, id: product_form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
     <input
       type="hidden"
       name="id"
@@ -71,21 +48,12 @@
       type="submit"
       name="add"
       value="1"
-      class="atc-button shimmer-btn cta_product_from_submit_btn flex flex-wrap items-center !mb-0 text-2xl !pb-3 !pt-3 rounded-lg button hover:bg-[#17803d] bg-[#146b32] transition-colors shadow-xl tracking-normal button--full-width button--primary"
-      aria-label="Add to cart"
-      {% if product.metafields.custom.bundle_size != blank %}
-      disabled="disabled"
-      {% endif %}>
-      <span>In den Warenkorb</span>
+      class="atc-button shimmer-btn cta_product_from_submit_btn flex flex-wrap items-center !mb-0 text-2xl !py-3 !px-2 rounded-lg button mgx-btn-primary transition-colors shadow-xl tracking-normal button--full-width button--primary"
+      aria-label="In den Warenkorb">
+      <span>{{ 'products.product.add_to_cart' | t }}</span>
       <div class="ml-2 pl-2 border-0 border-l flex items-center border-solid border-gray-200/20">
-        <div
-          class="inline-block text-lg bg-[#0c5224] px-3 rounded"
-          id="product-price"
-          role="status"
-          {{ block.shopify_attributes }}>
-          {% if price_was > price_now %}
-            <span class="compare-price line-through text-white/50 text-base">{{ price_was | money }}</span>
-          {% endif %}
+        <div class="inline-block text-lg mgx-price-pill px-3 rounded" id="product-price" role="status">
+          <span class="compare-price line-through text-white/50 text-base"{% unless selected_variant.price > price_now %} hidden{% endunless %}>{{ selected_variant.price | money }}</span>
           <span class="current-price">{{ price_now | money }}</span>
         </div>
       </div>
@@ -94,117 +62,39 @@
   {%- endform -%}
 </product-form>
 
+<div>
+  {% render 'mgx-payment-icons' %}
+</div>
+
+{% render 'shipping-badges' %}
+
 <script>
-  (function() {
-    // Variant data object
-    const variantsData = {
-      {% for variant in product.variants %}
-        {%- liquid
-          assign price_now = variant.price
-          assign price_was = variant.compare_at_price
-          capture pay_price
-            render 'gift-card-pay-price', product: product, price: variant.price
-          endcapture
-          if pay_price != blank
-            assign price_now = pay_price | plus: 0
-            assign price_was = variant.price
-          endif
-        %}
-        "{{ variant.id }}": {
-          title: "{{ variant.title }}",
-          originalPrice: "{{ price_now | money }}",
-          compareAtPrice: "{{ price_was | money }}",
-          hasComparePrice: {% if price_was > price_now %}true{% else %}false{% endif %}
-        }{% unless forloop.last %},{% endunless %}
-      {% endfor %}
-    };
+  (function () {
+    const buttons = document.querySelectorAll('#variant-selector .variant-button');
 
-    // State
-    let selectedVariantId = "{{ selected_variant.id }}";
-
-    // DOM elements
-    const variantButtons = document.querySelectorAll('.variant-button');
-    const variantIdInput = document.getElementById('product-variant-id');
-    const priceContainer = document.getElementById('product-price');
-    const comparePriceSpan = priceContainer.querySelector('.compare-price');
-    const currentPriceSpan = priceContainer.querySelector('.current-price');
-
-    // Update variant selection
-    function updateVariant(variantId) {
-      selectedVariantId = variantId;
-      const variantData = variantsData[variantId];
-
-      // Update hidden input
-      variantIdInput.value = variantId;
-
-      // Update button styles
-      variantButtons.forEach(button => {
-        if (button.dataset.variantId === variantId) {
-          button.classList.add('border-black');
-          button.classList.remove('border-gray-200');
-        } else {
-          button.classList.remove('border-black');
-          button.classList.add('border-gray-200');
-        }
+    // The floating bar copies .current-price from the buy box itself; its struck-through price is set here
+    function select(button, moveGallery) {
+      document.getElementById('product-variant-id').value = button.dataset.variantId;
+      buttons.forEach((b) => {
+        b.classList.toggle('border-black', b === button);
+        b.classList.toggle('border-gray-200', b !== button);
+        b.setAttribute('aria-pressed', b === button);
       });
-
-      // Update price display
-      if (variantData.hasComparePrice) {
-        if (!comparePriceSpan) {
-          const newCompareSpan = document.createElement('span');
-          newCompareSpan.className = 'compare-price line-through text-white/50 text-base';
-          priceContainer.insertBefore(newCompareSpan, currentPriceSpan);
-        }
-        const compareSpan = priceContainer.querySelector('.compare-price');
-        compareSpan.innerHTML = variantData.compareAtPrice;
-        compareSpan.style.display = '';
-      } else {
-        if (comparePriceSpan) {
-          comparePriceSpan.style.display = 'none';
-        }
-      }
-
-      currentPriceSpan.innerHTML = variantData.originalPrice;
-
-      // Update all other current-price elements in the page
-      const allCurrentPriceElements = document.querySelectorAll('.current-price');
-      allCurrentPriceElements.forEach(element => {
-        // Skip the main price container element that we already updated
-        if (element !== currentPriceSpan && element.textContent.trim() !== '') {
-          element.innerHTML = variantData.originalPrice;
-        }
+      document.querySelector('#product-price .current-price').textContent = button.dataset.price;
+      document.querySelectorAll('#product-price .compare-price, #floatingAtc .compare-price').forEach((el) => {
+        el.textContent = button.dataset.comparePrice;
+        el.hidden = !button.dataset.comparePrice;
       });
-
-      // Same for the old price in the floating bar
-      document.querySelectorAll('#floatingAtc .compare-price').forEach(element => {
-        element.innerHTML = variantData.compareAtPrice;
-      });
+      // Photos are in the same order as the amounts
+      const gallery = document.getElementById('productSwiper');
+      if (moveGallery && gallery && gallery.swiper) gallery.swiper.slideTo(Number(button.dataset.slide));
     }
 
-    // The floating bar comes later in the page: match it to the selected variant once it exists
-    document.addEventListener('DOMContentLoaded', () => updateVariant(selectedVariantId));
-
-    // Add click event listeners to variant buttons
-    variantButtons.forEach(button => {
-      button.addEventListener('click', function() {
-        const variantId = this.dataset.variantId;
-        updateVariant(variantId);
-      });
+    buttons.forEach((button) => button.addEventListener('click', () => select(button, true)));
+    // ?variant= links: match the photo and the floating bar once both exist
+    window.addEventListener('load', () => {
+      const current = document.querySelector('#variant-selector .variant-button.border-black');
+      if (current) select(current, true);
     });
   })();
 </script>
-
-<div class="my-6">
-  <div class="flex items-center gap-3 text-base">
-    <img
-      src="https://cdn.shopify.com/s/files/1/0623/0691/0402/files/thimbs_up.png?v=1751372431"
-      alt="Thumbs up badge"
-      class="w-10 h-10 flex-shrink-0"
-      width="40"
-      height="40" />
-    <div class="text-slate-900">
-      <strong class="font-semibold">Teste es 60 Tage lang – völlig risikofrei.</strong>
-      <div class="[display:none] md:block">Solltest du nicht absolut begeistert sein, erstatten wir dir den vollen Betrag zurück!</div>
-    </div>
-  </div>
-</div>

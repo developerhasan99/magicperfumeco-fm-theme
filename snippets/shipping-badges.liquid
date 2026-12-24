@@ -27,6 +27,27 @@
   }
 </style>
 <div class="shipping-badges mgx-text">
+{%- if product.gift_card? -%}
+  {%- comment -%} Digital product: no parcel, no carriers {%- endcomment -%}
+  <div class="shipping-badges__item">
+    <span class="shipping-badges__media">
+      <svg class="shipping-badges__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
+    </span>
+    <span class="shipping-badges__text">Per E-Mail, meist in wenigen Minuten</span>
+  </div>
+  <div class="shipping-badges__item">
+    <span class="shipping-badges__media">
+      <svg class="shipping-badges__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 7 7.500 6.300 7.500 4.500S10.500 2.500 12 7c1.500-4.500 4.500-4.300 4.500-2.500S14 7 12 7z"/></svg>
+    </span>
+    <span class="shipping-badges__text">Zum Weiterleiten oder Ausdrucken</span>
+  </div>
+  <div class="shipping-badges__item">
+    <span class="shipping-badges__media">
+      <svg class="shipping-badges__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7a4 4 0 0 1 8 0v3.500"/></svg>
+    </span>
+    <span class="shipping-badges__text">Sicher bezahlen mit Klarna, Apple Pay, Google Pay oder Karte</span>
+  </div>
+{%- else -%}
   <div class="shipping-badges__item">
     <span class="shipping-badges__media">
       <span class="shipping-badges__icon" aria-hidden="true">{{ 'icon-truck.svg' | inline_asset_content }}</span>
@@ -62,4 +83,5 @@
     </span>
     <span class="shipping-badges__text">60 Tage Geld-zurück-Garantie</span>
   </div>
+{%- endif -%}
 </div>
