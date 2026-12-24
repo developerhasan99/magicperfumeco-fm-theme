@@ -10,8 +10,8 @@
     marketing images;
   - otherwise: the first product image, then the marketing images;
   - tag 'own_gallery': no marketing images;
-  - UTIQUE shower gels, body balms, candles and massage oils, and intense perfumes (intense-pdp, no marketing
-    images): main product image, scent notes image, then the rest of the product's images, whatever their order in the admin. See "UTIQUE gallery order" below.
+  - UTIQUE shower gels, body balms, candles and massage oils, and intense perfumes (intense-pdp): main product image, scent notes image, then the rest of the product's images, whatever their order in the admin; then
+    the marketing images of their line (metaobject e.g. intense_marketing_images/german). See "UTIQUE gallery order" below.
   - marketing images = metaobject marketing_images/swedish, or the Danish/Finnish ones picked on the server
     by Shopify language.
   The live gallery also renders the Pair Scent desktop slot (fuel03-pair-scent mode v2d); kept here.
@@ -45,7 +45,7 @@
     else
       assign utique_std = false
   endcase
-  # Intense perfumes (intense-pdp) show their own images in the same order, without marketing images.
+  # Intense perfumes (intense-pdp) show their own images in the same order, then the Intense marketing images.
   assign intense_std = false
   unless utique_std
     if template.suffix == 'intense-pdp' or product.template_suffix == 'intense-pdp'
@@ -59,8 +59,9 @@
   endif
   if intense_std
     assign notes_code = '_03_'
+    assign mi_type = 'intense_marketing_images'
   endif
-  if product.tags contains 'own_gallery' or intense_std
+  if product.tags contains 'own_gallery'
     assign marketing_images = nil
   else
     assign marketing_images = shop.metaobjects[mi_type]['swedish'].images.value
@@ -83,8 +84,8 @@
     endcase
   endif
 
-  # UTIQUE: languages without their own marketing images get the German ones.
-  if utique_std and marketing_images == blank
+  # UTIQUE and intense: languages without their own marketing images get the German ones.
+  if own_order and marketing_images == blank
     assign marketing_images = de_marketing_images
   endif
 
