@@ -73,6 +73,7 @@ q(e.referrer)+"&dt="+q(e.title)+"&vtm="+(new Date).getTime()+(m?"&cid="+c:"")+(A
 
     {% if page_description %}
       {%- assign pdesc = page_description -%}
+      {%- if request.page_type == 'index' -%}{%- assign pdesc = 'Duftzwillinge & Parfum Dupes: Eau de Parfum mit 12+ Stunden Haltbarkeit, vegan und in der EU hergestellt. Ab 24 €, Versand in 24 h.' -%}{%- endif -%}
       {%- if localization.country.iso_code == 'AT' -%}
         {%- assign pat = pdesc | append: ' Lieferung nach Österreich.' -%}
         {%- if pat.size <= 155 -%}{%- assign pdesc = pat -%}{%- endif -%}
