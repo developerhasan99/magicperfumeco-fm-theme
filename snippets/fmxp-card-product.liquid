@@ -151,7 +151,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 {% assign img_alt = image.alt | downcase %}
                 {% if img_alt contains "bundle_" and img_alt == curr_currency %}
                   {% assign image_found = true %}
-                  <img
+                  <img loading="lazy" decoding="async"
                     src="{{ image.src | image_url: width: 533 }}"
                     alt="{{ image.alt }}"
                     height="{{ image.height }}"
@@ -160,7 +160,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 {% endif %}
               {% endfor %}
               {% if image_found == false %}
-                <img
+                <img loading="lazy" decoding="async"
                   srcset="
                     {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
                     {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}
@@ -184,7 +184,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
               {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
 
               {%- if card_product.media[1] != null and show_secondary_image -%}
-                <img
+                <img loading="lazy" decoding="async"
                   srcset="
                     {%- if card_product.media[1].width >= 165 -%}{{ card_product.media[1] | image_url: width: 165 }} 165w,{%- endif -%}
                     {%- if card_product.media[1].width >= 360 -%}{{ card_product.media[1] | image_url: width: 360 }} 360w,{%- endif -%}
@@ -255,7 +255,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 role="img"
                 aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: card_product.metafields.reviews.rating.value, rating_max: card_product.metafields.reviews.rating.value.scale_max }}"
               >
-                <img src="{{ 'fmxp-rating-stars.svg' | asset_url }}" alt="*****" height="13" width="66">
+                <img loading="lazy" decoding="async" src="{{ 'fmxp-rating-stars.svg' | asset_url }}" alt="*****" height="13" width="66">
               </div>
               <p class="rating-text caption">
                 <span aria-hidden="true">
@@ -332,7 +332,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                 {%- comment -%} A fully hidden name (Aventus) gets neither the line nor the designer bottle. {%- endcomment -%}
                 {%- if pm_card_short != blank -%}
                 <div class="flex items-center gap-2 mb-3">
-                  <img class="object-contain object-center" src="{{ card_product.metafields.custom.inspiration.value.image |  image_url: width: 90, height: 90 }}" alt="{{ pm_card_img_alt | strip | escape }}" width="35" height="35">
+                  <img loading="lazy" decoding="async" class="object-contain object-center" src="{{ card_product.metafields.custom.inspiration.value.image |  image_url: width: 90, height: 90 }}" alt="{{ pm_card_img_alt | strip | escape }}" width="35" height="35">
                   <div>
                     <p class="text-xs my-0">{{ 'ts_l10n.inspirerad_av' | t }}:</p>
                     <h4 class="text-sm font-semibold my-0 line-clamp-1 inspiration_heading">{{ pm_card_short }}</h4>
@@ -636,7 +636,7 @@ TODO: Show bestseller tag if the product contains "bestseller" tag.
                           >
                             <div class="quick-add__product-container global-media-settings">
                               {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
-                              <img
+                              <img loading="lazy" decoding="async"
                                 srcset="
                                   {%- if card_product.featured_media.width >= 165 -%}{{ card_product.featured_media | image_url: width: 165 }} 165w,{%- endif -%}
                                   {%- if card_product.featured_media.width >= 360 -%}{{ card_product.featured_media | image_url: width: 360 }} 360w,{%- endif -%}

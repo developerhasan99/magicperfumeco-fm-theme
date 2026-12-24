@@ -5,8 +5,8 @@
 {%- comment -%} Masked products get the cleaned alt text and no magyx_math_ image, see NO-DESIGNERS.md. {%- endcomment -%}
 
 <div class="sticky top-6">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  {%- unless template.name == 'product' -%}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>{%- endunless -%}
 
   <div class="flex">
     <div id="productMobileSwiper-{{ section.id }}" class="swiper w-[calc(100%-112px)] md:w-[calc(100%-144px)]">

@@ -129,7 +129,7 @@
                       class="predictive-search__item predictive-search__item--link-with-thumbnail link link--text"
                       tabindex="-1">
                       {%- if product.featured_media != blank -%}
-                        <img
+                        <img loading="lazy" decoding="async"
                           class="predictive-search__image"
                           src="{{ product.featured_media | image_url: width: 150 }}"
                           alt="{{ product.featured_media.alt }}"

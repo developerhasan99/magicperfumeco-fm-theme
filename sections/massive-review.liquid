@@ -76,7 +76,7 @@
     <div class="flex items-center justify-between mb-6">
       <h2 class="text-xl md:text-2xl font-bold mgx-text my-0">{{ section.settings.heading }}</h2>
       <div class="flex flex-wrap justify-end text-right items-center gap-2">
-        <img
+        <img loading="lazy" decoding="async"
           src="{{ 'rating-stars.svg' |  asset_url }}"
           alt="*****"
           width="80"
@@ -94,7 +94,7 @@
           data-review-index="{{ forloop.index }}"
           {{ block.shopify_attributes }}>
           {% if block.settings.review_image != blank %}
-            <img
+            <img loading="lazy" decoding="async"
               class="w-full h-auto rounded-t-lg"
               src="{{ block.settings.review_image | image_url: width: 360 }}"
               alt="{{ block.settings.review_image.alt }}"
@@ -105,7 +105,7 @@
             <div class="flex flex-wrap gap-2 justify-between">
               <div class="flex items-center gap-3">
                 {% if block.settings.author_image != blank %}
-                  <img
+                  <img loading="lazy" decoding="async"
                     class="size-10 rounded-full [display:none] md:block flex-1"
                     src="{{ block.settings.author_image |  image_url: width: 40, height: 40 }}"
                     alt="{{ block.settings.author }}"
@@ -149,7 +149,7 @@
             {% if block.settings.product != blank %}
               <div class="border-0 border-t border-solid border-gray-100 pt-2">
                 <a href="{{ block.settings.product.url }}" class="flex items-center gap-3 no-underline text-black">
-                  <img
+                  <img loading="lazy" decoding="async"
                     class="size-8 rounded"
                     src="{{ block.settings.product.images.first |  image_url: width: 32, height: 32 }}"
                     alt="{{ block.settings.product.title }}"

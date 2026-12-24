@@ -34,7 +34,7 @@
             {% for note in product.metafields.custom.main_notes.value %}
               <figure class="m-0 flex flex-col items-center text-center">
                 <div class="h-16 mb-2 flex items-end justify-center">
-                  <img
+                  <img loading="lazy" decoding="async"
                     class="!border-0 [filter:grayscale(100%)]"
                     src="{{ note.icon | image_url: width: 64 }}"
                     alt="{{ note.name }}"

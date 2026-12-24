@@ -45,7 +45,7 @@
                 </div>
               {% endif %}
               <a href="{{ product.url }}" class="flex">
-                <img
+                <img loading="lazy" decoding="async"
                   class="w-full h-auto"
                   src="{{ product.images.first |  image_url: width: 300 }}"
                   alt="{{ product.title }}"

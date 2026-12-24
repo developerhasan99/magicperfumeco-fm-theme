@@ -16,8 +16,8 @@
 %}
 
 <div class="sticky top-6 !mt-0">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  {%- unless template.name == 'product' -%}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>{%- endunless -%}
   <div class="flex -mx-[15px] md:mx-0">
     <div
       class="doftmatch-tooltip absolute top-1 left-1 z-10 bg-[#137c44] px-2 py-1 text-white text-sm"
