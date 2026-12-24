@@ -12,7 +12,7 @@
   Usage:
   {% render 'mgx-payment-icons' %}
 {%- endcomment -%}
-{%- assign mgx_pay_types = 'klarna,apple_pay,google_pay,visa,master' | split: ',' -%}
+{%- assign mgx_pay_types = 'paypal,klarna,apple_pay,google_pay,visa,master' | split: ',' -%}
 <ul class="mgx-pay-icons" role="list" aria-label="Zahlungsmethoden">
   {%- for type in mgx_pay_types -%}
     <li>{{ type | payment_type_svg_tag: class: 'mgx-pay-icons__icon' | replace: '>SEPA Direct Debit<', '>SEPA-Lastschrift<' }}</li>
