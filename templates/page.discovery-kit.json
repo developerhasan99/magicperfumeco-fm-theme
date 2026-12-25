@@ -1,0 +1,442 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "magyx-discovery-kit",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "text": "„Sehr schöner Duft, super schnelle Lieferung, sehr guter Service“",
+            "name": "Annett",
+            "label": "Duft Nr. 437"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "text": "„Das ist mein neuer Lieblingsduft. Es riecht himmlisch“",
+            "name": "Isabell",
+            "label": "Duft Nr. 469"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "text": "„Würde ich immer wieder kaufen, kann ich nur weiterempfehlen.“",
+            "name": "Anonym",
+            "label": "Duft Nr. 132"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "text": "„Toller Duft. Hält lange an“",
+            "name": "Thomas",
+            "label": "Duft Nr. 275"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "text": "„Sehr angenehmer Duft, ein Parfüm für den Alltag,“",
+            "name": "Mike",
+            "label": "Duft Nr. 366"
+          }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "text": "„Sehr schöner Duft wie das Original“",
+            "name": "Jeanette",
+            "label": "Duft Nr. 228"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "text": "„Ich bin mit allem sehr zufrieden.  Werde ich auf jeden Fall wieder bestellen.“",
+            "name": "Heinz-Jürgen",
+            "label": "Duft Nr. 247"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "text": "„Erfrischend! Eher Richtung herb als süßlich. Genau mein Fall!“",
+            "name": "Harald",
+            "label": "Duft Nr. 288"
+          }
+        },
+        "scent_437": {
+          "type": "scent",
+          "settings": {
+            "name": "Blüten-Amber - Nr. 437",
+            "gender": "her",
+            "product": "magic-perfume-no-437w",
+            "price_product": "duftet-wie-paradoxe-intense-30-edp-nr-437",
+            "top": "Birne, Tangerine, Bergamotte",
+            "middle": "Orangenblüte, Neroli, Sambac-Jasmin",
+            "base": "Vanille, Amber, Weißer Moschus, Benzoe"
+          }
+        },
+        "scent_469": {
+          "type": "scent",
+          "settings": {
+            "name": "Rosa Fata Morgana - Nr. 469",
+            "gender": "her",
+            "product": "magic-perfume-no-469w",
+            "price_product": "duftet-wie-born-in-roma-intense-30-edp-nr-469",
+            "top": "Schwarze Johannisbeere, Rosa Pfeffer, Bergamotte",
+            "middle": "Jasmin, Sambac-Jasmin, Jasmintee",
+            "base": "Vanille, Cashmeran, Guajakholz"
+          }
+        },
+        "scent_034": {
+          "type": "scent",
+          "settings": {
+            "name": "Blüten-Lavendel - Nr. 034",
+            "gender": "her",
+            "product": "duftet-wie-libre-no-034",
+            "price_product": "duftet-wie-libre-intense-30-edp-nr-034",
+            "top": "Lavendel, Mandarine, Schwarze Johannisbeere, Petitgrain",
+            "middle": "Lavendel, Orangenblüte, Jasmin",
+            "base": "Vanille, Moschus, Zeder, Ambra"
+          }
+        },
+        "scent_132": {
+          "type": "scent",
+          "settings": {
+            "name": "Beeren-Vanille - Nr. 132",
+            "gender": "her",
+            "product": "magic-perfume-no-132w",
+            "price_product": "duftet-wie-black-opium-intense-30-edp-nr-132",
+            "top": "Birne, Rosa Pfeffer, Orangenblüte",
+            "middle": "Kaffee, Jasmin, Bittermandel, Lakritz",
+            "base": "Vanille, Patchouli, Kaschmirholz, Zeder"
+          }
+        },
+        "scent_388": {
+          "type": "scent",
+          "settings": {
+            "name": "Karamell-Tonka - Nr. 388",
+            "gender": "him",
+            "designer": "Scandal Pour Homme",
+            "top": "Mandarine, Muskatellersalbei",
+            "middle": "Karamell, Tonkabohne",
+            "base": "Vetiver"
+          }
+        },
+        "scent_275": {
+          "type": "scent",
+          "settings": {
+            "name": "Zimt-Leder - Nr. 275",
+            "gender": "him",
+            "product": "magic-perfume-no-275m",
+            "price_product": "duftet-wie-one-million-intense-30-edp-nr-275",
+            "top": "Mandarine, Grapefruit, Minze",
+            "middle": "Zimt, Würzige Noten, Rose",
+            "base": "Amber, Leder, Holzige Noten, Patchouli"
+          }
+        },
+        "scent_366": {
+          "type": "scent",
+          "settings": {
+            "name": "Gewürzholz - Nr. 366",
+            "gender": "him",
+            "product": "magic-perfume-no-366m-2",
+            "price_product": "duftet-wie-sauvage-elixir-intense-30-edp-nr-366",
+            "top": "Muskatnuss, Zimt, Kardamom, Grapefruit",
+            "middle": "Lavendel",
+            "base": "Lakritz, Sandelholz, Amber, Patchouli, Vetiver"
+          }
+        },
+        "scent_247": {
+          "type": "scent",
+          "settings": {
+            "name": "Lavendel-Minze - Nr. 247",
+            "gender": "him",
+            "product": "magic-perfume-no-247m",
+            "price_product": "duftet-wie-le-male-intense-30-edp-nr-247",
+            "top": "Lavendel, Minze, Kardamom, Bergamotte, Artemisia",
+            "middle": "Zimt, Orangenblüte, Kümmel",
+            "base": "Vanille, Tonkabohne, Amber, Sandelholz, Zeder"
+          }
+        },
+        "scent_228": {
+          "type": "scent",
+          "settings": {
+            "name": "Marine Grapefruit - Nr. 228",
+            "gender": "him",
+            "product": "magic-perfume-no-228m",
+            "price_product": "duftet-wie-invictus-intense-30-edp-nr-228",
+            "designer": "Invictus",
+            "top": "Meeresnoten, Grapefruit, Mandarine",
+            "middle": "Lorbeerblatt, Jasmin",
+            "base": "Ambra, Guajakholz, Eichenmoos, Patchouli"
+          }
+        },
+        "scent_288": {
+          "type": "scent",
+          "settings": {
+            "name": "Ananas-Rauch-Vanille - Nr. 288",
+            "gender": "him",
+            "product": "riecht-wie-victorus-for-him-no-288",
+            "price_product": "duftet-wie-victorus-for-him-intense-30-edp-nr-288",
+            "top": "Bergamotte, Schwarze Johannisbeere, Apfel, Zitrone, Rosa Pfeffer",
+            "middle": "Ananas, Patchouli, Jasmin",
+            "base": "Birke, Moschus, Eichenmoos, Zeder, Ambroxan"
+          }
+        },
+        "faq_1": {
+          "type": "question",
+          "settings": {
+            "question": "Was ist im Probierset drin?",
+            "answer": "10 MagyX-Düfte in Proben zu je 3 ml. Jeder ist von einem bekannten Designerparfum inspiriert. Alle Duftnoten findest du oben in der Tabelle.",
+            "show": "always"
+          }
+        },
+        "faq_2_on": {
+          "type": "question",
+          "settings": {
+            "question": "Wie funktioniert der Rabattcode?",
+            "answer": "Den Code findest du in deiner Bestellbestätigung. Er ist so viel wert wie das ganze Set, also {kit}, und gilt für deine gesamte nächste Bestellung, nicht nur für einen Flakon. Du kannst ihn 30 Tage lang ab einem Einkauf von {min} einlösen, einmal pro Kunde.",
+            "show": "offer_on"
+          }
+        },
+        "faq_2_off": {
+          "type": "question",
+          "settings": {
+            "question": "Ist das Set für sie oder für ihn?",
+            "answer": "Für beide. In der Box sind 4 Damendüfte und 6 Herrendüfte, und in der Tabelle ist jeder Duft gekennzeichnet. Am meisten Spaß macht das Testen zu zweit.",
+            "show": "offer_off"
+          }
+        },
+        "faq_3": {
+          "type": "question",
+          "settings": {
+            "question": "Sind das dieselben Parfums wie die Designeroriginale?",
+            "answer": "Nein. Jedes MagyX-Parfum ist eine eigene Komposition, inspiriert von einem bestimmten Duft und mit denselben Ölen aus Grasse.",
+            "show": "always"
+          }
+        },
+        "faq_4": {
+          "type": "question",
+          "settings": {
+            "question": "Wie lange halten sie?",
+            "answer": "12+ Stunden. Alle Düfte sind 30% Eau de Parfum. Ein Eau de Toilette (EDT) enthält deutlich weniger Duftöl.",
+            "show": "always"
+          }
+        },
+        "faq_5": {
+          "type": "question",
+          "settings": {
+            "question": "Riecht der erste Sprühstoß stark?",
+            "answer": "Ja, wie bei den meisten Parfums mit hoher Konzentration. Nach ein paar Minuten auf der Haut kommen die Herznoten durch, später die Basisnoten. Der Duft insgesamt hält 12+ Stunden.",
+            "show": "always"
+          }
+        },
+        "faq_6": {
+          "type": "question",
+          "settings": {
+            "question": "Was, wenn mir keiner der Düfte gefällt?",
+            "answer": "Dann weißt du das, bevor du einen vollen Flakon bezahlst. Genau dafür ist das Set da. Bestellst du später einen vollen Flakon, gilt unsere 60 Tage Duftgarantie: Bis 60 Tage nach Lieferung des Flakons bekommst du Shop-Guthaben für einen Flakon, der unter die Garantie fällt, oder tauschst bis zu 2 Flakons gegen andere Düfte und zahlst nur den Versand. Einmal pro Kunde.",
+            "show": "always"
+          }
+        },
+        "faq_7": {
+          "type": "question",
+          "settings": {
+            "question": "Wie schnell verschickt ihr das Set?",
+            "answer": "Innerhalb von 24 Stunden, am Wochenende innerhalb von 72 Stunden. Die Versandkosten siehst du an der Kasse, ab {store_free_shipping} € ist der Versand kostenlos.",
+            "show": "always",
+            "answer_no_free": "Innerhalb von 24 Stunden, am Wochenende innerhalb von 72 Stunden. Die Versandkosten siehst du an der Kasse."
+          }
+        },
+        "faq_8": {
+          "type": "question",
+          "settings": {
+            "question": "Sind MagyX-Parfums vegan und tierversuchsfrei?",
+            "answer": "Ja, beides. Alle Parfums werden in der EU hergestellt.",
+            "show": "always"
+          }
+        },
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "title": "Bestell dein Probierset.",
+            "text": "10 Düfte in Proben zu je 3 ml kommen direkt zu dir nach Hause.",
+            "show": "always"
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "title": "Sprüh auf die Haut, nicht auf Papier.",
+            "text": "Erst auf deiner Haut zeigt ein Parfum seinen wahren Charakter.",
+            "show": "always"
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "title": "Lass den Duft ankommen.",
+            "text": "Der Auftakt ist intensiv. Das Herz des Dufts zeigt sich nach ein paar Minuten.",
+            "show": "always"
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "title": "Trag deine Favoriten einen ganzen Tag.",
+            "text": "Achte darauf, bei welchem du abends immer noch am Handgelenk schnupperst.",
+            "show": "always"
+          }
+        },
+        "step_5_on": {
+          "type": "step",
+          "settings": {
+            "title": "Lös deinen Rabattcode ein.",
+            "text": "Der Code ist so viel wert wie das ganze Set, also {kit}, und gilt 30 Tage für deine nächste Bestellung ab {min}. Nimm deinen Lieblingsduft als vollen Flakon mit 30% Eau de Parfum und wir ziehen {kit} von der Rechnung ab. Nr. 388 gibt es vorerst nur im Set.",
+            "show": "offer_on"
+          }
+        },
+        "step_5_off": {
+          "type": "step",
+          "settings": {
+            "title": "Bestell deine Nummer eins.",
+            "text": "Nimm deinen Lieblingsduft als vollen Flakon mit 30% Eau de Parfum. Du kennst ihn schon von deiner eigenen Haut und weißt genau, was du kaufst. Nr. 388 gibt es vorerst nur im Set.",
+            "show": "offer_off"
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "scent_437",
+        "scent_469",
+        "scent_034",
+        "scent_132",
+        "scent_388",
+        "scent_275",
+        "scent_366",
+        "scent_247",
+        "scent_228",
+        "scent_288",
+        "faq_1",
+        "faq_2_on",
+        "faq_2_off",
+        "faq_3",
+        "faq_4",
+        "faq_5",
+        "faq_6",
+        "faq_7",
+        "faq_8",
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4",
+        "step_5_on",
+        "step_5_off"
+      ],
+      "settings": {
+        "kit_product": "magyx-discovery-kit",
+        "font_body": "plus_jakarta_sans_n4",
+        "font_heading": "figtree_n8",
+        "offer_on": false,
+        "rating_line": "{score} aus {count} Bewertungen der MagyX-Shops",
+        "hero_img_alt": "MagyX Discovery Kit, geöffnete Box mit den Duftproben",
+        "hero_title": "Erlebe, warum echtes Parfum besser riecht",
+        "hero_lead_1": "Teste 10 MagyX-Düfte, inspiriert von bekannten Designerparfums. 30% Eau de Parfum und dieselben Öle aus Grasse.",
+        "hero_lead_2": "Hergestellt in der EU, mit IFRA-konformen Rezepturen.",
+        "hero_box_off_title": "60 Tage Duftgarantie auf deinen vollen Flakon",
+        "hero_box_off_text": "Teste erst alle 10 Düfte auf deiner Haut. Überzeugt dich dein voller Flakon dann doch nicht, bekommst du bis 60 Tage nach seiner Lieferung Shop-Guthaben für einen Flakon oder tauschst bis zu 2 Flakons um. Einmal pro Kunde.",
+        "hero_box_on_title": "Hol dir {kit} als Rabattcode für deine nächste Bestellung ab {min} zurück",
+        "hero_box_on_text": "In deiner Bestellbestätigung findest du einen Rabattcode im Wert des ganzen Sets, also {kit}. Du hast 30 Tage Zeit, ihn bei deiner nächsten Bestellung einzulösen.",
+        "button": "Probierset bestellen",
+        "trust_1": "30% EDP, hält 12+ Stunden",
+        "trust_2": "Öle aus Grasse in Frankreich",
+        "trust_3": "Vegan & ohne Tierversuche",
+        "trust_4": "Ohne Phthalate und Parabene",
+        "reviews_title": "Das sagen verifizierte Käufer",
+        "reviews_sub": "Ausgewählte Bewertungen",
+        "review_source": "Bewertung auf Judge.me",
+        "review_label": "Judge.me",
+        "review_prev": "Vorherige Bewertung",
+        "review_next": "Nächste Bewertung",
+        "review_dot": "Zur Bewertung",
+        "stars_label": "5 von 5 Sternen",
+        "labels_title": "Was dir die meisten Parfumetiketten nicht verraten",
+        "labels_img_alt": "Helle Parfümerie mit Glastheke und beleuchteten Regalen voller Flakons",
+        "labels_1_title": "Hinter „Parfum“ können Dutzende Inhaltsstoffe stecken",
+        "labels_1_text": "Die ganze Duftmischung darf einfach als „Parfum“ auf dem Etikett stehen. Nur bestimmte Allergene werden einzeln genannt, den Rest erfährst du nicht.",
+        "labels_2_title": "Du weißt nicht, wie viel Öl drin ist",
+        "labels_2_text": "Wie stark ein „Eau de Parfum“ sein muss, regelt kein Gesetz. Zwei Flakons mit derselben Aufschrift können ganz unterschiedlich viel Öl enthalten.",
+        "labels_3_title": "„Clean“ auf dem Etikett ist nicht einheitlich definiert",
+        "labels_3_text": "Jede Marke legt selbst fest, was „clean“ heißt. Achte lieber auf konkrete Angaben: Was genau ist nicht drin?",
+        "pay_title": "Dafür zahlst du bei MagyX wirklich",
+        "pay_sub": "Alle Fakten kennst du schon vor dem Kauf.",
+        "pay_img_alt": "MagyX-Parfumflakons",
+        "pay_1_title": "30% Eau de Parfum in jeder der 10 Proben.",
+        "pay_1_text": "Das ist deutlich mehr Duftöl als in einem Eau de Toilette (EDT). Deshalb halten die Düfte im Set 12+ Stunden.",
+        "pay_2_title": "Keine Phthalate und keine Parabene.",
+        "pay_2_text": "Einfach nur der Premiumduft.",
+        "pay_3_title": "Hergestellt in der EU, mit IFRA-konformen Rezepturen.",
+        "pay_3_text": "Vegan und ohne Tierversuche.",
+        "kit_title": "MagyX Discovery Kit",
+        "kit_pay": "Zahle {kit} statt {designer_total} für volle Flakons",
+        "kit_pay_sub": "Finde deinen Lieblingsduft, bevor du einen vollen Flakon kaufst!",
+        "prices_title": "Vergleich erst den Duft, dann die Rechnung",
+        "prices_text": "Die Duftnoten verraten dir, wonach jede Probe riecht. Neben dem MagyX-Preis siehst du, was das Designerparfum kostet, das den Duft inspiriert hat.",
+        "prices_text_no_designer": "Die Duftnoten verraten dir, wonach jede Probe riecht.",
+        "table_head": "In deinem Probierset",
+        "badge_her": "Für sie",
+        "badge_him": "Für ihn",
+        "inspired_by": "inspiriert von {designer}",
+        "designer_price": "Designerpreis ({size})",
+        "notes": "Duftnoten",
+        "top": "Kopfnoten:",
+        "middle": "Herznoten:",
+        "base": "Basisnoten:",
+        "total_designer": "Summe Designerparfums, volle Flakons: {designer_total}",
+        "total_designer_partial": "Summe Designerparfums, volle Flakons ({n} von 10): {designer_total}",
+        "total_kit": "MagyX Discovery Kit: {kit}",
+        "buy_img_alt": "MagyX Discovery Kit, geschlossene Box",
+        "buy_1": "10 × 3 ml Duftproben, 30% EDP, hält 12+ Stunden",
+        "buy_2": "Ohne Phthalate und Parabene, komplett vegan.",
+        "buy_3": "Dieselben Öle aus Grasse in Frankreich",
+        "sum_1": "Du zahlst nicht {designer_total} für Designerflakons",
+        "sum_2": "Du zahlst nicht {magyx_total} für MagyX-Flakons mit 30% EDP",
+        "sum_pay_off": "Du zahlst nur {kit}!",
+        "sum_pay_on": "Du zahlst nur {kit} und bekommst {kit} bei deiner nächsten Bestellung ab {min} zurück!",
+        "faq_title": "Häufige Fragen",
+        "steps_title": "Finde deinen Duft, bevor du den ganzen Flakon kaufst",
+        "steps_sub": "10 Düfte, von frisch bis süß und würzig.",
+        "close_title": "Öle aus Grasse, hergestellt in der EU",
+        "close_text_1": "Jedes MagyX-Parfum wird in der EU nach IFRA-konformen Rezepturen hergestellt, mit Ölen aus Grasse. Unsere Parfums sind vegan und tierversuchsfrei und enthalten weder Phthalate noch Parabene. Alle 10 Düfte im Set sind 30% Eau de Parfum. Auf der Haut halten sie 12+ Stunden.",
+        "close_text_2": "Wie nah kommt der Duft ans Original? Bestell das Set und vergleich selbst: auf deiner eigenen Haut, einen ganzen Tag lang.",
+        "badge_delivery": "Versand in 24 Std. (am Wochenende 72 Std.)",
+        "badge_guarantee": "60 Tage Duftgarantie auf volle Flakons",
+        "badge_carrier": "Sicherer Versand mit DPD & DHL",
+        "free_shipping": "DE=60; AT=60"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

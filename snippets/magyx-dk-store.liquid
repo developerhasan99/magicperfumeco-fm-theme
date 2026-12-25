@@ -1,0 +1,24 @@
+{%- comment -%}
+  magyx-dk-store: the parts of sections/magyx-discovery-kit.liquid that differ per store. This file is for magicperfume.co.
+  It only calls this store's own snippets, which are not changed.
+  part: 'designer' (product) | 'payment' | 'badges' (product, delivery_text, carrier_text, guarantee_text)
+{%- endcomment -%}
+{%- case part -%}
+  {%- when 'designer' -%}
+    {%- render 'pm-designer-short', product: product -%}
+  {%- when 'payment' -%}
+    {% render 'fmx-payment-icons' %}
+  {%- when 'badges' -%}
+    {%- capture dk_badges -%}{% render 'fmx-shipping-badges', product: product, delivery_text: delivery_text, guarantee_text: guarantee_text %}{%- endcapture -%}
+    {%- liquid
+      # the carrier text (second tile) is fixed in the store's snippet
+      assign dk_text = 'fmx-shipping-badges__text">'
+      assign dk_parts = dk_badges | split: dk_text
+      if carrier_text != blank and dk_parts.size == 4
+        assign dk_old = dk_parts[2] | split: '</span>' | first | prepend: dk_text
+        assign dk_new = carrier_text | escape | prepend: dk_text
+        assign dk_badges = dk_badges | replace_first: dk_old, dk_new
+      endif
+      echo dk_badges
+    -%}
+{%- endcase -%}
