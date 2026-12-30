@@ -515,6 +515,54 @@
   text-decoration: none;
 }
 
+/* Judge.me stars above the title (snippets/mgx-card-rating.liquid): gold up to the rating, grey after it, then "(count)" */
+.mgx-card-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  line-height: 1;
+  color: #6b6b6b;
+}
+.mgx-card .mgx-card-rating {
+  margin-top: 12px;
+}
+.mgx-card .mgx-card-rating + .mgx-card__title {
+  margin-top: 6px;
+}
+.pm-card__body .mgx-card-rating {
+  margin-bottom: 6px;
+}
+.mgx-card-rating__stars {
+  --mgx-rating-pct: 0%;
+  display: inline-block;
+  font-family: Times, "Times New Roman", serif;
+  font-size: 13px;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+.mgx-card-rating__stars::before {
+  content: "\2605\2605\2605\2605\2605";
+  background: linear-gradient(90deg, #e5a00d var(--mgx-rating-pct), #e7e7e7 var(--mgx-rating-pct));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (forced-colors: active) {
+  .mgx-card-rating__stars::before {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}
+@media screen and (min-width: 990px) {
+  .mgx-card-rating {
+    font-size: 12px;
+  }
+  .mgx-card-rating__stars {
+    font-size: 14px;
+  }
+}
+
 /* "Inspiriert von": blurred designer bottle in a framed tile, grey label over the name in ink */
 .mgx-card__insp {
   display: flex;
