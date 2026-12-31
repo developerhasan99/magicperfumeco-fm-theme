@@ -84,10 +84,10 @@
         "secondary_color": "#ffffff",
         "timer_box_color": "#0b0b0b",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Frohes neues Jahr: Dein neuer Lieblingsduft wartet",
+        "top_banner_text": "Neujahrs-Sale – 30 % auf alles",
         "top_banner_is_timer": false,
-        "prepend_text": "Ab dem 28.12. versenden wir wieder!",
-        "countdown_date": "2026/12/18 23:59:59",
+        "prepend_text": "Der Versand wird am Montag, dem 4. Januar, wieder aufgenommen!",
+        "countdown_date": "2027/01/06 23:59:59",
         "append_text": "",
         "link": "",
         "goal_line_enable": true,
@@ -166,29 +166,6 @@
     },
     "header": {
       "type": "header",
-      "settings": {
-        "logo_position": "middle-left",
-        "menu": "main-menu",
-        "search_label": "Duft oder Marke suchen",
-        "menu_type_desktop": "dropdown",
-        "sticky_header_type": "on-scroll-up",
-        "show_line_separator": true,
-        "color_scheme": "scheme-4",
-        "menu_color_scheme": "scheme-2",
-        "enable_country_selector": false,
-        "enable_language_selector": false,
-        "enable_customer_avatar": true,
-        "mobile_logo_position": "center",
-        "margin_bottom": 0,
-        "padding_top": 20,
-        "padding_bottom": 20,
-        "nav_accent": "#d4a72c",
-        "nav_accent_text": "#121212",
-        "nav_label_categories": "Kategorien",
-        "nav_label_deals": "Beliebte Sets",
-        "nav_deal_sub": "Setpreis · spare [percent]%",
-        "nav_label_more": "Mehr"
-      },
       "blocks": {
         "nav_category_gifts": {
           "type": "nav_category",
@@ -250,20 +227,6 @@
             "badge": "Bester Preis"
           }
         },
-        "menu_item_bestseller": {
-          "type": "menu_item",
-          "settings": {
-            "label": "Bestseller",
-            "url": "shopify://collections/bestseller-singles"
-          }
-        },
-        "menu_item_new": {
-          "type": "menu_item",
-          "settings": {
-            "label": "Neue Düfte",
-            "url": "shopify://collections/neue-dufte"
-          }
-        },
         "menu_item_utique": {
           "type": "menu_item",
           "settings": {
@@ -271,11 +234,25 @@
             "url": "shopify://collections/black-utique"
           }
         },
+        "menu_item_bestseller": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Bestseller",
+            "url": "shopify://collections/bestseller-singles"
+          }
+        },
         "menu_item_intense": {
           "type": "menu_item",
           "settings": {
             "label": "Intense",
             "url": "shopify://collections/intense"
+          }
+        },
+        "menu_item_new": {
+          "type": "menu_item",
+          "settings": {
+            "label": "Neue Düfte",
+            "url": "shopify://collections/neue-dufte"
           }
         }
       },
@@ -291,7 +268,30 @@
         "menu_item_bestseller",
         "menu_item_intense",
         "menu_item_new"
-      ]
+      ],
+      "settings": {
+        "logo_position": "middle-left",
+        "menu": "main-menu",
+        "search_label": "Duft oder Marke suchen",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "on-scroll-up",
+        "show_line_separator": true,
+        "color_scheme": "scheme-4",
+        "menu_color_scheme": "scheme-2",
+        "enable_country_selector": false,
+        "enable_language_selector": false,
+        "enable_customer_avatar": true,
+        "mobile_logo_position": "center",
+        "margin_bottom": 0,
+        "padding_top": 20,
+        "padding_bottom": 20,
+        "nav_accent": "#d4a72c",
+        "nav_accent_text": "#121212",
+        "nav_label_categories": "Kategorien",
+        "nav_label_deals": "Beliebte Sets",
+        "nav_deal_sub": "Setpreis · spare [percent]%",
+        "nav_label_more": "Mehr"
+      }
     },
     "mgx_search": {
       "type": "mgx-search",
