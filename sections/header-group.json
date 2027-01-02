@@ -84,7 +84,7 @@
         "secondary_color": "#ffffff",
         "timer_box_color": "#0b0b0b",
         "timer_label_color": "#ffffff",
-        "top_banner_text": "Neujahrs-Sale – 30 % auf alles",
+        "top_banner_text": "Winterschlussverkauf! 2+1 GRATIS! Unbegrenzt stapelbar!",
         "top_banner_is_timer": false,
         "prepend_text": "Der Versand wird am Montag, dem 4. Januar, wieder aufgenommen!",
         "countdown_date": "2027/01/06 23:59:59",
@@ -169,6 +169,7 @@
       "blocks": {
         "nav_category_gifts": {
           "type": "nav_category",
+          "disabled": true,
           "settings": {
             "label": "Geschenkideen",
             "collection": "",

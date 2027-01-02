@@ -45,21 +45,21 @@
         "step_LtcMtm": {
           "type": "step",
           "settings": {
-            "step_title": "01 Wähle so viele deiner Lieblingsdüfte, wie du willst",
+            "step_title": "Wähle 3 deiner Lieblingsdüfte",
             "step_description": "Und leg sie in den Warenkorb"
           }
         },
         "step_TE39pF": {
           "type": "step",
           "settings": {
-            "step_title": "02 Erhalte 30 % RABATT AUF DIE GESAMTE BESTELLUNG!",
+            "step_title": "<s style=\"color:#9a9a9a\">30 % Rabatt</s> Die günstigste Flasche gibt es gratis!",
             "step_description": "Wir haben zu viel auf Lager und müssen 100.000 Flaschen loswerden. Greif zu!"
           }
         },
         "step_gdQU8e": {
           "type": "step",
           "settings": {
-            "step_title": "03 Je mehr du in den Warenkorb legst, desto mehr Extras bekommst du!",
+            "step_title": "Leg nach! Das Angebot wiederholt sich alle 3 Flaschen. Und je mehr du in den Warenkorb legst, desto mehr Extras bekommst du!",
             "step_description": "Gratis-Flaschen je nach Bestellwert!"
           }
         }

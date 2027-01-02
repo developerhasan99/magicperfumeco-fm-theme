@@ -6,7 +6,7 @@
    - from 1940: countdown, goal line, badges.
    One sentence above the Ribbon app's track with a plain marker per reward (no labels on the track). Colours follow
    the bar: its Secondary colour for text, track and marker rings, the background behind the line inside the markers;
-   reached = the theme's sale red (#e0201b, as in the pm-/fmx- styles). */
+   reached = gold (#d4a72c, the menu button). */
 
 .tb-goal {
   display: flex;
@@ -73,11 +73,11 @@
 }
 
 .tb-goal.is-done .tb-goal__text {
-  color: #ff4a3f;
+  color: #d4a72c;
 }
 
 /* Ribbon's bar (same tiers as the cart drawer), restyled to the line: its heading and labels hidden (the sentence
-   above says the next reward), an 8px track with the red striped fill, 14px ring markers. Ribbon puts its dots at
+   above says the next reward), an 8px track with the gold striped fill, 14px ring markers. Ribbon puts its dots at
    the centre of equal columns and fills to match, so the steps grid keeps no side padding. Selectors outrank
    Ribbon's own "[data-ribbon-bar] .ribbon ..." rules. */
 .tb-goal .tb-goal__ribbon {
@@ -105,15 +105,15 @@
   background: var(--tg-track, rgba(255, 255, 255, 0.2));
 }
 
-/* Red fill with moving stripes and a soft glow. */
+/* Gold fill with moving stripes and a soft glow. */
 .tb-goal [data-ribbon-bar] .ribbon .ribbon__fill {
   border-radius: 8px;
-  background-color: #e0201b;
+  background-color: #d4a72c;
   background-image:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.22) 0 6px, rgba(255, 255, 255, 0) 6px 12px),
-    linear-gradient(90deg, #b3261e 0%, #ff3b2f 100%);
+    linear-gradient(90deg, #b8901f 0%, #d4a72c 100%);
   background-size: 17px 17px, 100% 100%;
-  box-shadow: 0 0 10px rgba(255, 59, 47, 0.55);
+  box-shadow: 0 0 10px rgba(212, 167, 44, 0.55);
   animation: tg-stripes 900ms linear infinite;
   transition: width 700ms cubic-bezier(0.22, 1.2, 0.36, 1);
 }
@@ -138,15 +138,15 @@
 /* The next reward's marker pulses: the goal the sentence talks about. */
 .tb-goal [data-ribbon-bar] .ribbon .is-done + .ribbon__step:not(.is-done) .ribbon__dot,
 .tb-goal [data-ribbon-bar] .ribbon .ribbon__step:first-child:not(.is-done) .ribbon__dot {
-  border-color: #ff4a3f;
+  border-color: #d4a72c;
   animation: tg-pulse 1600ms ease-out infinite;
 }
 
-/* Reached = red with a white check (Ribbon draws the check). */
+/* Reached = gold with a white check (Ribbon draws the check). */
 .tb-goal [data-ribbon-bar] .ribbon .is-done .ribbon__dot {
-  border-color: #ff3b2f;
-  background: #e0201b;
-  box-shadow: 0 0 8px rgba(255, 59, 47, 0.6);
+  border-color: #d4a72c;
+  background: #d4a72c;
+  box-shadow: 0 0 8px rgba(212, 167, 44, 0.6);
 }
 
 @keyframes tg-stripes {
@@ -155,9 +155,9 @@
 }
 
 @keyframes tg-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 74, 63, 0.75); }
-  70% { box-shadow: 0 0 0 7px rgba(255, 74, 63, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(255, 74, 63, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(212, 167, 44, 0.75); }
+  70% { box-shadow: 0 0 0 7px rgba(212, 167, 44, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 167, 44, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

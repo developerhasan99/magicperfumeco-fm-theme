@@ -72,8 +72,35 @@
         "shipping_text": "Kostenloser Versand ab 60 €"
       }
     },
+    "mgx_hero_classic": {
+      "type": "mgx-hero",
+      "settings": {
+        "image": "shopify://shop_images/Twilight_Magyx_Perfume_on_Wet_Rocks_73ab68ba-d193-4226-a5b8-5a913fc8ad50.png",
+        "image_mobile": "shopify://shop_images/magyx_hero_200_mobile_b440c844-4184-4907-9476-1064734cdefd.webp",
+        "mobile_layout": "cover",
+        "fade_color": "#100f0d",
+        "show_social_proof": false,
+        "social_proof_style": "stacked",
+        "star_color": "",
+        "social_proof_eyebrow": "Geliebt von über 10.000 Parfumliebhabern",
+        "rating_text": "4,6/5 Sterne",
+        "rating_from_judgeme": true,
+        "social_proof_text": "",
+        "text_tone": "light",
+        "heading": "Duftzwillinge in Premiumqualität. Für jeden Tag und jede Seite von dir.",
+        "subheading": "Finde den Zwilling deines Lieblingsdufts – oder starte mit unseren Bestsellern.",
+        "text": "Überzeug dich selbst.",
+        "microcopy": "",
+        "buttons_bottom": true,
+        "button_1_label": "Bestseller entdecken",
+        "button_1_link": "shopify://collections/bestseller-singles",
+        "button_2_label": "Duft-Quiz",
+        "button_2_link": "https://magicperfume.co/collections/best-sellers?pb=0#quiz"
+      }
+    },
     "mgx_hero_home": {
       "type": "mgx-hero",
+      "disabled": true,
       "settings": {
         "image": "shopify://shop_images/Magyx_Christmas_PC_hero.jpg",
         "image_mobile": "shopify://shop_images/Luxury_Christmas_Perfume_Display.webp",
@@ -1212,6 +1239,7 @@
   },
   "order": [
     "black_friday_hero",
+    "mgx_hero_classic",
     "mgx_hero_home",
     "custom_liquid_FjGk39",
     "home_hero_XQyQrf",
